@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Archimae · voorbeeld</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600&amp;display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>
+body{margin:0;background:#ffffff}
+.sc-host{min-width:0}
+.home-root{background:var(--bg,#ffffff);color:var(--fg,#18264f);transition:background-color .8s ease,color .8s ease}
+@media (prefers-reduced-motion:reduce){.home-root{transition:none}}
+.home-facet{clip-path:polygon(28.06% 0,100% 0,71.94% 100%,0 100%)}
+@media (max-width:900px){.home-facet{width:420px !important;left:-140px !important;top:-200px !important}}
+body{margin:0;background:#ffffff}
+html{scrollbar-color:#8c92a7 #f0ece8}
+a{color:#18264f;text-underline-offset:6px;text-decoration-thickness:1px}a:hover{color:#18264f}
+.am5 a:focus-visible,.am5 button:focus-visible{outline:2px solid #3c6093;outline-offset:3px}
+.am5 ::selection{background:#e1dad0;color:#18264f}
+.am5-facet-l{clip-path:polygon(28.06% 0,100% 0,71.94% 100%,0 100%)}
+.am5-link{position:relative;display:inline-block;text-decoration:none;transition:padding-left .35s cubic-bezier(.2,.7,.2,1)}
+.am5-link::before{content:"";position:absolute;left:0;top:50%;width:13px;height:9px;margin-top:-5px;background:#5080b7;clip-path:polygon(28.06% 0,100% 0,71.94% 100%,0 100%);transform:scaleX(0);transform-origin:left center;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.am5-link:hover,.am5-link:focus-visible{padding-left:21px}
+.am5-link:hover::before,.am5-link:focus-visible::before{transform:scaleX(1)}
+.am5-photo{animation:am5Open 1.2s cubic-bezier(.65,0,.25,1) both}
+@keyframes am5Open{from{clip-path:inset(0 40% 0 40%)}to{clip-path:inset(0 0 0 0)}}
+.am5-cat{display:inline-flex;align-items:center;gap:12px;color:#18264f}
+.am5-cb{flex:none;width:22px;height:16px;clip-path:polygon(6.36px 0,100% 0,calc(100% - 6.36px) 100%,0 100%);}
+@media (prefers-reduced-motion:reduce){.am5-photo{animation:none}.am5-link,.am5-link::before{transition:none}}
+.am5-menu{display:none}
+/* ButtonSweep, compact 44px: slant = 0.3977 x 44 = 17.5px */
+.am5-tel{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 20px;box-sizing:border-box;border:0;background:#18264f;color:#ffffff;text-decoration:none;font-size:15px;font-weight:600}
+.am5-tel::before{content:"";position:absolute;z-index:-1;left:0;top:0;bottom:0;width:calc(100% + 18px);background:#3c6093;clip-path:polygon(0 0,100% 0,calc(100% - 17.5px) 100%,0 100%);transform:translateX(calc(-100% - 1px));transition:transform .55s cubic-bezier(.65,0,.25,1)}
+.am5-tel .am5-ic{width:16px;height:16px;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.am5-tel:hover .am5-ic,.am5-tel:focus-visible .am5-ic{transform:translateX(4px)}
+.am5-tel:hover::before,.am5-tel:focus-visible::before{transform:none}
+@media (prefers-reduced-motion:reduce){.am5-tel,.am5-tel::before{transition:none}}
+/* ButtonSweep beige, 56px: slant 22.3px */
+.am5-cta{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-self:flex-start;align-items:center;gap:12px;height:56px;padding:0 28px;box-sizing:border-box;background:#18264f;color:#ffffff;text-decoration:none;font-size:17px;font-weight:600}
+.am5-cta::before{content:"";position:absolute;z-index:-1;left:0;top:0;bottom:0;width:calc(100% + 23px);background:#3c6093;clip-path:polygon(0 0,100% 0,calc(100% - 22.3px) 100%,0 100%);transform:translateX(calc(-100% - 1px));transition:transform .55s cubic-bezier(.65,0,.25,1)}
+.am5-cta .am5-ic{width:18px;height:18px;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.am5-cta:hover::before,.am5-cta:focus-visible::before{transform:none}
+.am5-cta:hover .am5-ic,.am5-cta:focus-visible .am5-ic{transform:translateX(4px)}
+.am5 a.am5-cta,.am5 a.am5-tel{color:#ffffff}
+@media (prefers-reduced-motion:reduce){.am5-cta,.am5-cta::before,.am5-cta .am5-ic{transition:none}}
+@media (max-width:900px){.am5-nav,.am5-tel{display:none !important}.am5-menu{display:inline-flex !important}.am5-top{grid-template-columns:1fr !important;row-gap:32px !important}.am5-h1,.am5-side{grid-column:auto !important}.am5-h1{font-size:52px !important}.am5-wrap{padding-left:16px !important;padding-right:16px !important}.am5-head{height:64px !important}.am5-logo{height:34px !important}.am5-photo{aspect-ratio:3/2 !important}.am5-sec{padding-top:64px !important}.am5-bg{width:420px !important;left:-140px !important}}
+body{margin:0;background:#ffffff}
+.ai a:focus-visible{outline:2px solid #3c6093;outline-offset:3px}
+.ai ::selection{background:#e1dad0;color:#18264f}
+.ai-more{display:inline-flex;align-items:center;gap:16px;min-height:44px;color:#18264f;text-decoration:none}
+.ai-more .ai-f{flex:none;width:34px;height:24px;display:grid;place-items:center;background:#5080b7;color:#fff;clip-path:polygon(9.55px 0,100% 0,calc(100% - 9.55px) 100%,0 100%);transition:background .3s cubic-bezier(.2,.7,.2,1),width .4s cubic-bezier(.2,.7,.2,1)}
+.ai-more .ai-f svg{width:18px;height:18px;opacity:0;transform:translateX(-10px);transition:opacity .3s,transform .35s cubic-bezier(.2,.7,.2,1)}
+.ai-more:hover .ai-f,.ai-more:focus-visible .ai-f{background:#3c6093;width:52px}
+.ai-more:hover .ai-f svg,.ai-more:focus-visible .ai-f svg{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.ai-more .ai-f,.ai-more .ai-f svg{transition:none}}
+@media (max-width:900px){.ai-grid{grid-template-columns:1fr !important;row-gap:32px !important}.ai-h2,.ai-text{grid-column:auto !important}.ai-h2{font-size:40px !important}.ai-text{font-size:18px !important;line-height:1.7 !important}.ai-wrap{padding:96px 16px !important}}
+body{margin:0;background:#ffffff}
+.acf-tile{position:relative;padding:8px 40px 0;color:#18264f}
+.acf-tile+.acf-tile{border-left:1px solid #e1dad0}
+.acf-num{margin:0;font-size:128px;line-height:.9;font-weight:300;letter-spacing:-0.03em;font-variant-numeric:tabular-nums}
+.acf-num sup{font-size:.4em;vertical-align:top;position:relative;top:.18em;margin-left:4px;letter-spacing:0}
+.acf-lbl{display:flex;align-items:center;gap:12px;margin:28px 0 0;font-size:17px;line-height:1.4;font-weight:400}
+.acf-cb{flex:none;width:22px;height:16px;clip-path:polygon(6.36px 0,100% 0,calc(100% - 6.36px) 100%,0 100%)}
+@media (max-width:900px){
+.acf-wrap{padding:0 16px 120px !important}
+.acf-grid{grid-template-columns:1fr !important}
+.acf-tiles{grid-column:auto !important}
+.acf-tiles{grid-template-columns:1fr !important;row-gap:32px !important}
+.acf-tile{padding:0 !important}
+.acf-tile+.acf-tile{border-left:0 !important;border-top:1px solid #e1dad0;padding-top:32px !important}
+.acf-num{font-size:96px}
+}
+body{margin:0;background:#ffffff}
+.af{background:var(--bg,#ffffff);color:var(--fg,#18264f);transition:background-color .8s ease,color .8s ease}
+.is-navy{--bg:#18264f;--fg:#ffffff;--muted:#babeca;--cap:#e1dad0;--fbg:#e1dad0;--farrow:#18264f;--focus:#84a6cd}
+.af-lbl,.af-cap-t{transition:color .8s ease}
+.af-lbl{color:var(--muted,#4b5676)}.af-cap-t{color:var(--cap,#18264f)}
+.af a{color:inherit;text-decoration:none}
+.af a:focus-visible{outline:2px solid var(--focus,#3c6093);outline-offset:3px}
+.af ::selection{background:#e1dad0;color:#18264f}
+.af-more{display:inline-flex;align-items:center;gap:16px;min-height:44px}
+.af-f{flex:none;width:34px;height:24px;display:grid;place-items:center;background:var(--fbg,#5080b7);color:var(--farrow,#ffffff);clip-path:polygon(9.55px 0,100% 0,calc(100% - 9.55px) 100%,0 100%);transition:width .4s cubic-bezier(.2,.7,.2,1),background-color .8s ease,color .8s ease}
+.af-f svg{width:18px;height:18px;opacity:0;transform:translateX(-10px);transition:opacity .3s,transform .35s cubic-bezier(.2,.7,.2,1)}
+.af-more:hover .af-f,.af-more:focus-visible .af-f{width:52px}
+.af-more:hover .af-f svg,.af-more:focus-visible .af-f svg{opacity:1;transform:none}
+.af-it{margin:0;align-self:start}
+.af-img{overflow:hidden}
+.af-img img{display:block;width:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.af-link:hover .af-img img,.af-link:focus-visible .af-img img{transform:scale(1.04)}
+.af-cap{margin-top:16px;display:flex;gap:16px;align-items:baseline;font-size:14px;line-height:1.5}
+.af-armed .af-it .af-img{clip-path:inset(100% 0 0 0)}
+.af-armed .af-it.is-in .af-img{animation:afOpen 1.2s cubic-bezier(.65,0,.25,1) both}
+.af-armed .af-it .af-cap{opacity:0}
+.af-armed .af-it.is-in .af-cap{animation:afFade .8s .5s ease both}
+@keyframes afOpen{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes afFade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.af,.af-lbl,.af-cap-t,.af-f,.af-f svg{transition:none}.af-armed .af-it .af-img{clip-path:none;animation:none}.af-img img{transition:none}.af-armed .af-it .af-cap{opacity:1;animation:none}}
+@media (max-width:900px){
+.af-wrap{padding:96px 16px !important}
+.af-head{grid-template-columns:1fr !important;row-gap:32px !important}
+.af-h2,.af-intro{grid-column:auto !important}
+.af-h2{font-size:40px !important}
+.af-intro{font-size:18px !important;line-height:1.7 !important}
+.af-grid{grid-template-columns:1fr !important;row-gap:56px !important;margin-top:64px !important}
+.af-it{grid-column:auto !important;grid-row:auto !important;margin-top:0 !important}
+.af-it:nth-child(even){width:78%;justify-self:end}
+}
+body{margin:0;background:#ffffff}
+.ad a{color:inherit;text-decoration:none}
+.ad a:focus-visible{outline:2px solid #3c6093;outline-offset:3px}
+.ad ::selection{background:#e1dad0;color:#18264f}
+.ad-card{position:relative;z-index:1;display:block;flex:none;width:26.667vw}
+.ad-img{overflow:hidden;background:#f0ece8}
+.ad-img img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.ad-card:hover .ad-img img,.ad-card:focus-visible .ad-img img{transform:scale(1.05)}
+.ad-t{display:flex;align-items:center}
+.ad-cb{flex:none;width:0;height:16px;margin-right:0;clip-path:polygon(6.36px 0,100% 0,calc(100% - 6.36px) 100%,0 100%);transition:width .4s cubic-bezier(.2,.7,.2,1),margin-right .4s cubic-bezier(.2,.7,.2,1)}
+.ad-card:hover .ad-cb,.ad-card:focus-visible .ad-cb{width:22px;margin-right:12px}
+.ad-armed .ad-card{opacity:0}
+.ad-armed .ad-card.is-in{opacity:1;animation:adIn 1s cubic-bezier(.2,.7,.2,1) both}
+.ad-armed .ad-card.is-in .ad-img{animation:adOpen 1.1s cubic-bezier(.65,0,.25,1) both}
+.ad-armed .ad-card.is-in:nth-child(2),.ad-armed .ad-card.is-in:nth-child(2) .ad-img{animation-delay:.12s}
+.ad-armed .ad-card.is-in:nth-child(3),.ad-armed .ad-card.is-in:nth-child(3) .ad-img{animation-delay:.24s}
+@keyframes adIn{from{opacity:0;transform:translateY(48px)}to{opacity:1;transform:none}}
+@keyframes adOpen{from{clip-path:inset(30% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+.ad-lbl{margin:20px 0 6px;font-size:12px;line-height:1.3;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted,#4b5676);transition:color .8s ease}
+.ad-d{margin:10px 0 0;max-width:30em;font-size:17px;line-height:1.6;font-weight:300;color:var(--muted,#4b5676);transition:color .8s ease}
+.ad-tags{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.ad-tags li{font-size:13px;line-height:1;font-weight:400;color:#18264f;background:#f0ece8;padding:8px 16px;clip-path:polygon(7.16px 0,100% 0,calc(100% - 7.16px) 100%,0 100%)}
+.ad-t{margin:20px 0 0;font-size:26px;line-height:1.25;font-weight:400}
+.ad-all{position:absolute;z-index:0;left:62.5vw;top:-12.15vw;width:59.72vw;aspect-ratio:177.98/125.59;display:block}
+.ad .ad-all{color:#ffffff}
+.ad-shape{position:absolute;inset:0;background:#18264f;clip-path:polygon(28.06% 0,100% 0,71.94% 100%,0 100%);transition:background .4s cubic-bezier(.2,.7,.2,1)}
+.ad-go{position:absolute;left:39.5%;top:62%;transform:translateY(-50%);display:flex;flex-direction:column;gap:20px}
+.ad-all svg{display:block;width:64px;height:32px;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.ad-all:hover svg,.ad-all:focus-visible svg{transform:translateX(10px)}
+.ad .ad-all:focus-visible{outline:none}
+.ad-all:focus-visible .ad-go{outline:2px solid #84a6cd;outline-offset:6px}
+@media (prefers-reduced-motion:reduce){.ad-img img,.ad-shape,.ad-all svg,.ad-cb{transition:none}.ad-card,.ad-card .ad-img{animation:none}.ad-armed .ad-card{opacity:1}}
+@media (max-width:900px){
+.ad-wrap{padding:48px 16px 0 !important}
+.ad-h2{font-size:40px !important}
+.ad-row{flex-direction:column !important;row-gap:48px !important;margin-top:40px !important;padding-bottom:96px !important}
+.ad-card{width:auto !important}
+.ad-card .ad-cap{padding:0 16px !important}
+.ad-all{position:relative !important;left:auto !important;top:auto !important;width:520px !important;margin:0 -236px 0 auto !important}
+.ad-go{left:120px !important;top:50% !important}
+}
+body{margin:0;background:#ffffff}
+.ao ::selection{background:#e1dad0;color:#18264f}
+.ao-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #e1dad0}
+.ao-logo{display:flex;align-items:center;justify-content:center;height:160px;border-bottom:1px solid #e1dad0}
+.ao-logo:not(:nth-child(4n)){border-right:1px solid #e1dad0}
+.ao-logo img{display:block;height:var(--h);width:auto;max-width:72%;object-fit:contain;filter:grayscale(1);opacity:.55;transition:filter .4s ease,opacity .4s ease}
+.ao-logo:hover img{filter:none;opacity:1}
+@media (prefers-reduced-motion:reduce){.ao-logo img{transition:none}}
+@media (max-width:900px){
+.ao-wrap{padding:96px 16px 96px !important}
+.ao-head{display:block !important;margin-bottom:40px !important}
+.ao-h2{font-size:40px !important}
+.ao-lead{margin-top:16px !important}
+.ao-grid{grid-template-columns:repeat(2,1fr)}
+.ao-logo{height:112px}
+.ao-logo:not(:nth-child(4n)){border-right:0}
+.ao-logo:nth-child(odd){border-right:1px solid #e1dad0}
+.ao-logo img{height:calc(var(--h) * .72)}
+}
+body{margin:0;background:#ffffff}
+.ab-img{display:block;width:100%;aspect-ratio:21/9;object-fit:cover;transform:scale(1.08);transition:transform 1.8s cubic-bezier(.2,.7,.2,1)}
+.ab.is-in .ab-img{transform:none}
+.ab-noio .ab-img{transform:none}
+@media (prefers-reduced-motion:reduce){.ab-img{transform:none;transition:none}}
+@media (max-width:900px){.ab-img{aspect-ratio:4/3}}
+body{margin:0;background:#ffffff}
+.ac a{color:inherit;text-decoration:none}
+.ac a:focus-visible{outline:2px solid #3c6093;outline-offset:3px}
+.ac ::selection{background:#e1dad0;color:#18264f}
+.ac-inl{color:#3c6093 !important;text-decoration:underline !important;text-decoration-thickness:1px !important;text-underline-offset:4px}
+.ac-inl:hover{color:#18264f !important}
+/* ButtonSweep (Buttons v1 option A): navy panel with a slanted front edge, 0.3977 x height (56px) = 22.3px, the logo facet angle */
+.ac-btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 28px;box-sizing:border-box;border:0;background:#18264f;color:#ffffff !important;font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
+.ac-btn::before{content:"";position:absolute;z-index:-1;left:0;top:0;bottom:0;width:calc(100% + 23px);background:#3c6093;clip-path:polygon(0 0,100% 0,calc(100% - 22.3px) 100%,0 100%);transform:translateX(calc(-100% - 1px));transition:transform .55s cubic-bezier(.65,0,.25,1)}
+.ac-btn .ic{width:18px;height:18px;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.ac-btn:hover .ic,.ac-btn:focus-visible .ic{transform:translateX(4px)}
+.ac-btn:hover::before,.ac-btn:focus-visible::before{transform:none}
+.ac-more{display:inline-flex;align-items:center;gap:16px;min-height:44px}
+.ac-f{flex:none;width:34px;height:24px;display:grid;place-items:center;background:#5080b7;color:#ffffff;clip-path:polygon(9.55px 0,100% 0,calc(100% - 9.55px) 100%,0 100%);transition:width .4s cubic-bezier(.2,.7,.2,1)}
+.ac-f svg{width:18px;height:18px;opacity:0;transform:translateX(-10px);transition:opacity .3s,transform .35s cubic-bezier(.2,.7,.2,1)}
+.ac-more:hover .ac-f,.ac-more:focus-visible .ac-f{width:52px;background:#3c6093}
+.ac-more:hover .ac-f svg,.ac-more:focus-visible .ac-f svg{opacity:1;transform:none}
+.ac-nav a{display:inline-flex;align-items:center;min-height:36px;transition:padding-left .35s cubic-bezier(.2,.7,.2,1);position:relative}
+.ac-nav a::before{content:"";position:absolute;left:0;top:50%;width:13px;height:9px;margin-top:-5px;background:#5080b7;clip-path:polygon(3.6px 0,100% 0,calc(100% - 3.6px) 100%,0 100%);transform:scaleX(0);transform-origin:left center;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.ac-nav a:hover,.ac-nav a:focus-visible{padding-left:21px}
+.ac-nav a:hover::before,.ac-nav a:focus-visible::before{transform:scaleX(1)}
+.ac-soc{display:inline-grid;place-items:center;width:44px;height:44px;margin-left:-10px}
+.ac-soc svg{width:22px;height:22px}
+@media (prefers-reduced-motion:reduce){.ac-f,.ac-f svg,.ac-nav a,.ac-nav a::before,.ac-btn,.ac-btn::before,.ac-btn .ic{transition:none}}
+@media (max-width:900px){
+.ac-wrap{padding:96px 16px 0 !important}
+.ac-grid{grid-template-columns:1fr 1fr !important;row-gap:56px !important}
+.ac-main{grid-column:1 / -1 !important}
+.ac-col{grid-column:auto !important}
+.ac-h2{font-size:40px !important}
+.ac-lead{font-size:18px !important;line-height:1.7 !important}
+.ac-base{margin-top:72px !important;flex-direction:column !important;align-items:stretch !important;gap:12px !important;padding:0 !important}
+.ac-legal{writing-mode:horizontal-tb !important;transform:none !important;padding:0 16px}
+}
+</style>
+</head>
+<body>
+<div class="home-root" style="position: relative; overflow-x: clip; font-family: 'Source Sans 3', sans-serif;">
+  <div style="position: relative; z-index: 1;">
+    <div class="am5" style="font-family: 'Source Sans 3', 'Source Sans Pro', 'Helvetica Neue', Arial, sans-serif; color: #18264f; background: transparent; position: relative; overflow-x: clip;">
+  
+
+  <header class="am5-wrap am5-head" style="position: relative; z-index: 1; max-width: 1440px; margin: 0 auto; box-sizing: border-box; height: 88px; padding: 0 48px; display: flex; align-items: center; justify-content: space-between; gap: 32px;">
+    <a href="#" aria-label="Archimae, naar de homepage" style="display: flex; align-items: center;"><img src="assets/c0168e3f634be36458a5419bab35b5bc.svg" class="am5-logo" alt="Archimae" style="height: 42px; width: auto; display: block;"></a>
+    <nav class="am5-nav" aria-label="Hoofdmenu" style="display: flex; align-items: center; gap: 40px; font-size: 14px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; line-height: 1;">
+      <a class="am5-link" href="#">Projecten</a>
+      <a class="am5-link" href="#">Over</a>
+      <a class="am5-link" href="#">Diensten</a>
+      <a class="am5-link" href="#">Contact</a>
+    </nav>
+    <a class="am5-tel" href="#">Plan een kennismaking<svg class="am5-ic" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 9h14M11 4l5 5-5 5"/></svg></a>
+    <button class="am5-menu" type="button" aria-expanded="false" style="min-height: 44px; align-items: center; padding: 0; border: 0; background: none; color: #18264f; font: inherit; font-size: 14px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer;">Menu</button>
+  </header>
+
+  <section class="am5-wrap am5-sec" style="position: relative; z-index: 1; max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 128px 48px 80px;">
+    <div class="am5-top" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; row-gap: 40px; align-items: end;">
+      <ul class="am5-cats" aria-label="Wat Archimae ontwerpt" style="grid-column: 1 / -1; list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 32px; font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; line-height: 1.3;">
+        <li class="am5-cat"><span class="am5-cb" aria-hidden="true" style="background: #e1dad0;"></span>Wonen</li>
+        <li class="am5-cat"><span class="am5-cb" aria-hidden="true" style="background: #bda382;"></span>Werken</li>
+        <li class="am5-cat"><span class="am5-cb" aria-hidden="true" style="background: #5080b7;"></span>Publiek</li>
+        <li class="am5-cat"><span class="am5-cb" aria-hidden="true" style="background: #18264f;"></span>Interieur</li>
+      </ul>
+      <h1 class="am5-h1" style="grid-column: 1 / span 9; margin: 0; font-size: 96px; line-height: 1; font-weight: 300; letter-spacing: -0.02em; text-wrap: balance;">Archimae verbindt mensen, ideeën en ruimtes.</h1>
+      <div class="am5-side" style="grid-column: 10 / span 3; display: flex; flex-direction: column; gap: 24px; padding-bottom: 6px;">
+        <p style="margin: 0; font-size: 21px; line-height: 1.5; font-weight: 300;">Architect en bouwmanager in regio Tilburg.</p>
+        <a class="am5-cta" href="#">Bekijk projecten<svg class="am5-ic" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 9h14M11 4l5 5-5 5"/></svg></a>
+      </div>
+    </div>
+
+    <div style="margin-top: 72px;">
+      <img class="am5-photo" src="assets/7a977ea94c4b3ee1a3dbcfb114c455a6.jpg" alt="Woongebouw met rode gevel en donkere zinken dakkapellen (placeholder)" style="display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover;">
+    </div>
+  </section>
+</div>
+  </div>
+  <div style="position: relative;">
+    <div class="home-facet" aria-hidden="true" style="position: absolute; z-index: 0; left: -260px; top: -360px; width: 1020px; aspect-ratio: 177.98 / 125.59; background: #e1dad0;"></div>
+    <div style="position: relative; z-index: 1;">
+      <section class="ai ai-wrap" style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 160px 48px; background: transparent; font-family: 'Source Sans 3', 'Source Sans Pro', 'Helvetica Neue', Arial, sans-serif; color: #18264f;">
+  <div class="ai-grid" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; align-items: start;">
+    <h2 class="ai-h2" style="grid-column: 1 / span 5; margin: 0; font-size: 64px; line-height: 1.02; font-weight: 300; letter-spacing: -0.015em; text-wrap: balance;">Ontwerp en bouwmanagement in één hand</h2>
+    <div class="ai-text" style="grid-column: 7 / span 6; display: flex; flex-direction: column; gap: 28px; max-width: 62ch; font-size: 20px; line-height: 1.75; font-weight: 300;">
+      <p style="margin: 0;">Archimae is het bureau van architect en bouwmanager Jeroen Weijers. Van de eerste schets tot de oplevering spreekt u met dezelfde persoon: hij ontwerpt uw woning, werkplek of gebouw en begeleidt daarna de bouw.</p>
+      <p style="margin: 0;">Zo blijven ontwerp, vergunning, uitwerking en uitvoering één geheel. Wat op tekening is bedacht, wordt op de bouwplaats bewaakt, met oog voor de mensen die er straks wonen of werken.</p>
+      <div style="margin-top: 28px;">
+        <a class="ai-more" href="#" style="font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;"><span class="ai-f" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 9h14M11 4l5 5-5 5"/></svg></span>Meer over Archimae</a>
+      </div>
+    </div>
+  </div>
+</section>
+    </div>
+  </div>
+  <div style="position: relative; z-index: 1;">
+    <section class="acf" aria-label="Archimae in cijfers" style="color: var(--fg, #18264f); font-family: 'Source Sans 3', 'Source Sans Pro', 'Helvetica Neue', Arial, sans-serif;">
+<div class="acf-wrap" style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 40px 48px 200px;">
+  <h2 style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0;">Archimae in cijfers</h2>
+  <div class="acf-grid" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px;">
+    <div class="acf-tiles" style="grid-column: 2 / span 10; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0;">
+      <div class="acf-tile"><p class="acf-num"><span class="acf-count" data-to="20">20</span></p><p class="acf-lbl"><span class="acf-cb" aria-hidden="true" style="background: #e1dad0;"></span>Jaar ervaring</p></div>
+      <div class="acf-tile"><p class="acf-num"><span class="acf-count" data-to="150">150</span><sup>+</sup></p><p class="acf-lbl"><span class="acf-cb" aria-hidden="true" style="background: #bda382;"></span>Opgeleverde projecten</p></div>
+      <div class="acf-tile"><p class="acf-num"><span class="acf-count" data-to="12">12</span></p><p class="acf-lbl"><span class="acf-cb" aria-hidden="true" style="background: #5080b7;"></span>Gemeenten in de regio</p></div>
+    </div>
+  </div>
+</div>
+</section>
+  </div>
+  <div style="position: relative; z-index: 1;">
+    <div class="af" style="font-family: 'Source Sans 3', 'Source Sans Pro', 'Helvetica Neue', Arial, sans-serif;">
+<section class="af-wrap" aria-labelledby="apj-title" style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 160px 48px;">
+  <div class="af-head" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; align-items: start;">
+    <h2 id="apj-title" class="af-h2" style="grid-column: 1 / span 5; margin: 0; font-size: 64px; line-height: 1.02; font-weight: 300; letter-spacing: -0.015em;">Projecten</h2>
+    <div class="af-intro" style="grid-column: 7 / span 6; max-width: 62ch; font-size: 20px; line-height: 1.75; font-weight: 300;">
+      <p style="margin: 0;">Woningen, werkplekken en publieke gebouwen in en rond Tilburg. Nieuwbouw, renovatie en herbestemming, elk ontworpen vanuit de plek en de mensen die er straks wonen of werken.</p>
+      <div style="margin-top: 40px;">
+        <a class="af-more" href="#" style="font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;"><span class="af-f" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 9h14M11 4l5 5-5 5"/></svg></span>Alle projecten</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="af-grid" style="margin-top: 140px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; row-gap: 120px;">
+    <figure class="af-it" style="grid-column: 4 / span 6; grid-row: 1;">
+      <a href="#" aria-label="Stadsgalerij, Publiek, Tilburg" class="af-link"><div class="af-img"><img src="assets/71b946331c198738db5fee6df3fa86d9.jpg" alt="Zuilengang met lange strepen middagzon op de vloer (placeholder)" style="aspect-ratio: 3 / 2;"></div></a>
+      <figcaption class="af-cap"><span class="af-lbl" style="font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;">Publiek · Tilburg</span><span class="af-cap-t">Stadsgalerij</span></figcaption>
+    </figure>
+    <figure class="af-it" style="grid-column: 1 / span 4; grid-row: 2;">
+      <a href="#" aria-label="Huis aan de heide, Wonen, Hilvarenbeek" class="af-link"><div class="af-img"><img src="assets/695599170cc1f9f4f5db11ab3b60c385.jpg" alt="Woning in het groen (placeholder)" style="aspect-ratio: 4 / 5;"></div></a>
+      <figcaption class="af-cap"><span class="af-lbl" style="font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;">Wonen · Hilvarenbeek</span><span class="af-cap-t">Huis aan de heide</span></figcaption>
+    </figure>
+    <figure class="af-it" style="grid-column: 7 / span 6; grid-row: 2; margin-top: 240px;">
+      <a href="#" aria-label="Bedrijfspand De Hoeven, Werken, Goirle" class="af-link"><div class="af-img"><img src="assets/9e843cf7f586e70d072cf90251bdd997.jpg" alt="Strakke witte gevel met verticale lamellen tegen een blauwe lucht (placeholder)" style="aspect-ratio: 3 / 2;"></div></a>
+      <figcaption class="af-cap"><span class="af-lbl" style="font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;">Werken · Goirle</span><span class="af-cap-t">Bedrijfspand De Hoeven</span></figcaption>
+    </figure>
+    <figure class="af-it" style="grid-column: 3 / span 4; grid-row: 3;">
+      <a href="#" aria-label="Kantoor Spoorzone, Werken, Tilburg" class="af-link"><div class="af-img"><img src="assets/1f44d0b3539790710dbfb8fa0a36a40c.jpg" alt="Kantoorgebouw (placeholder)" style="aspect-ratio: 4 / 5;"></div></a>
+      <figcaption class="af-cap"><span class="af-lbl" style="font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;">Werken · Tilburg</span><span class="af-cap-t">Kantoor Spoorzone</span></figcaption>
+    </figure>
+    <figure class="af-it" style="grid-column: 9 / span 4; grid-row: 3; margin-top: 180px;">
+      <a href="#" aria-label="Trap en vide, Interieur, Oisterwijk" class="af-link"><div class="af-img"><img src="assets/da4aa7245c10d9037acccca8a28d8a2a.jpg" alt="Witte trap met dunne spijlen tegen een donkere ruimte (placeholder)" style="aspect-ratio: 1 / 1;"></div></a>
+      <figcaption class="af-cap"><span class="af-lbl" style="font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;">Interieur · Oisterwijk</span><span class="af-cap-t">Trap en vide</span></figcaption>
+    </figure>
+  </div>
+</section>
+</div>
+  </div>
+  <div style="position: relative; z-index: 1;">
+    <div class="ad" style="overflow-x: clip; background: transparent; font-family: 'Source Sans 3', 'Source Sans Pro', 'Helvetica Neue', Arial, sans-serif; color: var(--fg, #18264f); transition: color .8s ease;">
+  <div class="ad-wrap" style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 80px 48px 0;">
+    <h2 id="ad-title" class="ad-h2" style="margin: 0; font-size: 64px; line-height: 1.02; font-weight: 300; letter-spacing: -0.015em;">Diensten</h2>
+  </div>
+
+  <section class="ad-row" aria-labelledby="ad-title" style="position: relative; margin-top: 120px; display: flex; column-gap: 2.222vw; align-items: flex-start; padding-bottom: 160px;">
+    <a class="ad-card" href="#">
+      <div class="ad-img"><img src="assets/733f2f5d35c6bf83c40c5fc6f89700d1.jpg" alt="Architect bekijkt een wit maquettemodel aan een werktafel (placeholder)"></div>
+      <div class="ad-cap" style="padding-left: 48px;">
+        <h3 class="ad-t"><span class="ad-cb" aria-hidden="true" style="background: #e1dad0;"></span>Advies &amp; ontwerp</h3>
+        <p class="ad-d">Van haalbaarheid en programma van eisen tot schetsontwerp en vergunning. We beginnen bij de plek en bij wat u ermee wilt.</p>
+        <ul class="ad-tags" aria-label="Onderdelen"><li>Haalbaarheid</li><li>Programma van eisen</li><li>Schetsontwerp</li><li>Vergunning</li></ul>
+      </div>
+    </a>
+    <a class="ad-card" href="#">
+      <div class="ad-img"><img src="assets/84f4d2be55fbcbc075403385ba9756e7.jpg" alt="Hand met liniaal op een plattegrondtekening (placeholder)"></div>
+      <div class="ad-cap">
+        <h3 class="ad-t"><span class="ad-cb" aria-hidden="true" style="background: #bda382;"></span>Technische uitwerking</h3>
+        <p class="ad-d">Detaillering, bouwkundige tekeningen, bestek en kostenramingen. Het ontwerp wordt uitvoerbaar en blijft betaalbaar.</p>
+        <ul class="ad-tags" aria-label="Onderdelen"><li>Detaillering</li><li>Bouwkundige tekeningen</li><li>Bestek</li><li>Kostenraming</li></ul>
+      </div>
+    </a>
+    <a class="ad-card" href="#">
+      <div class="ad-img"><img src="assets/5e317739ce9ae4f5cb6681ec21c10c41.jpg" alt="Gebouw in aanbouw met betonnen vloeren en steigers (placeholder)"></div>
+      <div class="ad-cap">
+        <h3 class="ad-t"><span class="ad-cb" aria-hidden="true" style="background: #5080b7;"></span>Bouwmanagement</h3>
+        <p class="ad-d">Aannemerselectie, contracten, bouwteam en toezicht tot de oplevering. U houdt één aanspreekpunt, van eerste schets tot sleutel.</p>
+        <ul class="ad-tags" aria-label="Onderdelen"><li>Aannemerselectie</li><li>Contractvorming</li><li>Bouwteam</li><li>Toezicht</li></ul>
+      </div>
+    </a>
+    <a class="ad-all" href="#">
+      <span class="ad-shape" aria-hidden="true"></span>
+      <span class="ad-go">
+        <svg viewBox="0 0 64 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 16h62M47 1l15 15-15 15"/></svg>
+        <span style="font-size: 12px; line-height: 1.3; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; white-space: nowrap;">Alle diensten</span>
+      </span>
+    </a>
+  </section>
+</div>
+    <div class="ao" style="font-family: 'Source Sans 3', 'Source Sans Pro', 'Helvetica Neue', Arial, sans-serif; color: #18264f;">
+  <section class="ao-wrap" aria-labelledby="ao-title" style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 160px 48px 160px;">
+    <div class="ao-head" style="display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 32px; align-items: end; margin-bottom: 64px;">
+      <h2 id="ao-title" class="ao-h2" style="grid-column: 1 / span 6; margin: 0; font-size: 64px; line-height: 1.02; font-weight: 300; letter-spacing: -0.015em;">Opdrachtgevers</h2>
+      <p class="ao-lead" style="grid-column: 8 / span 5; margin: 0; font-size: 20px; line-height: 1.75; font-weight: 300; color: #4b5676;">Bedrijven, gemeenten en particulieren in de regio. Een greep uit de opdrachtgevers die ons hun plek toevertrouwden.</p>
+    </div>
+    <ul class="ao-grid" aria-label="Opdrachtgevers">
+      <li class="ao-logo"><img src="assets/47ec5f53b1c92140a905c79a27308a7c.svg" alt="Interpolis" style="--h: 36px;"></li>
+      <li class="ao-logo"><img src="assets/de40c9f4e42d797d970bb09d0b822bc8.svg" alt="Ballast Nedam" style="--h: 41px;"></li>
+      <li class="ao-logo"><img src="assets/863a2d7737b3b97aed7f514f3facd6bb.svg" alt="Gemeente Tilburg" style="--h: 55px;"></li>
+      <li class="ao-logo"><img src="assets/e7cc198d80805fa689348a6128d2d7ba.svg" alt="Gemeente Boxtel" style="--h: 40px;"></li>
+      <li class="ao-logo"><img src="assets/9ff263b2ed0b0cd1462a9283ec94e50d.svg" alt="Petrol Industries" style="--h: 60px;"></li>
+      <li class="ao-logo"><img src="assets/426e85a3dc889d541b27b366909e840c.svg" alt="The Sting" style="--h: 58px;"></li>
+      <li class="ao-logo"><img src="assets/96f255ec0d01be260e5d074356636e10.svg" alt="Tiwos" style="--h: 43px;"></li>
+      <li class="ao-logo"><img src="assets/4d8275dfb27853d4ab526133e25b9d77.svg" alt="Dopharma" style="--h: 39px;"></li>
+      <li class="ao-logo"><img src="assets/376e6a2fdd825744a5d63fe4bcda58f4.svg" alt="Heerkens van Bavel Bouw" style="--h: 32px;"></li>
+      <li class="ao-logo"><img src="assets/97e889716875f3d3606d2f175d6d2b91.svg" alt="Van de Ven" style="--h: 44px;"></li>
+      <li class="ao-logo"><img src="assets/dfed73b293ba6d85e25863fc1800e5f0.svg" alt="Heuvelpoort" style="--h: 35px;"></li>
+      <li class="ao-logo"><img src="assets/f004c0d3700fc81248ed36fb1efcb958.svg" alt="Hoppenbrouwers" style="--h: 35px;"></li>
+    </ul>
+  </section>
+</div>
+  </div>
+  <div style="position: relative; z-index: 1;">
+    <figure class="ab" style="margin: 0; overflow: hidden; background: #f0ece8;">
+  <img class="ab-img" src="assets/fb66b4b09aa7197009e91b2e4cb56efd.jpg" alt="Gebouw met terracotta lamellen en afgeronde hoeken tegen een blauwe lucht (placeholder)">
+</figure>
+    <footer class="ac" style="background: #ffffff; color: #18264f; font-family: 'Source Sans 3', 'Source Sans Pro', 'Helvetica Neue', Arial, sans-serif;">
+<div class="ac-wrap" style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 160px 48px 0;">
+  <div class="ac-grid" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; align-items: start;">
+    <div class="ac-main" style="grid-column: 1 / span 6;">
+      <h2 class="ac-h2" style="margin: 0; font-size: 64px; line-height: 1.04; font-weight: 300; letter-spacing: -0.01em; text-wrap: balance;">Plannen voor een woning, werkplek of gebouw?</h2>
+      <p class="ac-lead" style="margin: 24px 0 0; max-width: 56ch; font-size: 20px; line-height: 1.75; font-weight: 300;">Vertel Jeroen waar u aan denkt. Bekijk eerst gerust <a class="ac-inl" href="#">een paar projecten</a>, of bel direct voor een eerste, vrijblijvend gesprek.</p>
+      <div class="ac-cta" style="margin-top: 48px;">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px;">
+        <a class="ac-btn" href="#">Plan een kennismaking<svg class="ic" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 9h14M11 4l5 5-5 5"/></svg></a>
+      </div>
+      </div>
+    </div>
+
+    <nav class="ac-col" aria-label="Pagina's" style="grid-column: 9 / span 2;">
+      <div class="ac-nav" style="display: flex; flex-direction: column; align-items: flex-start; font-size: 17px; line-height: 1.4;">
+        <a href="#">Projecten</a>
+        <a href="#">Over</a>
+        <a href="#">Diensten</a>
+        <a href="#">Contact</a>
+      </div>
+    </nav>
+
+    <div class="ac-col" style="grid-column: 11 / span 2;">
+      <address style="font-style: normal; font-size: 17px; line-height: 1.6;">Nieuwlandstraat 48<br>5038 SP Tilburg</address>
+      <div class="ac-nav" style="margin-top: 8px; display: flex; flex-direction: column; align-items: flex-start; font-size: 17px; line-height: 1.4;">
+        <a href="mailto:info@archimae.nl">info@archimae.nl</a>
+        <a href="tel:+31135368055" style="font-variant-numeric: tabular-nums;">013 536 80 55</a>
+      </div>
+      <div style="margin-top: 12px; display: flex; gap: 8px;">
+        <a class="ac-soc" href="#" aria-label="Archimae op Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></svg></a>
+        <a class="ac-soc" href="#" aria-label="Archimae op LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></a>
+      </div>
+    </div>
+  </div>
+
+
+</div>
+<div class="ac-base" style="display: flex; align-items: flex-end; gap: 12px; margin-top: 140px; padding: 0 0 0 12px; font-size: 13px; line-height: 1; color: #4b5676;">
+  <small class="ac-legal" style="font-size: inherit; writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap;">© 2026 Archimae · Tilburg</small>
+  <div class="ac-markbox" style="flex: 1 1 auto; min-width: 0; aspect-ratio: 1386.03 / 198.05; overflow: hidden;"><img class="ac-mark" src="assets/b7bcd04fd867489dfda07614162cd9a5.svg" alt="Archimae" style="display: block; width: 100%; height: auto;"></div>
+</div>
+</footer>
+  </div>
+</div>
+<script>
+/* Cijfers-v1 */
+(function(){
+// Counts each number up from 0 when the row scrolls into view; the final value stays in the HTML for no-JS and reduced motion.
+const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('.acf-tiles').forEach((row) => {
+if (row.dataset.acfBound || reduce || !('IntersectionObserver' in window)) return;
+row.dataset.acfBound = '1';
+const nums = [...row.querySelectorAll('.acf-count')];
+nums.forEach((n) => { n.textContent = '0'; });
+const io = new IntersectionObserver((entries) => {
+if (!entries.some((e) => e.isIntersecting)) return;
+io.disconnect();
+const t0 = performance.now(), dur = 1800;
+const tick = (now) => {
+const k = Math.min(1, (now - t0) / dur), ease = 1 - Math.pow(2, -10 * k);
+nums.forEach((n) => { n.textContent = String(Math.round(+n.dataset.to * (k === 1 ? 1 : ease))); });
+if (k < 1) requestAnimationFrame(tick);
+};
+requestAnimationFrame(tick);
+}, { threshold: 0.4 });
+io.observe(row);
+});
+})();
+/* Projecten-v3 */
+(function(){
+// Page-level colour switch: while this section covers the middle of the screen the WHOLE page (the .home-root, or this section when shown alone) turns navy, so there is never a visible seam.
+document.querySelectorAll('.af').forEach((root) => {
+let raf = 0;
+const update = () => {
+raf = 0;
+const r = root.getBoundingClientRect(), mid = window.innerHeight / 2;
+(root.closest('.home-root') || root).classList.toggle('is-navy', r.top <= mid && r.bottom >= mid);
+};
+window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+window.addEventListener('resize', update);
+update();
+});
+// Each photo opens when it scrolls into view; without IntersectionObserver or with reduced motion they just show.
+if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+document.querySelectorAll('.af-grid:not(.af-armed)').forEach((grid) => {
+grid.classList.add('af-armed');
+const io = new IntersectionObserver((entries) => {
+entries.forEach((e) => {
+if (!e.isIntersecting) return;
+e.target.classList.add('is-in');
+io.unobserve(e.target);
+});
+}, { threshold: 0.15 });
+grid.querySelectorAll('.af-it').forEach((it) => io.observe(it));
+});
+})();
+/* Diensten-v1 */
+(function(){
+// Cards animate in when the row scrolls into view; without IntersectionObserver or with reduced motion they just show.
+if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+document.querySelectorAll('.ad-row:not(.ad-armed)').forEach((row) => {
+row.classList.add('ad-armed');
+const io = new IntersectionObserver((entries) => {
+entries.forEach((e) => {
+if (!e.isIntersecting) return;
+row.querySelectorAll('.ad-card').forEach((c) => c.classList.add('is-in'));
+io.disconnect();
+});
+}, { threshold: 0.2 });
+io.observe(row);
+});
+})();
+/* Beeld-v1 */
+(function(){
+// The photo settles from a slight zoom to full size when it scrolls into view.
+document.querySelectorAll('.ab').forEach((fig) => {
+if (!('IntersectionObserver' in window)) { fig.classList.add('ab-noio'); return; }
+const io = new IntersectionObserver((entries) => {
+entries.forEach((e) => { if (e.isIntersecting) { fig.classList.add('is-in'); io.disconnect(); } });
+}, { threshold: 0.2 });
+io.observe(fig);
+});
+})();
+</script>
+</body>
+</html>
