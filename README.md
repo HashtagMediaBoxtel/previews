@@ -1,6 +1,8 @@
 # Previews
 
-Klikbare ontwerpvoorbeelden voor klanten, gepubliceerd met GitHub Pages.
+Klikbare ontwerpvoorbeelden voor klanten, gepubliceerd met GitHub Pages op
+https://previews.hashtagwebsites.nl/ (repo: HashtagMediaBoxtel/previews; DNS: CNAME `previews` → `hashtagmediaboxtel.github.io.` in DirectAdmin).
+Voorbeeld: https://previews.hashtagwebsites.nl/archimae/
 Eén map per klant; elke pagina is een eigen `index.html` (`/klant/`, `/klant/projecten/`).
 Alle pagina's hebben `noindex` en `robots.txt` sluit zoekmachines uit.
 
