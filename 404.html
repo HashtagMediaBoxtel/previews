@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Previews · HashtagMedia</title>
+</head>
+<body style="font-family: system-ui, sans-serif; margin: 15vh 8vw; color: #222; max-width: 32rem;">
+<p>Deze pagina bestaat niet. Controleer de bedrijfsnaam of gebruik de link die u van ons kreeg.</p>
+<form id="f" style="display: flex; gap: .5rem; flex-wrap: wrap;">
+  <label for="n" style="width: 100%;">Uw bedrijfsnaam</label>
+  <input id="n" required autocomplete="organization" style="flex: 1; min-width: 12rem; font: inherit; padding: .5rem;">
+  <button style="font: inherit; padding: .5rem 1rem;">Bekijken</button>
+</form>
+<script>
+// Bedrijfsnaam naar mapnaam: "Archimaé B.V." -> /archimae/ en "Archimae" -> /archimae/
+f.onsubmit = e => { e.preventDefault(); location.href = '/' + n.value.normalize('NFD').replace(/[̀-ͯ.]/g, '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').replace(/-(bv|nv|vof)$/, '') + '/'; };
+</script>
+</body>
+</html>
