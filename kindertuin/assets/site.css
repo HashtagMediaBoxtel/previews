@@ -378,3 +378,6 @@
 /* Opvangtype-badges zonder bolletje (Wal); leeftijdsbadge in opvangkaart houdt silhouet */
 .kt-badge::before{display:none}
 .kt-opvang__kaart .kt-badge::before{display:block}
+/* golf-hero: gras mag onder de hero uitsteken zodat de boog zichtbaar blijft (gras staat los van de fotoclip) */
+.kt-hero--vorm-golf{z-index:2}
+.kt-hero--vorm-golf .kt-hero__kader{overflow:visible}
