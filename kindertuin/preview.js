@@ -33,9 +33,10 @@
   });
   // Reviews-carrousel: zelfde klassen als Reviews-v1 renderVals()
   const dias = $$('.kt-review'), stippen = $$('.kt-reviews__stip');
-  let dia = 0;
+  let dia = 1;
   function zetDia(j) {
     dia = (j + dias.length) % dias.length;
+    const spoor = $('.kt-reviews__dias'); if (spoor) spoor.style.setProperty('--i', dia);
     dias.forEach((d, n) => d.classList.toggle('kt-review--actief', n === dia));
     stippen.forEach((s, n) => { s.classList.toggle('kt-reviews__stip--actief', n === dia); s.setAttribute('aria-current', String(n === dia)); });
   }

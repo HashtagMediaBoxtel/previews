@@ -434,3 +434,104 @@
 /* Reviews: alleen het G-logo, direct naast de sterren (Wal 2026-12-11) */
 .kt-review__boven{justify-content:flex-start;gap:10px}
 .kt-review__google{width:32px;height:32px;padding:0;justify-content:center;border-radius:50%}
+/* Reviews: brede carrousel, vorige en volgende ervaring kijken aan de zijkanten mee (Wal 2026-12-11) */
+.kt-reviews{overflow-x:clip}
+.kt-reviews__buhne{--dia-b:min(1040px,calc(100vw - 2 * var(--goot) - 200px));--dia-gat:28px;position:relative;display:block;width:100vw;max-width:none;margin-inline:calc(50% - 50vw)}
+.kt-reviews__dias{display:flex;gap:var(--dia-gat);transform:translateX(calc(50vw - var(--dia-b) / 2 - var(--i, 1) * (var(--dia-b) + var(--dia-gat))));transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.kt-review{flex:0 0 var(--dia-b);grid-area:auto;opacity:.4;visibility:visible;transform:scale(.92);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.kt-review--actief{opacity:1;transform:none;transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.kt-reviews__pijl{position:absolute;z-index:2;top:calc(50% - 28px - 24px)}
+.kt-reviews__pijl--vorige{left:calc(50% - var(--dia-b) / 2 - 28px)}
+.kt-reviews__pijl--volgende{right:calc(50% - var(--dia-b) / 2 - 28px)}
+.kt-reviews__stippen{margin-top:24px}
+@media (max-width:760px){
+.kt-reviews__buhne{--dia-b:calc(100vw - 2 * var(--goot) - 40px);--dia-gat:12px;display:grid;grid-template-columns:48px 1fr 48px;grid-template-areas:"dias dias dias" "vorige stippen volgende";row-gap:20px;padding-inline:var(--goot);box-sizing:border-box}
+.kt-reviews__dias{transform:translateX(calc(50vw - var(--goot) - var(--dia-b) / 2 - var(--i, 1) * (var(--dia-b) + var(--dia-gat))))}
+.kt-review{transform:scale(.96)}
+.kt-reviews__pijl{position:static}
+.kt-reviews__stippen{margin-top:0}}
+@media (prefers-reduced-motion:reduce){.kt-reviews__dias,.kt-review{transition:none}}
+/* Sectie 6: Rondleiding v1. Gekleurd pilblok als tweede stap, referentie 'Koşulsuz İade' (Wal 2026-12-11) */
+.kt-sectie.kt-rondleiding{padding-block:clamp(24px,3vw,48px)}
+.kt-rondleiding__blok{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(20px,3vw,48px);padding:clamp(32px,3.4vw,52px) clamp(32px,4vw,64px) clamp(32px,3.4vw,52px) clamp(40px,5vw,80px);border-radius:999px;background:var(--blauw);color:var(--wit);overflow:hidden}
+.kt-rondleiding__blok::after{content:"";position:absolute;right:-60px;bottom:-90px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.07);pointer-events:none}
+.kt-rondleiding__vlinder{width:clamp(72px,7vw,108px);animation:kt-rust 8s ease-in-out infinite}
+.kt-rondleiding__vlinder img{display:block;width:100%;height:auto;transform:rotate(-12deg)}
+.kt-rondleiding__kop{margin:0;font-family:var(--font-kids);font-weight:400;font-size:clamp(30px,3.1vw,46px);line-height:1.15;color:var(--wit);text-wrap:balance}
+.kt-rondleiding__kop span{color:#DCD6F2}
+.kt-rondleiding__knop{position:relative;z-index:1;display:inline-flex;align-items:center;gap:14px;min-height:60px;padding:6px 6px 6px 28px;border-radius:999px;background:var(--wit);color:var(--navy);font:700 17px/22px var(--font-sans);text-decoration:none;white-space:nowrap;box-shadow:0 8px 24px rgba(15,27,49,.18);transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.kt-rondleiding__pijl{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:var(--oranje-fel);color:var(--wit);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.kt-rondleiding__pijl svg{width:22px;height:22px}
+.kt-rondleiding__knop:hover{transform:translateY(-2px)}
+.kt-rondleiding__knop:hover .kt-rondleiding__pijl{transform:translateX(3px)}
+.kt-rondleiding__knop:focus-visible{outline:3px solid var(--wit);outline-offset:4px}
+@media (max-width:900px){
+.kt-rondleiding__blok{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:20px;padding:40px 24px 32px;border-radius:var(--radius-xl)}
+.kt-rondleiding__vlinder{width:72px}
+.kt-rondleiding__kop{font-size:clamp(28px,7.4vw,36px)}}
+@media (prefers-reduced-motion:reduce){.kt-rondleiding__vlinder{animation:none}.kt-rondleiding__knop,.kt-rondleiding__pijl{transition:none}}
+/* Sectie 7: Kennisbank v1 (Groeiwijzer). Eén grote en drie kleinere artikelkaarten, referentie Basker 'Uitgelicht voor jou' (Wal 2026-12-11) */
+.kt-kennis{background:var(--vlak-lucht)}
+.kt-kennis__kop{display:grid;gap:8px;margin-bottom:clamp(28px,3vw,40px)}
+.kt-kennis__kop .kt-payoff{justify-self:start;font-size:26px;line-height:32px;color:var(--oranje-fel)}
+.kt-kennis__kop .kt-h2{color:var(--navy)}
+.kt-kennis__lijst{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;gap:clamp(16px,1.6vw,24px);margin:0;padding:0;list-style:none}
+.kt-artikel--groot{grid-row:1 / span 2}
+.kt-artikel--breed{grid-column:2 / span 2}
+.kt-artikel{display:flex;flex-direction:column;height:100%;border-radius:var(--radius-l);overflow:hidden;background:var(--wit);box-shadow:0 1px 2px rgba(15,27,49,.06),0 8px 24px rgba(15,27,49,.06);color:var(--navy);text-decoration:none;transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+.kt-artikel:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(15,27,49,.08),0 14px 32px rgba(15,27,49,.1)}
+.kt-artikel__foto{display:block;aspect-ratio:4/3;overflow:hidden}
+.kt-artikel--groot .kt-artikel__foto{aspect-ratio:auto;flex:1;min-height:320px}
+.kt-artikel__foto img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.kt-artikel:hover .kt-artikel__foto img{transform:scale(1.04)}
+.kt-artikel__inhoud{display:flex;flex-direction:column;gap:10px;padding:20px 24px 24px;flex:1}
+.kt-artikel--groot .kt-artikel__inhoud{flex:none;padding:28px 32px 32px}
+.kt-artikel__label{font:600 13px/18px var(--font-sans);color:var(--oranje-donker)}
+.kt-artikel__titel{font:700 20px/26px var(--font-display);color:var(--navy);text-wrap:balance}
+.kt-artikel--groot .kt-artikel__titel{font-size:clamp(22px,2vw,28px);line-height:1.25}
+.kt-artikel__intro{margin:0;font:400 16px/26px var(--font-sans);color:var(--tekst);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.kt-artikel__lees{display:inline-flex;align-items:center;gap:8px;margin-top:auto;padding-top:8px;font:600 15px/20px var(--font-sans);color:var(--oranje-donker)}
+.kt-artikel__lees svg{width:18px;height:18px;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.kt-artikel:hover .kt-artikel__lees svg{transform:translateX(4px)}
+.kt-artikel--breed .kt-artikel{flex-direction:row}
+.kt-artikel--breed .kt-artikel__foto{aspect-ratio:auto;flex:0 0 50%;min-height:220px}
+.kt-kennis__alle{margin-top:clamp(28px,3vw,40px)}
+@media (max-width:1000px){.kt-kennis__lijst{grid-template-columns:repeat(2,minmax(0,1fr))}.kt-artikel--groot{grid-row:auto;grid-column:1 / -1}.kt-artikel--groot .kt-artikel__foto{min-height:0;aspect-ratio:16/9}.kt-artikel--breed{grid-column:1 / -1}}
+@media (max-width:760px){
+.kt-kennis__lijst{grid-template-columns:minmax(0,1fr);gap:14px}
+.kt-artikel--klein .kt-artikel,.kt-artikel--breed .kt-artikel{flex-direction:row}
+.kt-artikel--klein .kt-artikel__foto,.kt-artikel--breed .kt-artikel__foto{flex:0 0 36%;aspect-ratio:auto;min-height:132px}
+.kt-artikel__inhoud{padding:14px 16px 16px;gap:6px}
+.kt-artikel__titel{font-size:17px;line-height:23px}
+.kt-artikel--groot .kt-artikel__inhoud{padding:20px}
+.kt-kennis__alle{width:100%;justify-content:center}}
+@media (prefers-reduced-motion:reduce){.kt-artikel,.kt-artikel__foto img,.kt-artikel__lees svg{transition:none}}
+/* Footer v1: graskant lucht naar navy, daarna navy footer met logo, adres, menu en socials (Wal 2026-12-11) */
+.kt-footer{background:var(--navy);color:rgba(255,255,255,.82);padding:clamp(24px,3vw,40px) 0 32px;font:400 15px/24px var(--font-sans)}
+.kt-footer a{color:inherit;text-decoration:none}
+.kt-footer a:hover{color:var(--wit);text-decoration:underline;text-underline-offset:4px}
+.kt-footer__grid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,64px)}
+.kt-footer__merk{display:grid;gap:20px;align-content:start}
+.kt-footer__logo img.kt-logo__beeld{width:200px;filter:brightness(0) invert(1)}
+.kt-footer__adres{font-style:normal}
+.kt-footer__adres strong{color:var(--wit)}
+.kt-footer__socials{display:flex;gap:10px}
+.kt-footer__social{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.1);color:var(--wit)}
+.kt-footer__social:hover{background:var(--oranje-fel);text-decoration:none}
+.kt-footer__social svg{width:20px;height:20px}
+.kt-footer__kop{margin:0 0 12px;font-family:var(--font-kids);font-size:24px;line-height:30px;color:var(--wit)}
+.kt-footer__kolom ul{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.kt-footer__acties{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(32px,4vw,56px);padding-top:clamp(24px,3vw,40px);border-top:1px solid rgba(255,255,255,.14)}
+.kt-footer .kt-knop{color:var(--wit);text-decoration:none}
+.kt-footer__knop-licht{border-color:rgba(255,255,255,.6)}
+.kt-footer__knop-licht:hover{background:var(--wit);color:var(--navy)!important}
+.kt-footer__onder{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:28px;font-size:13px;line-height:20px;color:rgba(255,255,255,.6)}
+.kt-footer__onder span{margin-right:auto}
+.kt-footer a:focus-visible{outline:2px solid var(--wit);outline-offset:3px;border-radius:4px}
+@media (max-width:900px){.kt-footer__grid{grid-template-columns:repeat(2,minmax(0,1fr))}.kt-footer__merk{grid-column:1 / -1}}
+@media (max-width:560px){.kt-footer__grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 20px}.kt-footer__acties .kt-knop{flex:1 1 100%;justify-content:center}.kt-footer__onder span{flex-basis:100%}}
+/* Kennisbank: foto's bepalen de hoogte niet (geen uitgerekte kaarten), minder lucht boven het gras */
+.kt-artikel__foto{position:relative}
+.kt-artikel--groot .kt-artikel__foto img,.kt-artikel--breed .kt-artikel__foto img{position:absolute;inset:0}
+.kt-sectie.kt-kennis{padding-bottom:clamp(24px,3vw,48px)}
+@media (max-width:760px){.kt-artikel--klein .kt-artikel__foto img{position:absolute;inset:0}}
