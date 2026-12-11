@@ -1,0 +1,10 @@
+/* Scroll-overgang (alleen met JS en zonder 'minder beweging') */
+.kt-scroll .kt-hero__beeld > img { will-change: translate, scale; }
+.kt-scroll .kt-hero__gras { z-index: 2; will-change: translate; }
+.kt-scroll .kt-opvang__lijst > li {
+  opacity: 0; translate: 0 90px; scale: .94;
+  transition: opacity .5s ease calc(var(--n) * 130ms), translate .9s cubic-bezier(.34, 1.45, .64, 1) calc(var(--n) * 130ms), scale .9s cubic-bezier(.34, 1.45, .64, 1) calc(var(--n) * 130ms);
+}
+.kt-scroll .kt-opvang__lijst > li.kt-groei { opacity: 1; translate: 0 0; scale: 1; }
+/* gras schuift omhoog: lucht eronder aanvullen zodat de foto er niet onderuit komt */
+.kt-scroll .kt-hero__gras::after { content: ""; position: absolute; left: 0; right: 0; top: calc(100% - 2px); height: 60vh; background: var(--vlak-lucht); }

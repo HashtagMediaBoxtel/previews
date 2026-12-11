@@ -1,0 +1,53 @@
+// Kindertuin preview: header-interactie (uit het ontwerp) en scroll-overgang hero -> opvangsoorten.
+(function () {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  // --- Mega-menu (desktop): zelfde klassen als Header-v1 renderVals()
+  const volgorde = ['kdv', 'pov', 'bso'];
+  let open = 'dicht';
+  function zetMega(k) {
+    if (k === open) return;
+    const vorige = open === 'dicht' || k === 'dicht' ? null : open;
+    const richting = vorige && volgorde.indexOf(k) > volgorde.indexOf(vorige) ? 'rechts' : 'links';
+    volgorde.forEach((n) => {
+      const el = $('#mega-' + n);
+      if (!el) return;
+      el.className = 'kt-mega' + (k === n ? ' kt-mega--open' + (vorige ? ' kt-mega--in-' + richting : '') : vorige === n ? ' kt-mega--uit-' + (richting === 'rechts' ? 'links' : 'rechts') : '');
+      const knop = $('[aria-controls="mega-' + n + '"]');
+      if (knop) knop.setAttribute('aria-expanded', String(k === n));
+    });
+    open = k;
+  }
+  const acties = {
+    openKdv: () => zetMega('kdv'), openPov: () => zetMega('pov'), openBso: () => zetMega('bso'),
+    toggleKdv: () => zetMega(open === 'kdv' ? 'dicht' : 'kdv'), togglePov: () => zetMega(open === 'pov' ? 'dicht' : 'pov'), toggleBso: () => zetMega(open === 'bso' ? 'dicht' : 'bso'),
+    sluit: () => zetMega('dicht'),
+    wisselTaal: (knop) => { const m = $('.kt-taal__menu'); const aan = m.classList.toggle('kt-taal__menu--open'); knop.setAttribute('aria-expanded', String(aan)); },
+    wisselMobiel: (knop) => { const aan = $('#mobiel-menu').classList.toggle('kt-mobiel--open'); knop.setAttribute('aria-expanded', String(aan)); knop.setAttribute('aria-label', aan ? 'Menu sluiten' : 'Menu openen'); },
+  };
+  ['Kdv', 'Pov', 'Bso'].forEach((n) => {
+    acties['sub' + n] = (knop) => {
+      $$('.kt-mobiel__sub').forEach((s) => { const aan = s.id === 'mobiel-' + n.toLowerCase() && !s.classList.contains('kt-mobiel__sub--open'); s.classList.toggle('kt-mobiel__sub--open', aan); const b = $('[aria-controls="' + s.id + '"]'); if (b) b.setAttribute('aria-expanded', String(aan)); });
+    };
+  });
+  ['click', 'mouseenter', 'mouseleave'].forEach((ev) => $$('[data-dc-' + ev + ']').forEach((el) => el.addEventListener(ev, () => acties[el.getAttribute('data-dc-' + ev)](el))));
+  $$('a[href="#"]').forEach((a) => a.addEventListener('click', (e) => e.preventDefault()));
+
+  // --- Scroll-overgang: gras-parallax + cards groeien uit het gras
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.documentElement.classList.add('kt-scroll');
+  const hero = $('.kt-hero'), foto = $('.kt-hero__beeld > img'), gras = $('.kt-hero__gras');
+  let gepland = false;
+  function teken() {
+    gepland = false;
+    const y = Math.min(window.scrollY, hero.offsetHeight);
+    foto.style.translate = '0 ' + (y * 0.35).toFixed(1) + 'px';   // foto blijft achter
+    foto.style.scale = String(1 + y / hero.offsetHeight * 0.08);   // en zoomt licht in: je loopt de tuin in
+    gras.style.translate = '0 ' + (-y * 0.18).toFixed(1) + 'px';   // gras komt sneller omhoog
+  }
+  addEventListener('scroll', () => { if (!gepland) { gepland = true; requestAnimationFrame(teken); } }, { passive: true });
+  teken();
+  const io = new IntersectionObserver((items) => items.forEach((i) => { if (i.isIntersecting) { i.target.classList.add('kt-groei'); io.unobserve(i.target); } }), { rootMargin: '0px 0px -12% 0px' });
+  $$('.kt-opvang__lijst > li').forEach((li, n) => { li.style.setProperty('--n', n); io.observe(li); });
+})();
