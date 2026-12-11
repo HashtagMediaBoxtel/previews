@@ -550,3 +550,12 @@
 @media (max-width:760px){.kt-kennis__kop{flex-direction:column;align-items:flex-start;gap:12px}}
 .kt-footer__social{background:transparent;border:1.5px solid rgba(255,255,255,.55)}
 .kt-footer__social:hover{background:transparent;border-color:var(--oranje-fel);color:var(--oranje-fel)}
+/* Footer: geen lijnen, meer ruimte (Wal 2026-12-11) */
+.kt-footer{margin-top:-1px;padding:clamp(48px,6vw,96px) 0 clamp(40px,4vw,64px)}
+.kt-graskant--onder-navy{box-shadow:none}
+.kt-footer__grid{row-gap:48px}
+.kt-footer__merk{gap:28px}
+.kt-footer__kolom ul{gap:10px}
+.kt-footer__kop{margin-bottom:18px}
+.kt-footer__acties{border-top:0;padding-top:0;margin-top:clamp(48px,5vw,80px)}
+.kt-footer__onder{margin-top:clamp(32px,3vw,48px)}
