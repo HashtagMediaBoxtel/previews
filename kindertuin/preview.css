@@ -8,3 +8,9 @@
 .kt-scroll .kt-opvang__lijst > li.kt-groei { opacity: 1; translate: 0 0; scale: 1; }
 /* gras schuift omhoog: lucht eronder aanvullen zodat de foto er niet onderuit komt */
 .kt-scroll .kt-hero__gras::after { content: ""; position: absolute; left: 0; right: 0; top: calc(100% - 2px); height: 60vh; background: var(--vlak-lucht); }
+/* Waarom: bloem bloeit open, play-knop ploept erin, bullets komen een voor een */
+.kt-scroll .kt-waarom__bloem { scale: .78; rotate: -10deg; opacity: 0; transition: scale 1.1s cubic-bezier(.34, 1.4, .64, 1), rotate 1.1s cubic-bezier(.34, 1.4, .64, 1), opacity .6s ease; }
+.kt-scroll .kt-waarom__play { scale: 0; transition: scale .6s cubic-bezier(.34, 1.6, .64, 1) .55s; }
+.kt-scroll .kt-waarom__punten li { opacity: 0; translate: -14px 0; transition: opacity .45s ease calc(var(--n) * 110ms + .15s), translate .45s ease calc(var(--n) * 110ms + .15s); }
+.kt-scroll .kt-groei.kt-waarom__bloem, .kt-scroll .kt-groei.kt-waarom__play { scale: 1; rotate: 0deg; opacity: 1; }
+.kt-scroll .kt-waarom__punten li.kt-groei { opacity: 1; translate: 0 0; }

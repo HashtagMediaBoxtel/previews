@@ -50,4 +50,6 @@
   teken();
   const io = new IntersectionObserver((items) => items.forEach((i) => { if (i.isIntersecting) { i.target.classList.add('kt-groei'); io.unobserve(i.target); } }), { rootMargin: '0px 0px -12% 0px' });
   $$('.kt-opvang__lijst > li').forEach((li, n) => { li.style.setProperty('--n', n); io.observe(li); });
+  $$('.kt-waarom__punten li').forEach((li, n) => { li.style.setProperty('--n', n); io.observe(li); });
+  $$('.kt-waarom__bloem, .kt-waarom__play').forEach((el) => io.observe(el));
 })();
