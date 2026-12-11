@@ -431,3 +431,6 @@
 .kt-review__boven{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;width:100%}
 .kt-review__google{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 10px;border-radius:999px;background:var(--wit);box-shadow:0 1px 2px rgba(15,27,49,.06);font:600 13px/18px var(--font-sans);color:var(--navy)}
 .kt-review__google svg{width:18px;height:18px;flex:none}
+/* Reviews: alleen het G-logo, direct naast de sterren (Wal 2026-12-11) */
+.kt-review__boven{justify-content:flex-start;gap:10px}
+.kt-review__google{width:32px;height:32px;padding:0;justify-content:center;border-radius:50%}
