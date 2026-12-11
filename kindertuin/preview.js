@@ -31,6 +31,17 @@
       $$('.kt-mobiel__sub').forEach((s) => { const aan = s.id === 'mobiel-' + n.toLowerCase() && !s.classList.contains('kt-mobiel__sub--open'); s.classList.toggle('kt-mobiel__sub--open', aan); const b = $('[aria-controls="' + s.id + '"]'); if (b) b.setAttribute('aria-expanded', String(aan)); });
     };
   });
+  // Reviews-carrousel: zelfde klassen als Reviews-v1 renderVals()
+  const dias = $$('.kt-review'), stippen = $$('.kt-reviews__stip');
+  let dia = 0;
+  function zetDia(j) {
+    dia = (j + dias.length) % dias.length;
+    dias.forEach((d, n) => d.classList.toggle('kt-review--actief', n === dia));
+    stippen.forEach((s, n) => { s.classList.toggle('kt-reviews__stip--actief', n === dia); s.setAttribute('aria-current', String(n === dia)); });
+  }
+  acties.vorige = () => zetDia(dia - 1);
+  acties.volgende = () => zetDia(dia + 1);
+  stippen.forEach((s, n) => { acties['ga' + n] = () => zetDia(n); });
   ['click', 'mouseenter', 'mouseleave'].forEach((ev) => $$('[data-dc-' + ev + ']').forEach((el) => el.addEventListener(ev, () => acties[el.getAttribute('data-dc-' + ev)](el))));
   $$('a[href="#"]').forEach((a) => a.addEventListener('click', (e) => e.preventDefault()));
 
