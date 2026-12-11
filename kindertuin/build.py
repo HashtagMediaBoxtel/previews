@@ -10,6 +10,8 @@ HIER = os.path.dirname(os.path.abspath(__file__))
 src, *css = sys.argv[1:]
 assets = os.path.join(HIER, 'assets')
 bestanden = {f.split('.')[0]: f for f in os.listdir(assets)}
+# cache-buster: browsers houden css/js van GitHub Pages 10 min vast
+v = lambda pad: '?v=%d' % os.path.getmtime(pad)
 
 
 def blobs(tekst, prefix):
@@ -39,15 +41,15 @@ html = f'''<!doctype html>
 <meta name="robots" content="noindex, nofollow">
 <title>Kindertuin · voorbeeld</title>
 {chr(10).join(links)}
-{chr(10).join(f'<link rel="stylesheet" href="assets/{os.path.basename(p)}">' for p in css)}
-<link rel="stylesheet" href="preview.css">
+{chr(10).join(f'<link rel="stylesheet" href="assets/{os.path.basename(p)}{v(p)}">' for p in css)}
+<link rel="stylesheet" href="preview.css{v(os.path.join(HIER, 'preview.css'))}">
 <style>
 {chr(10).join(styles)}
 </style>
 </head>
 <body>
 {body}
-<script src="preview.js"></script>
+<script src="preview.js{v(os.path.join(HIER, 'preview.js'))}"></script>
 </body>
 </html>
 '''

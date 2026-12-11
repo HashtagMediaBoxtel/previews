@@ -50,7 +50,11 @@
   addEventListener('scroll', () => { if (!gepland) { gepland = true; requestAnimationFrame(teken); } }, { passive: true });
   teken();
   const io = new IntersectionObserver((items) => items.forEach((i) => { if (i.isIntersecting) { i.target.classList.add('kt-groei'); io.unobserve(i.target); } }), { rootMargin: '0px 0px -12% 0px' });
-  $$('.kt-opvang__lijst > li').forEach((li, n) => { li.style.setProperty('--n', n); io.observe(li); });
+  // opvangkaarten: starten zodra de bovenrand van de lijst in beeld komt, niet pas als de (verschoven) kaart zelf binnen is
+  const kaarten = $$('.kt-opvang__lijst > li');
+  kaarten.forEach((li, n) => li.style.setProperty('--n', n));
+  const lijst = $('.kt-opvang__lijst');
+  if (lijst) new IntersectionObserver((items, o) => { if (items[0].isIntersecting) { kaarten.forEach((li) => li.classList.add('kt-groei')); o.disconnect(); } }).observe(lijst);
   $$('.kt-waarom__punten li').forEach((li, n) => { li.style.setProperty('--n', n); io.observe(li); });
   $$('.kt-waarom__bloem, .kt-waarom__play').forEach((el) => io.observe(el));
 })();
