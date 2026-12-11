@@ -57,6 +57,7 @@
     foto.style.scale = String(1 + y / hero.offsetHeight * 0.08);   // en zoomt licht in: je loopt de tuin in
     gras.style.translate = '0 ' + (-y * 0.18).toFixed(1) + 'px';   // gras komt sneller omhoog
     gras.style.setProperty('--op', (y * 0.18).toFixed(1) + 'px');  // lucht vult precies het gat tot de hero-onderrand
+    document.documentElement.style.setProperty('--sectie-op', (-y * 0.18).toFixed(1) + 'px'); // volgende secties schuiven mee met het gras
   }
   addEventListener('scroll', () => { if (!gepland) { gepland = true; requestAnimationFrame(teken); } }, { passive: true });
   teken();

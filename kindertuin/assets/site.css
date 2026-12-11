@@ -418,3 +418,12 @@
 .kt-review__paneel{gap:18px;padding:16px 22px 28px}
 .kt-review__citaat{font-size:23px}}
 @media (prefers-reduced-motion:reduce){.kt-review,.kt-review--actief,.kt-reviews__pijl,.kt-reviews__stip::before{transition:none}}
+/* Reviews: echte Google-reviews (naam van het Google-profiel), citaat in de gewone letter maar groter, geen knop (Wal 2026-12-11) */
+.kt-review__paneel{gap:20px}
+.kt-review__citaat{font:400 clamp(20px,1.7vw,24px)/1.55 var(--font-sans);color:var(--navy)}
+.kt-review__citaat::before{content:none}
+.kt-review__sterren{display:flex;gap:2px;color:var(--oranje-fel)}
+.kt-review__sterren svg{width:22px;height:22px;fill:currentColor}
+.kt-review__naam{font-weight:700}
+.kt-review__bron{font-weight:400;color:color-mix(in srgb,var(--navy) 70%,var(--wit))}
+@media (max-width:760px){.kt-review__citaat{font-size:18px;line-height:1.55}.kt-review__sterren svg{width:18px;height:18px}}

@@ -14,3 +14,8 @@
 .kt-scroll .kt-waarom__punten li { opacity: 0; translate: -14px 0; transition: opacity .45s ease calc(var(--n) * 110ms + .15s), translate .45s ease calc(var(--n) * 110ms + .15s); }
 .kt-scroll .kt-groei.kt-waarom__bloem, .kt-scroll .kt-groei.kt-waarom__play { scale: 1; rotate: 0deg; opacity: 1; }
 .kt-scroll .kt-waarom__punten li.kt-groei { opacity: 1; translate: 0 0; }
+/* Gras hoort bij de volgende sectie: alles na de hero schuift even ver mee omhoog (Wal 2026-12-11) */
+.kt-scroll main > .kt-hero ~ * { translate: 0 var(--sectie-op, 0px); position: relative; z-index: 1; }
+/* hero zonder eigen stapellaag: foto onder de secties, gras (z 2) erboven, zodat de sectie onder het gras door omhoog schuift */
+.kt-scroll .kt-hero { z-index: auto; }
+.kt-scroll .kt-hero__gras::after { content: none; }
