@@ -31,18 +31,23 @@
       $$('.kt-mobiel__sub').forEach((s) => { const aan = s.id === 'mobiel-' + n.toLowerCase() && !s.classList.contains('kt-mobiel__sub--open'); s.classList.toggle('kt-mobiel__sub--open', aan); const b = $('[aria-controls="' + s.id + '"]'); if (b) b.setAttribute('aria-expanded', String(aan)); });
     };
   });
-  // Reviews-carrousel: zelfde klassen als Reviews-v1 renderVals()
+  // Reviews-carrousel (loop): zelfde klassen als Reviews-v1 renderVals(); zes dia's = drie reviews dubbel
   const dias = $$('.kt-review'), stippen = $$('.kt-reviews__stip');
+  const posities = ['0', 'p1', 'p2', 'p3', 'm2', 'm1'];
   let dia = 1;
   function zetDia(j) {
-    dia = (j + dias.length) % dias.length;
-    const spoor = $('.kt-reviews__dias'); if (spoor) spoor.style.setProperty('--i', dia);
-    dias.forEach((d, n) => d.classList.toggle('kt-review--actief', n === dia));
-    stippen.forEach((s, n) => { s.classList.toggle('kt-reviews__stip--actief', n === dia); s.setAttribute('aria-current', String(n === dia)); });
+    const m = dias.length, n = stippen.length;
+    dia = (j + m) % m;
+    dias.forEach((d, k) => {
+      const p = posities[(k - dia + m) % m];
+      d.className = 'kt-review kt-review--' + p + (p === '0' ? ' kt-review--actief' : '');
+      d.setAttribute('aria-hidden', String(p !== '0'));
+    });
+    stippen.forEach((s, k) => { s.classList.toggle('kt-reviews__stip--actief', k === dia % n); s.setAttribute('aria-current', String(k === dia % n)); });
   }
   acties.vorige = () => zetDia(dia - 1);
   acties.volgende = () => zetDia(dia + 1);
-  stippen.forEach((s, n) => { acties['ga' + n] = () => zetDia(n); });
+  stippen.forEach((s, k) => { acties['ga' + k] = () => zetDia(k + (dia >= stippen.length ? stippen.length : 0)); });
   ['click', 'mouseenter', 'mouseleave'].forEach((ev) => $$('[data-dc-' + ev + ']').forEach((el) => el.addEventListener(ev, () => acties[el.getAttribute('data-dc-' + ev)](el))));
   $$('a[href="#"]').forEach((a) => a.addEventListener('click', (e) => e.preventDefault()));
 

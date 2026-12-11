@@ -535,3 +535,18 @@
 .kt-artikel--groot .kt-artikel__foto img,.kt-artikel--breed .kt-artikel__foto img{position:absolute;inset:0}
 .kt-sectie.kt-kennis{padding-bottom:clamp(24px,3vw,48px)}
 @media (max-width:760px){.kt-artikel--klein .kt-artikel__foto img{position:absolute;inset:0}}
+/* Reviews: oneindig doorklikken (loop). Zes dia's (drie reviews dubbel), elke dia krijgt een positie t.o.v. de actieve (Wal 2026-12-11) */
+.kt-reviews__dias,.kt-reviews__buhne .kt-reviews__dias{display:grid;grid-template-columns:var(--dia-b);justify-content:center;transform:none}
+.kt-review{grid-area:1 / 1;--pos:0;transform:translateX(calc(var(--pos) * (var(--dia-b) + var(--dia-gat)))) scale(.92);opacity:0;pointer-events:none}
+.kt-review--m2{--pos:-2}.kt-review--m1{--pos:-1;opacity:.4}.kt-review--0{--pos:0}.kt-review--p1{--pos:1;opacity:.4}.kt-review--p2{--pos:2}.kt-review--p3{--pos:3}
+.kt-review--actief{opacity:1;transform:none;pointer-events:auto}
+@media (max-width:760px){.kt-review{transform:translateX(calc(var(--pos) * (var(--dia-b) + var(--dia-gat)))) scale(.96)}.kt-review--actief{transform:none}}
+/* Rondleiding hangt half over de lucht van de kennisbank; 'Bekijk alle tips' als tekstlink rechtsboven; footer-socials als omlijning (Wal 2026-12-11) */
+.kt-sectie.kt-rondleiding{background:linear-gradient(180deg,var(--wit) 50%,var(--vlak-lucht) 50%);padding-block:clamp(16px,2vw,32px) 0}
+.kt-sectie.kt-kennis{padding-top:clamp(56px,6vw,88px)}
+.kt-kennis__kop{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.kt-kennis__kop>div{display:grid;gap:8px}
+.kt-kennis__alle{margin-top:0;color:var(--oranje-donker);white-space:nowrap}
+@media (max-width:760px){.kt-kennis__kop{flex-direction:column;align-items:flex-start;gap:12px}}
+.kt-footer__social{background:transparent;border:1.5px solid rgba(255,255,255,.55)}
+.kt-footer__social:hover{background:transparent;border-color:var(--oranje-fel);color:var(--oranje-fel)}
