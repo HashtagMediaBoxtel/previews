@@ -74,5 +74,7 @@
   const lijst = $('.kt-opvang__lijst');
   if (lijst) new IntersectionObserver((items, o) => { if (items[0].isIntersecting) { kaarten.forEach((li) => li.classList.add('kt-groei')); o.disconnect(); } }).observe(lijst);
   $$('.kt-waarom__punten li').forEach((li, n) => { li.style.setProperty('--n', n); io.observe(li); });
-  $$('.kt-waarom__bloem, .kt-waarom__play').forEach((el) => io.observe(el));
+  // play-knop ploept tegelijk met de bloem (een geschaalde knop van 0 px wordt zelf te laat 'gezien')
+  const bloem = $('.kt-waarom__bloem'), play = $('.kt-waarom__play');
+  if (bloem) new IntersectionObserver((items, o) => { if (items[0].isIntersecting) { bloem.classList.add('kt-groei'); if (play) play.classList.add('kt-groei'); o.disconnect(); } }, { rootMargin: '0px 0px -12% 0px' }).observe(bloem);
 })();
