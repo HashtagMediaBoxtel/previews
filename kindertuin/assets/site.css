@@ -559,3 +559,6 @@
 .kt-footer__kop{margin-bottom:18px}
 .kt-footer__acties{border-top:0;padding-top:0;margin-top:clamp(48px,5vw,80px)}
 .kt-footer__onder{margin-top:clamp(32px,3vw,48px)}
+/* Hero: payoff midden in het vrije fotovlak tussen header en zoeker, op elk scherm; mobiel iets hoger (Wal 2026-12-14) */
+.kt-hero__inhoud>.kt-hero__payoff{margin-block:auto}
+@media (max-width:760px){.kt-hero__inhoud>.kt-hero__payoff{translate:0 -20px}}
