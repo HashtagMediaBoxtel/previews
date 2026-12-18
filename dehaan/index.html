@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>De Haan Natuursteen en Hout · voorbeeld</title>
+<link rel="icon" href="assets/f4644853cde196eea9ff6c0895edea50.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&amp;display=swap">
+<style>
+:root{--zwart:#000;--oranje:#fd8204;--wit:#fff;--steen:#ecebe7;--inkt2:#46423d;--voeg:2px;--max:1440px;--goot:clamp(16px,3.4vw,48px);--kop:'Archivo',system-ui,sans-serif}
+body{margin:0;background:#fff;color:#000;font:400 17px/1.6 var(--kop);-webkit-font-smoothing:antialiased;overflow-x:clip}
+*{box-sizing:border-box;min-width:0}
+::selection{background:var(--oranje);color:#000}
+::placeholder{color:#6b665f;opacity:1}
+a{color:#000;text-underline-offset:.22em;text-decoration-thickness:1px}a:hover{color:#000;text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--oranje);outline-offset:2px}
+h1,h2,h3{font-stretch:125%;font-weight:700;letter-spacing:-.02em;line-height:1.04;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.9rem,3.2vw,3rem)}h3{font-size:clamp(1.05rem,1.4vw,1.3rem);font-weight:600;letter-spacing:-.01em}
+p{margin:0;max-width:62ch;text-wrap:pretty}
+.wrap{max-width:var(--max);margin:0 auto;padding-inline:var(--goot)}
+.veld{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--voeg);background:#000;border:var(--voeg) solid #000}
+.tegel{background:#fff;position:relative;overflow:hidden}
+.tegel.steen{background:var(--steen)}.tegel.zw{background:#000;color:#fff}.tegel.zw a{color:#fff}
+.foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+a.tegel:hover .foto{transform:scale(1.03)}
+.plaat{position:absolute;left:0;bottom:0;background:#fff;padding:14px 18px 14px 18px;display:flex;align-items:center;gap:14px;border-top:var(--voeg) solid #000;border-right:var(--voeg) solid #000}
+.plaat span{font-size:14px;color:var(--inkt2)}
+.knop{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;background:var(--oranje);color:#000;font:600 16px/1 var(--kop);font-stretch:112%;text-decoration:none;border:0;cursor:pointer;transition:background .2s,transform .2s}
+.knop:hover{background:#000;color:#fff;text-decoration:none}.knop:active{transform:translateY(1px)}
+.knop.zw{background:#000;color:#fff}.knop.zw:hover{background:var(--oranje);color:#000}
+.pijl{width:18px;height:18px;flex:none}
+.sectie{padding-block:clamp(72px,9vw,128px)}
+.kop{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap;margin-bottom:clamp(28px,3.4vw,48px)}
+label{font-size:14px;font-weight:600;display:block;margin-bottom:6px}
+select,input,textarea{width:100%;min-height:52px;font:400 16px var(--kop);border:var(--voeg) solid #000;border-radius:0;background:#fff;padding:12px 14px;color:#000;appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,#000 50%),linear-gradient(-45deg,transparent 50%,#000 50%);background-position:calc(100% - 22px) 50%,calc(100% - 16px) 50%;background-size:6px 6px;background-repeat:no-repeat}
+.nav a{text-decoration:none;font-weight:500;font-size:15px}.nav a:hover{text-decoration:underline}
+.ruit{width:14px;height:14px;background:var(--oranje);transform:rotate(45deg);flex:none}
+@keyframes zoom{from{transform:scale(1.08)}}@keyframes op{from{opacity:0;transform:translateY(14px)}}@keyframes ruit{from{transform:rotate(0) scale(.4)}}
+.in-foto{animation:zoom 1.4s cubic-bezier(.2,.7,.2,1) both}.in{animation:op .8s cubic-bezier(.2,.7,.2,1) both}.in2{animation-delay:.12s}.in3{animation-delay:.24s}.in-ruit{animation:ruit .9s cubic-bezier(.2,.7,.2,1) both}
+.plaat,.pijl,a.tegel,.rij strong,.play,.stenen .foto{transition:background-color .35s cubic-bezier(.2,.7,.2,1),color .35s,transform .45s cubic-bezier(.2,.7,.2,1)}
+a.tegel:hover .plaat{background:var(--oranje)}a:hover .pijl,button:hover .pijl{transform:translateX(5px)}
+a.tegel.steen:hover{background:#fff}a.tegel.zw:hover{background:var(--oranje);color:#000}a.tegel.zw:hover .ruit{background:#000}
+a.tegel:not(.zw):not(.steen):not(.mid):not(.hoog):hover{background:var(--steen)}.stenen a.tegel:hover .foto{transform:scale(1.1)}
+.rij:hover strong{transform:translateX(10px)}.rij-link,.rij-link .pijl{transition:color .25s,stroke .25s,transform .45s cubic-bezier(.2,.7,.2,1)}.rij:hover .rij-link{color:var(--oranje)}.rij:hover .rij-link .pijl{stroke:var(--oranje)}a:hover .play{transform:rotate(135deg)}a:hover .play svg{transform:rotate(-135deg)!important}
+nav.nav-links a{background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;padding-bottom:3px;transition:background-size .35s cubic-bezier(.2,.7,.2,1)}nav.nav-links a:hover{background-size:100% 2px;text-decoration:none}
+.in-plaat{animation:plaat .9s .5s cubic-bezier(.2,.7,.2,1) both}@keyframes plaat{from{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.hero-foto{min-height:640px}
+@media (max-width:1000px){.veld{grid-template-rows:none!important}.veld>*{grid-column:1/-1!important;grid-row:auto!important}.hoog,.hero-foto{min-height:360px}.mid{min-height:260px}.h-tekst{order:-1}.nav-links{display:none!important}.band,.rij{grid-template-columns:minmax(0,1fr)!important}.band>*,.rij>*{grid-column:1/-1!important;justify-self:start!important}.stenen{grid-template-columns:repeat(5,minmax(0,1fr))!important}.stenen>*{grid-column:auto!important}}
+@media (min-width:1001px){.mob{display:none!important}}
+@media (max-width:640px){.stenen{grid-template-columns:repeat(2,minmax(0,1fr))!important}.logo-kop{height:54px!important}.topbar-tekst{display:none}.knop{width:100%}.balk{display:flex!important}footer{padding-bottom:96px!important}}
+</style>
+</head>
+<body>
+<div style="background: #fff">
+
+<div style="background: #000; color: #fff; font-size: 14px">
+<div class="wrap" style="display: flex; justify-content: space-between; align-items: center; min-height: 40px; gap: 16px">
+<span class="topbar-tekst">Uw vloer… onze zorg!</span>
+<span style="display: flex; gap: 22px; align-items: center"><a href="#over" style="color: #fff; text-decoration: none">Over ons</a><a href="#contact" style="color: #fff; text-decoration: none">Contact</a><a href="tel:0411624880" style="color: #fd8204; font-weight: 600; text-decoration: none">0411-624880</a></span>
+</div>
+</div>
+
+<header style="border-bottom: 2px solid #000; background: #fff">
+<div class="wrap nav" style="display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 112px">
+<a href="#top" aria-label="De Haan Natuursteen en Hout, naar home" style="display: block; flex: none"><img src="assets/c54abc880af07da7c0a36e4fcb41849a.svg" class="logo-kop" alt="De Haan Natuursteen en Hout" style="height: 72px; width: auto; display: block"></a>
+<nav class="nav-links" aria-label="Hoofdmenu" style="display: flex; gap: clamp(16px,2vw,30px); align-items: center">
+<a href="#diensten">Diensten</a><a href="#vloeren">Nieuwe vloeren</a><a href="#stenen">Natuursteen</a><a href="#projecten">Projecten</a><a href="#over">Over ons</a><a href="https://stonecare.nl">Webshop ↗</a>
+</nav>
+<a class="knop nav-links" href="#contact">Advies aanvragen</a>
+<button class="mob" aria-label="Menu openen" style="width: 48px; height: 48px; border: 2px solid #000; background: #fff; display: grid; place-items: center; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+</div>
+</header>
+
+<section id="top" class="wrap" style="padding-block: clamp(20px,2.4vw,32px) clamp(56px,7vw,96px)">
+<div class="veld" style="grid-template-rows: auto auto">
+<div class="tegel hero-foto" style="grid-column: 1 / 8; grid-row: 1 / 3; background: #000">
+<img class="foto in-foto" src="assets/77d26b556739e9338c09ed59eb3a25f8.jpg" alt="Galerij met gepolijste terrazzovloer, onderhouden door De Haan" style="object-position: 50% 62%">
+<div class="plaat in-plaat"><span class="ruit in-ruit"></span><span>Terrazzo-galerij, onderhoud door De Haan</span></div>
+</div>
+<div class="tegel h-tekst" style="grid-column: 8 / 13; padding: clamp(28px,3vw,44px); display: flex; flex-direction: column; gap: 22px; justify-content: end">
+<h1 class="in" style="font-size: clamp(2rem,3.2vw,3.1rem)">Natuursteen- en houten vloeren, onderhouden en nieuw gelegd</h1>
+<ul class="in in2" style="list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-weight: 600; font-size: 16px">
+<li style="display: flex; gap: 12px; align-items: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e8e3e" stroke-width="3" aria-hidden="true" style="flex: none"><path d="M4 12.5l5 5L20 6.5"/></svg>Natuursteen én hout, onderhoud en nieuw</li>
+<li style="display: flex; gap: 12px; align-items: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e8e3e" stroke-width="3" aria-hidden="true" style="flex: none"><path d="M4 12.5l5 5L20 6.5"/></svg>Eigen onderhoudsmiddelen van Stonecare</li>
+<li style="display: flex; gap: 12px; align-items: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e8e3e" stroke-width="3" aria-hidden="true" style="flex: none"><path d="M4 12.5l5 5L20 6.5"/></svg>12+ jaar ervaring</li>
+</ul>
+</div>
+<form id="advies" class="tegel steen in in3" style="grid-column: 8 / 13; padding: clamp(24px,2.6vw,36px); display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; align-content: start" data-dc-submit="verstuur">
+<div><label for="h-vloer">Soort vloer</label><select id="h-vloer" value="Natuursteen" data-dc-change="kiesVloer"><option>Natuursteen</option><option>Hout</option><option>Terrazzo of keramiek</option><option>Keukenblad of badkamer</option><option>Grafsteen</option></select></div>
+<div><label for="h-klus">Wat wilt u?</label><select id="h-klus" value="Reinigen" data-dc-change="kiesKlus"><option>Reinigen</option><option>Polijsten</option><option>Herstellen</option><option>Onderhoud</option><option>Nieuwe vloer</option></select></div>
+<a class="knop" href="#contact" style="grid-column: 1 / -1">Advies aanvragen<svg class="pijl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a href="tel:0411624880" style="grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-decoration: none; border-top: 2px solid #000; padding-top: 16px"><span style="font-size: 15px">Liever bellen?</span><strong style="font-stretch: 125%; font-size: 1.35rem; letter-spacing: -.01em">0411-624880</strong></a>
+</form>
+</div>
+</section>
+
+<section aria-label="Uw vloer, onze zorg" style="background: #fd8204">
+<div class="wrap band" style="display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap: 24px 48px; padding-block: clamp(56px,7vw,104px); align-items: end">
+<p class="slogan" style="grid-column: span 7; max-width: none; color: #fff; font-stretch: 125%; font-weight: 700; font-size: clamp(2.2rem,5.4vw,5.25rem); line-height: .98; letter-spacing: -.03em">Uw vloer…<br>onze zorg!</p>
+<p style="grid-column: span 5; font-size: 18px; color: #fff">De Haan restaureert, onderhoudt en levert vloeren van natuursteen en hout. We werken bij u thuis, in winkels, kantoren en kerken, met eigen onderhoudsmiddelen van Stonecare.</p>
+</div>
+</section>
+
+<section id="diensten" class="wrap sectie">
+<div class="kop"><h2>Wat we voor uw vloer doen</h2></div>
+<div class="veld" style="grid-template-rows: 250px 250px 300px">
+<a class="tegel hoog" href="#polijsten" style="grid-column: 1 / 8; grid-row: 1 / 3"><img class="foto" src="assets/420a25443bd887f39bc84e719ba4f281.jpg" alt="Medewerker polijst een marmeren vloer met een machine" style="object-position: 50% 40%"><div class="plaat"><h3>Polijsten &amp; kristalliseren</h3><svg class="pijl" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></a>
+<a class="tegel mid" href="#reinigen" style="grid-column: 8 / 13; grid-row: 1 / 2"><img class="foto" src="assets/6c312aea470df57db19326e5b094b834.jpg" alt="Pas gereinigde donkere natuursteenvloer met diepe glans" style="object-position: 50% 45%"><div class="plaat"><h3>Reinigen</h3><svg class="pijl" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></a>
+<a class="tegel steen" href="#onderhoud" style="grid-column: 8 / 11; grid-row: 2 / 3; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; text-decoration: none"><h3>Onderhoud</h3><p style="font-size: 15px; color: #46423d">Periodiek onderhoud zodat uw vloer zijn glans en bescherming houdt.</p></a>
+<a class="tegel zw" href="#grafstenen" style="grid-column: 11 / 13; grid-row: 2 / 3; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; text-decoration: none"><h3>Grafstenen</h3><span class="ruit"></span></a>
+<a class="tegel mid" href="#restauratie" style="grid-column: 1 / 6; grid-row: 3 / 4"><img class="foto" src="assets/6356a2ddbf6f5ca17b8f7a15d1752c33.jpg" alt="Kerkinterieur met gerestaureerde zwarte natuursteen voor het altaar"><div class="plaat"><h3>Restauratie &amp; schadeherstel</h3></div></a>
+<a class="tegel mid" href="#keukenbladen" style="grid-column: 6 / 13; grid-row: 3 / 4"><img class="foto" src="assets/c4ef51355fe4f4d8dd88b61bda528856.jpg" alt="Lang natuurstenen keukenblad met kookeiland" style="object-position: 50% 55%"><div class="plaat"><h3>Keukenbladen &amp; badkamers</h3></div></a>
+</div>
+</section>
+
+<section id="vloeren" style="background: #ecebe7; border-block: 2px solid #000">
+<div class="wrap sectie">
+<div class="kop"><h2>Een nieuwe vloer laten leggen</h2></div>
+<div class="veld" style="grid-template-rows: repeat(3, 210px)">
+
+<a class="tegel" href="#natuursteen" style="grid-column: 1 / 5; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; text-decoration: none"><h3 style="font-size: clamp(1.3rem,2vw,1.75rem)">Natuursteen</h3><p style="font-size: 15px; color: #46423d">Marmer, hardsteen, travertin, graniet en meer, in elke afwerking.</p></a>
+<a class="tegel mid" href="#natuursteen" style="grid-column: 5 / 13" aria-label="Natuursteen"><img class="foto" src="assets/9cab02b12a6d41840db78f060b8e95bb.jpg" alt="Ruime hal met natuursteenvloer" style="object-position: 50% 70%"></a>
+
+<a class="tegel" href="#hout" style="grid-column: 1 / 5; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; text-decoration: none"><h3 style="font-size: clamp(1.3rem,2vw,1.75rem)">Hout</h3><p style="font-size: 15px; color: #46423d">Eiken en andere houtsoorten, als plank of in patroon.</p></a>
+<a class="tegel mid" href="#hout" style="grid-column: 5 / 13" aria-label="Hout"><img class="foto" src="assets/cadcebc3986314b49d55b27633874496.jpg" alt="Woonkamer met lichte eikenhouten vloer" style="object-position: 50% 75%"></a>
+
+<a class="tegel" href="#overige" style="grid-column: 1 / 5; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; text-decoration: none"><h3 style="font-size: clamp(1.3rem,2vw,1.75rem)">Keramiek, terrazzo &amp; overige</h3><p style="font-size: 15px; color: #46423d">Terrazzo, keramische tegels en mozaïek.</p></a>
+<a class="tegel mid" href="#overige" style="grid-column: 5 / 13" aria-label="Keramiek, terrazzo &amp; overige"><img class="foto" src="assets/6f23c3591a906fe336d4d0f67ac2f309.jpg" alt="Kantoorruimte met gepolijste terrazzovloer" style="object-position: 50% 80%"></a>
+
+</div>
+<div id="stenen" style="margin-top: clamp(56px,6vw,88px); display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 24px"><h3 style="font-size: clamp(1.3rem,2vw,1.75rem)">Natuursteen: soorten &amp; bewerkingen</h3><a href="#kennis" style="font-weight: 600">Naar de kennispagina</a></div>
+<div class="veld stenen" style="grid-template-columns: repeat(10, minmax(0,1fr))">
+
+<a class="tegel" href="#kennis" style="aspect-ratio: 1; text-decoration: none; grid-column: auto"><img class="foto" src="assets/dd1db03a852c5fed2f7b542de79ccfc2.jpg" alt=""><div class="plaat" style="padding: 8px 12px; font-weight: 700; font-size: 14px; line-height: 1.25; color: #000">Marmer</div></a>
+
+<a class="tegel" href="#kennis" style="aspect-ratio: 1; text-decoration: none; grid-column: auto"><img class="foto" src="assets/9d46878c128d5cd54d8906026602026d.jpg" alt=""><div class="plaat" style="padding: 8px 12px; font-weight: 700; font-size: 14px; line-height: 1.25; color: #000">Hardsteen</div></a>
+
+<a class="tegel" href="#kennis" style="aspect-ratio: 1; text-decoration: none; grid-column: auto"><img class="foto" src="assets/2740202c568c80b1c67989a9e071e805.jpg" alt=""><div class="plaat" style="padding: 8px 12px; font-weight: 700; font-size: 14px; line-height: 1.25; color: #000">Travertin</div></a>
+
+<a class="tegel" href="#kennis" style="aspect-ratio: 1; text-decoration: none; grid-column: auto"><img class="foto" src="assets/5edf669d2767005ddfe7baa8d1c355ee.jpg" alt=""><div class="plaat" style="padding: 8px 12px; font-weight: 700; font-size: 14px; line-height: 1.25; color: #000">Graniet</div></a>
+
+<a class="tegel" href="#kennis" style="aspect-ratio: 1; text-decoration: none; grid-column: auto"><img class="foto" src="assets/5ae3488aaf59817bca1552776414fda8.jpg" alt=""><div class="plaat" style="padding: 8px 12px; font-weight: 700; font-size: 14px; line-height: 1.25; color: #000">Leisteen</div></a>
+
+<a class="tegel" href="#kennis" style="aspect-ratio: 1; text-decoration: none; grid-column: auto"><img class="foto" src="assets/62fcc009cd9e9d51b3027b0d5706e2c9.jpg" alt=""><div class="plaat" style="padding: 8px 12px; font-weight: 700; font-size: 14px; line-height: 1.25; color: #000">Kwartsiet</div></a>
+
+<a class="tegel" href="#kennis" style="aspect-ratio: 1; text-decoration: none; grid-column: auto"><img class="foto" src="assets/9c1901cbdf81d249378c9610c13b0e93.jpg" alt=""><div class="plaat" style="padding: 8px 12px; font-weight: 700; font-size: 14px; line-height: 1.25; color: #000">Dolomiet</div></a>
+
+<a class="tegel" href="#kennis" style="aspect-ratio: 1; text-decoration: none; grid-column: auto"><img class="foto" src="assets/474a694c8a588690ec26f8bd040fc26c.jpg" alt=""><div class="plaat" style="padding: 8px 12px; font-weight: 700; font-size: 14px; line-height: 1.25; color: #000">Zandsteen</div></a>
+
+<a class="tegel" href="#kennis" style="aspect-ratio: 1; text-decoration: none; grid-column: auto"><img class="foto" src="assets/474a694c8a588690ec26f8bd040fc26c.jpg" alt=""><div class="plaat" style="padding: 8px 12px; font-weight: 700; font-size: 14px; line-height: 1.25; color: #000">Kalksteen</div></a>
+
+<a class="tegel" href="#kennis" style="aspect-ratio: 1; text-decoration: none; grid-column: auto"><img class="foto" src="assets/f13f0962e6faff97358b4f625a912b9a.jpg" alt=""><div class="plaat" style="padding: 8px 12px; font-weight: 700; font-size: 14px; line-height: 1.25; color: #000">Terrazzo</div></a>
+
+</div>
+</div>
+</section>
+
+<section class="wrap sectie" aria-label="Video">
+<a class="veld" href="https://www.youtube.com/watch?v=3sG3cTJcxC8" style="display: block; text-decoration: none">
+<div class="tegel" style="width: 100%; aspect-ratio: 21 / 9; min-height: 320px; background: #000">
+<img class="foto" src="assets/3f49ca7d72f2c5d1b28a11a5f6bf5bd6.jpg" alt="Grote zaal met natuursteenvloer onder een glazen lichtstraat" style="opacity: .82">
+<div style="position: absolute; left: 0; bottom: 0; display: flex; align-items: center; gap: 28px; color: #fff; background: #000; padding: clamp(16px,2vw,22px) clamp(18px,2.4vw,32px); max-width: 100%">
+<span class="play" style="width: 56px; height: 56px; background: #fd8204; transform: rotate(45deg); display: grid; place-items: center; flex: none"><svg width="22" height="22" viewBox="0 0 24 24" style="transform: rotate(-45deg)" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#000"/></svg></span>
+<span><strong style="display: block; font-stretch: 125%; font-size: clamp(1.4rem,2.6vw,2.2rem); line-height: 1.05">De Haan in beeld</strong><span style="font-size: 15px">Video op YouTube</span></span>
+</div>
+</div>
+</a>
+</section>
+
+<section id="projecten" class="wrap" style="padding-bottom: clamp(72px,9vw,128px)">
+<div class="kop"><h2>Projecten</h2><a href="#projecten-overzicht" style="font-weight: 600">Alle projecten</a></div>
+<div class="veld" style="grid-template-rows: 300px 300px">
+
+<a class="tegel mid" href="#project" style="grid-column: 1 / 5; grid-row: 1 / 3"><img class="foto" src="assets/2b49c897691900a4f47c864d2052aa4c.jpg" alt="Zwart-witte marmeren dambordvloer in een gang" style="object-position: 50% 60%"><div class="plaat" style="flex-direction: column; align-items: start; gap: 2px"><h3 style="font-size: 1.02rem">Marmer in dambordpatroon</h3><span>Reinigen en polijsten</span></div></a>
+
+<a class="tegel mid" href="#project" style="grid-column: 5 / 9; grid-row: 1 / 2"><img class="foto" src="assets/7cb760d7e81f3b87980e510c39146ad0.jpg" alt="Landelijke keuken met hardstenen tegelvloer" style="object-position: 50% 70%"><div class="plaat" style="flex-direction: column; align-items: start; gap: 2px"><h3 style="font-size: 1.02rem">Keuken met hardsteen</h3><span>Onderhoud</span></div></a>
+
+<a class="tegel mid" href="#project" style="grid-column: 9 / 13; grid-row: 1 / 2"><img class="foto" src="assets/a77e52e6375dab47acac3cee5db912db.jpg" alt="Lichte woonkamer met glanzend gepolijste natuursteenvloer" style="object-position: 50% 60%"><div class="plaat" style="flex-direction: column; align-items: start; gap: 2px"><h3 style="font-size: 1.02rem">Woonkamer in natuursteen</h3><span>Polijsten</span></div></a>
+
+<a class="tegel mid" href="#project" style="grid-column: 5 / 8; grid-row: 2 / 3"><img class="foto" src="assets/c671ffffec45199660576e4ac21cd5f3.jpg" alt="Hardstenen vloer met trap" style="object-position: 50% 55%"><div class="plaat" style="flex-direction: column; align-items: start; gap: 2px"><h3 style="font-size: 1.02rem">Hardstenen trap en vloer</h3><span>Herstellen</span></div></a>
+
+<a class="tegel mid" href="#project" style="grid-column: 8 / 13; grid-row: 2 / 3"><img class="foto" src="assets/92ff843f884d1303cc9a036a28db3fbe.jpg" alt="Lege keuken met gepolijste natuursteenvloer in wildverband" style="object-position: 50% 65%"><div class="plaat" style="flex-direction: column; align-items: start; gap: 2px"><h3 style="font-size: 1.02rem">Keuken en woonruimte</h3><span>Nieuwe vloer</span></div></a>
+
+</div>
+</section>
+
+<section id="over" style="background: #ecebe7; border-block: 2px solid #000">
+<div class="wrap sectie">
+<div class="kop"><h2>De Haan en partners</h2></div>
+<div style="border-top: 2px solid #000">
+
+<a class="rij" href="#marmerbrigade" style="display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap: 12px 32px; align-items: center; padding-block: 28px; border-bottom: 2px solid #000; text-decoration: none">
+<strong style="grid-column: span 5; font-stretch: 125%; font-size: clamp(1.4rem,2.6vw,2.3rem); letter-spacing: -.02em; line-height: 1.05">Marmerbrigade</strong>
+<span style="grid-column: span 5; color: #46423d">Specialist in marmer: schade, onderhoud, reinigen en polijsten.</span>
+<span class="rij-link" style="grid-column: span 2; justify-self: end; font-weight: 600; display: flex; gap: 8px; align-items: center">Lees meer<svg class="pijl" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+</a>
+
+<a class="rij" href="#natuursteen2000" style="display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap: 12px 32px; align-items: center; padding-block: 28px; border-bottom: 2px solid #000; text-decoration: none">
+<strong style="grid-column: span 5; font-stretch: 125%; font-size: clamp(1.4rem,2.6vw,2.3rem); letter-spacing: -.02em; line-height: 1.05">Natuursteen2000</strong>
+<span style="grid-column: span 5; color: #46423d">Partner van De Haan voor natuursteen.</span>
+<span class="rij-link" style="grid-column: span 2; justify-self: end; font-weight: 600; display: flex; gap: 8px; align-items: center">Lees meer<svg class="pijl" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+</a>
+
+<a class="rij" href="https://www.vloerexpertise.nl" style="display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap: 12px 32px; align-items: center; padding-block: 28px; border-bottom: 2px solid #000; text-decoration: none">
+<strong style="grid-column: span 5; font-stretch: 125%; font-size: clamp(1.4rem,2.6vw,2.3rem); letter-spacing: -.02em; line-height: 1.05">Vloerexpertise</strong>
+<span style="grid-column: span 5; color: #46423d">Voor verzekeringszaken en schadebeoordeling van vloeren.</span>
+<span class="rij-link" style="grid-column: span 2; justify-self: end; font-weight: 600; display: flex; gap: 8px; align-items: center">Website<svg class="pijl" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+</a>
+
+<a class="rij" href="https://stonecare.nl" style="display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap: 12px 32px; align-items: center; padding-block: 28px; border-bottom: 2px solid #000; text-decoration: none">
+<strong style="grid-column: span 5; font-stretch: 125%; font-size: clamp(1.4rem,2.6vw,2.3rem); letter-spacing: -.02em; line-height: 1.05">Stonecare</strong>
+<span style="grid-column: span 5; color: #46423d">Webshop met onderhoudsmiddelen voor natuursteen en hout.</span>
+<span class="rij-link" style="grid-column: span 2; justify-self: end; font-weight: 600; display: flex; gap: 8px; align-items: center">Webshop<svg class="pijl" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+</a>
+
+</div>
+</div>
+</section>
+
+<section id="contact" class="wrap sectie">
+<div class="kop"><h2>Advies aanvragen of bellen</h2></div>
+<div class="veld">
+<form class="tegel" style="grid-column: 1 / 8; padding: clamp(24px,3vw,44px); display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px" data-dc-submit="verstuur">
+<div><label for="c-vloer">Soort vloer</label><select id="c-vloer" value="Natuursteen" data-dc-change="kiesVloer"><option>Natuursteen</option><option>Hout</option><option>Terrazzo of keramiek</option><option>Keukenblad of badkamer</option><option>Grafsteen</option></select></div>
+<div><label for="c-klus">Wat wilt u?</label><select id="c-klus" value="Reinigen" data-dc-change="kiesKlus"><option>Reinigen</option><option>Polijsten</option><option>Herstellen</option><option>Onderhoud</option><option>Nieuwe vloer</option></select></div>
+<div><label for="c-naam">Naam</label><input id="c-naam" autocomplete="name" placeholder="Bijv. Jan de Vries"></div>
+<div><label for="c-tel">Telefoon</label><input id="c-tel" type="tel" autocomplete="tel" placeholder="Bijv. 06 12 34 56 78"></div>
+<div style="grid-column: 1 / -1"><label for="c-pc">Postcode</label><input id="c-pc" autocomplete="postal-code" placeholder="Bijv. 5281 RP" style="max-width: 220px"></div>
+<div style="grid-column: 1 / -1"><label for="c-vraag">Uw vraag</label><textarea id="c-vraag" rows="4" placeholder="Bijv. onze marmeren vloer in de hal is dof geworden, ongeveer 20 m²" style="min-height: 128px; resize: vertical"></textarea></div>
+<div style="grid-column: 1 / -1; display: flex; gap: 18px; align-items: center; flex-wrap: wrap"><button class="knop" type="submit">Advies aanvragen</button></div>
+</form>
+<div style="grid-column: 8 / 13; display: grid; gap: 2px; background: #000">
+<div class="tegel" style="min-height: 220px"><img class="foto" src="assets/e25522073ccc2c169d2a374019895ec8.jpg" alt="Drie bedrijfsbussen van De Haan op het terrein" style="object-position: 50% 62%"></div>
+
+<div class="tegel" style="padding: 26px 28px; display: grid; gap: 6px"><h3>Regio Zuid · Boxtel</h3><span style="color: #46423d; white-space: pre-line">Van Salmstraat 119
+5281 RP Boxtel</span><a href="tel:0411624880" style="font-weight: 600">0411-624880</a></div>
+
+<div class="tegel" style="padding: 26px 28px; display: grid; gap: 6px"><h3>Regio Noord · Roden</h3><span style="color: #46423d; white-space: pre-line">Schepenlaan 4
+Roden</span><a href="tel:0411624880" style="font-weight: 600">0411-624880</a></div>
+
+<div class="tegel" style="padding: 26px 28px; display: grid; gap: 6px"><h3>Regio Midden</h3><span style="color: #46423d; white-space: pre-line">Telefonisch bereikbaar</span><a href="tel:0411602846" style="font-weight: 600">0411-602846</a></div>
+
+<div class="tegel zw" style="padding: 26px 28px; display: grid; gap: 6px"><span style="font-size: 15px">E-mail</span><a href="mailto:info@dehaannatuursteen.nl" style="font-weight: 600; font-size: 18px">info@dehaannatuursteen.nl</a></div>
+</div>
+</div>
+</section>
+
+<footer style="background: #000; color: #fff; padding-block: 72px 40px">
+<div class="wrap">
+<img src="assets/922688d3f840f95fc40c386ce866c853.svg" alt="De Haan Natuursteen en Hout" style="height: 80px; width: auto; display: block; margin-bottom: 56px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 40px 32px; font-size: 15px">
+
+<div><h3 style="font-size: 15px; color: #fd8204; margin-bottom: 14px; font-stretch: 112%">Diensten</h3><div style="display: grid; gap: 8px; white-space: pre-line; color: #fff">Onderhoud
+Reinigen
+Polijsten &amp; kristalliseren
+Restauratie &amp; schadeherstel
+Keukenbladen &amp; badkamers
+Grafstenen</div></div>
+
+<div><h3 style="font-size: 15px; color: #fd8204; margin-bottom: 14px; font-stretch: 112%">Nieuwe vloeren</h3><div style="display: grid; gap: 8px; white-space: pre-line; color: #fff">Natuursteen
+Hout
+Keramiek, terrazzo &amp; overige
+Natuursteen: soorten</div></div>
+
+<div><h3 style="font-size: 15px; color: #fd8204; margin-bottom: 14px; font-stretch: 112%">Partners</h3><div style="display: grid; gap: 8px; white-space: pre-line; color: #fff">Marmerbrigade
+Natuursteen2000
+Vloerexpertise
+Webshop Stonecare</div></div>
+
+<div><h3 style="font-size: 15px; color: #fd8204; margin-bottom: 14px; font-stretch: 112%">Contact</h3><div style="display: grid; gap: 8px; white-space: pre-line; color: #fff">Regio Zuid: Boxtel
+Regio Noord: Roden
+Regio Midden
+0411-624880
+info@dehaannatuursteen.nl</div></div>
+
+<div><h3 style="font-size: 15px; color: #fd8204; margin-bottom: 14px; font-stretch: 112%">Juridisch</h3><div style="display: grid; gap: 8px; white-space: pre-line; color: #fff">Privacyverklaring
+Cookieverklaring</div></div>
+
+</div>
+<div style="margin-top: 64px; padding-top: 24px; border-top: 1px solid #3a3a3a; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 14px; color: #bdbdbd"><span>De Haan Natuursteen en Hout · Van Salmstraat 119, 5281 RP Boxtel</span><span>Facebook · Instagram</span></div>
+</div>
+</footer>
+
+<div class="balk" style="display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; background: #000; gap: 2px; padding: 2px">
+<a class="knop zw" href="tel:0411624880" style="flex: 1">Bellen</a><a class="knop" href="#contact" style="flex: 1">Advies</a>
+</div>
+
+</div>
+<script>
+// Formulieren: in het voorbeeld wordt niets verstuurd, alleen de bevestiging getoond.
+document.querySelectorAll('form[data-dc-submit]').forEach((f) => f.addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (f.id === 'advies') { location.hash = 'contact'; return; }
+  if (!f.querySelector('[role=status]')) f.lastElementChild.insertAdjacentHTML('beforeend', '<span role="status" style="font-weight: 600">Dank u. We nemen zo snel mogelijk contact met u op.</span>');
+}));
+</script>
+</body>
+</html>
