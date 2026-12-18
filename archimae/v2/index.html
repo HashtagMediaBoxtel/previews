@@ -70,7 +70,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto 
   </header>
 <div class="h7-mark h7-wrap" aria-hidden="true"><svg viewBox="0 0 1041.8 251.19" style="height: 36px; width: auto; display: block;"><polygon points="49.95 0 0 125.59 128.03 125.59 177.98 0 49.95 0" fill="#e1dad0"/><polygon points="177.92 0 227.87 125.59 99.83 125.59 49.89 0 177.92 0" fill="#bda382"/><polygon points="128.03 125.59 177.98 251.19 49.95 251.19 0 125.59 128.03 125.59" fill="#5080b7"/><polygon points="99.83 125.59 49.89 251.19 177.92 251.19 227.87 125.59 99.83 125.59" fill="#18264f"/></svg></div>
 
-<section class="h7-hero" style="position: relative; height: 880px; overflow: hidden; background: #18264f; color: #ffffff;">
+<section class="h7-hero" style="position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; background: #18264f; color: #ffffff;">
   <div class="h7-media">
     <video class="h7-video" src="../assets/93271409ad65f55e99bafb2e54098faa.mp4" poster="../assets/70a503bae7da5e66e4c9cfa96fdad1bd.webp" autoplay muted loop playsinline aria-label="Dronebeeld van kantoorvilla De Lind in Oisterwijk"></video>
   </div>
@@ -181,14 +181,16 @@ let ticking = false;
 const head = document.querySelector('.h7-head');
 const wides = document.querySelectorAll('.h7-wide');
 const gimgs = document.querySelectorAll('.h7-g-img img');
-const move = () => { ticking = false; head.classList.toggle('is-blend', window.scrollY > 880 - 46);
+const hero = document.querySelector('.h7-hero');
+const move = () => { ticking = false; const hh = hero.offsetHeight; head.classList.toggle('is-blend', window.scrollY > hh - 46);
   // Same speed as the hero: the photo lags half the scroll distance, measured from the moment its top meets the top of the screen.
   wides.forEach((wide) => { const box = wide.getBoundingClientRect();
     const wy = mq.matches ? 0 : Math.max(-440, Math.min(440, Math.round(-box.top * 0.5)));
     wide.style.setProperty('--h7-wy', wy + 'px'); });
   // Projectfoto's: lichte parallax, de foto schuift binnen zijn kader (max 8% van de hoogte).
   gimgs.forEach((im) => { const r = im.parentNode.getBoundingClientRect(); if (r.bottom < 0 || r.top > window.innerHeight) return; const d = (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight; im.style.setProperty('--h7-gy', mq.matches ? '0px' : Math.round(Math.max(-1, Math.min(1, d)) * -0.08 * r.height) + 'px'); });
-  media.style.setProperty('--h7-py', mq.matches ? '0px' : Math.round(Math.min(window.scrollY, 880) * 0.5) + 'px'); };
+  media.style.setProperty('--h7-py', mq.matches ? '0px' : Math.round(Math.min(window.scrollY, hh) * 0.5) + 'px'); };
+window.addEventListener('resize', move);
 window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(move); } }, { passive: true });
 move();
 // Beeld schuift open met een schuine rand in de hoek van de kubusvlakken (0,3977 x de hoogte).
