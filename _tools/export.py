@@ -13,7 +13,7 @@ import json, os, re, sys, urllib.request
 
 IMPORT = re.compile(r'<dc-import\s+name="([^"]+)"[^>]*>\s*</dc-import>')
 BLOB = re.compile(r'/_blob/([0-9a-f]{32})')
-EXT = {'image/jpeg': '.jpg', 'image/png': '.png', 'image/svg+xml': '.svg', 'image/webp': '.webp', 'image/gif': '.gif'}
+EXT = {'image/jpeg': '.jpg', 'image/png': '.png', 'image/svg+xml': '.svg', 'image/webp': '.webp', 'image/gif': '.gif', 'video/mp4': '.mp4'}
 
 
 def between(s, a, b):

@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Archimae · voorbeeld</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#e1dad0}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto !important}
+.h7 a{color:#ffffff;text-decoration:none}
+/* Projecten als rustig grid van twee kolommen, alle foto's 3:2, alleen naam en plaats eronder */
+/* Pagina licht zand (#e1dad0, uit het logo); de projectensectie staat vast op navy */
+.h7{--bg:#e1dad0;--fg:#18264f;--muted:#545a66;--cap:#545a66;--hover:#3c6093;--ph:#d3cabd;background:var(--bg);color:var(--fg)}
+.h7 .h7-gal{--fg:#ffffff;--muted:#babeca;--cap:#bda382;--hover:#e1dad0;--ph:#24345f;background:#18264f}
+.h7 .h7-gal a{color:var(--fg)}
+.h7-g-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:24px;row-gap:112px}
+.h7-g{display:block}
+.h7-g-img{position:relative;display:block;overflow:hidden;background:var(--ph);aspect-ratio:3 / 2}
+.h7-g-img img{position:absolute;left:0;top:-8%;display:block;width:100%;height:116%;object-fit:cover;translate:0 var(--h7-gy,0px);transition:scale .9s cubic-bezier(.2,.7,.2,1)}
+.h7-g:hover .h7-g-img img{scale:1.03}
+.h7-g-cap{display:flex;justify-content:space-between;gap:16px;margin-top:14px;font-size:16px;line-height:1.3}
+.h7-g-name{color:var(--cap)}.h7-g-roll{display:block;height:1.3em;overflow:hidden;color:var(--fg);text-align:right}
+/* Bij hover rolt de plaatsnaam omhoog weg en schuift Bekijk project eronder vandaan */
+.h7-g-roll>span{display:block;transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.h7-g:hover .h7-g-roll>span,.h7-g:focus-visible .h7-g-roll>span{transform:translateY(-100%)}
+.h7-g-roll>span+span{color:var(--fg)}
+.h7-arr{display:inline-block;margin-left:8px;vertical-align:-1px}
+.h7 .h7-gal a.h7-g-all:hover{color:var(--hover)}
+@media (prefers-reduced-motion:reduce){.h7-g-img img,.h7-g-roll>span,.h7-o-logo img{transition:none}}
+/* Over Archimae: foto over de volle breedte zonder overlay; navy tekst linksboven op het rustige aluminium gevelvlak */
+.h7-over{position:relative;height:704px;overflow:hidden;color:#fff;background:#18264f}
+.h7-over-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.h7-over-claim{position:absolute;z-index:2;left:32px;right:32px;bottom:40px;margin:0;font-size:80px;line-height:1;font-weight:400;letter-spacing:-0.025em}.h7-over-more{position:absolute;z-index:2;right:32px;bottom:48px;display:inline-flex;align-items:center;gap:10px;font-size:15px;letter-spacing:.28em;text-transform:uppercase;white-space:nowrap}
+.h7 .h7-over a{color:#fff}.h7 .h7-over a:hover{color:#e1dad0}
+.h7 a:focus-visible,.h7 button:focus-visible{outline:2px solid #5080b7;outline-offset:4px}
+/* Parallax: de video schuift bij scrollen half zo snel mee, de witte sectie schuift eroverheen; de brede foto doet hetzelfde */
+.h7-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* 80% van de schermhoogte; de foto steekt 440px boven en onder uit zodat de parallax nooit een rand toont */
+.h7-wide{position:relative;height:704px;overflow:hidden}.h7-wide img{position:absolute;left:0;top:-440px;width:100%;height:calc(100% + 880px);object-fit:cover;transform:translate3d(0,var(--h7-wy,0px),0)}
+.h7-media{position:absolute;inset:0;transform:translate3d(0,var(--h7-py,0px),0);will-change:transform}
+.h7-hero>:not(.h7-media){z-index:5}
+/* Sticky header: wit over de hero; voorbij de hero keren woordmerk en menu om met difference. Het beeldmerk ligt los erboven in kleur */
+.h7-head{color:#ffffff}.h7-head.is-blend{mix-blend-mode:difference}
+.h7 .h7-head a{color:inherit}
+.h7-mark{position:fixed;top:0;left:0;z-index:21;padding:28px 32px;pointer-events:none}
+.h7-nav{display:flex;gap:72px;padding-top:6px;font-size:15px;font-weight:400;letter-spacing:.28em;text-transform:uppercase}
+.h7-nav a{padding:4px 0}.h7-nav a:last-child{margin-right:-.28em}.h7-nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.h7-o-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr)}.h7-o-logo{display:flex;align-items:center;justify-content:flex-start;height:144px}.h7-o-logo img{display:block;height:var(--h);width:auto;max-width:80%;object-fit:contain;object-position:left center;filter:grayscale(1);opacity:.6;mix-blend-mode:multiply;transition:filter .4s ease,opacity .4s ease}.h7-o-logo:hover img{filter:none;opacity:1}
+.h7 .h7-foot a{color:#ffffff}.h7 .h7-foot a:hover{color:#bda382}.h7 .h7-f-base a{color:#babeca}
+@property --rv{syntax:'<number>';inherits:false;initial-value:1}
+.h7-cube{position:absolute;pointer-events:none;display:block;width:auto}
+.h7-cube-f{top:0;bottom:0;height:100%;right:-240px}
+.h7-foot>*:not(.h7-cube),.h7-wrap>p,.h7-cols{position:relative;z-index:1}
+.h7-rv{--s:0px;clip-path:polygon(0 0,calc((100% + var(--s)) * var(--rv)) 0,calc((100% + var(--s)) * var(--rv) - var(--s)) 100%,0 100%);transition:--rv 1.2s cubic-bezier(.6,0,.2,1)}
+.h7-rv.is-pre{--rv:0}
+.h7-rv.h7-rv-r{clip-path:polygon(calc((100% + var(--s)) * (1 - var(--rv))) 0,100% 0,100% 100%,calc((100% + var(--s)) * (1 - var(--rv)) - var(--s)) 100%)}
+.h7 .h7-wrap a.h7-int-more{color:var(--fg)}.h7 a.h7-int-more:hover{color:var(--hover)}
+@media (max-width:900px){.h7-wrap{padding-left:16px !important;padding-right:16px !important}.h7-nav{display:none !important}.h7-claim{font-size:40px !important;left:16px !important;bottom:32px !important}.h7-statement{font-size:44px !important}.h7-cols{grid-template-columns:1fr !important;gap:20px !important}.h7-disc{right:auto !important;left:16px !important;bottom:auto !important;top:96px !important;font-size:11px !important;letter-spacing:.16em !important}.h7-integraal{text-align:left}.h7-gal{padding-top:144px !important;padding-bottom:144px !important}.h7-opdr{padding-top:144px !important;padding-bottom:144px !important}.h7-foot{padding-top:144px !important}.h7-slog{padding-top:144px !important;padding-bottom:160px !important}.h7-cube-f{right:-500px !important}.h7-f-claim{font-size:40px !important}.h7-f-cols{grid-template-columns:1fr 1fr !important;row-gap:40px !important;margin-top:96px !important}.h7-f-base{flex-direction:column !important;align-items:flex-start !important;margin-top:72px !important}.h7-o-grid{grid-template-columns:repeat(2,1fr) !important}.h7-o-logo{height:104px !important}.h7-o-logo img{height:calc(var(--h) * .72) !important}.h7-g-grid{grid-template-columns:1fr !important;row-gap:48px !important}.h7-over-claim{font-size:40px !important;left:16px !important;bottom:80px !important}.h7-over-more{right:auto !important;left:16px !important;bottom:40px !important}}
+</style>
+</head>
+<body>
+<div class="h7" style="font-family: 'Source Sans 3', 'Source Sans Pro', 'Helvetica Neue', Arial, sans-serif;">
+
+<header class="h7-wrap h7-head" style="position: fixed; top: 0; left: 0; right: 0; z-index: 20; box-sizing: border-box; padding: 28px 32px; display: flex; align-items: flex-start; justify-content: space-between;">
+    <a href="#" aria-label="Archimae, naar de homepage" style="display: flex;"><svg viewBox="0 0 1041.8 251.19" role="img" aria-label="Archimae" style="height: 36px; width: auto; display: block;"><g fill="currentColor"><path d="M322.27,63.64h22.01l34.49,105.8h-19.87l-16.11-56.3c-3.37-11.19-6.470-23.26-9.58-34.88h-.65c-2.91,11.710-6.01,23.69-9.38,34.88l-16.24,56.3h-19.16L322.27,63.64ZM308.17,126.05h49.82v14.72h-49.82V126.05Z"/><path d="M395.72,63.64h35.66c22,0,38.95,7.76,38.95,31.38s-16.95,33.07-38.95,33.07h-16.89v41.35h-18.77V63.64ZM429.44,113.08c14.49,0,22.39-6.02,22.39-18.06s-7.9-16.37-22.39-16.37h-14.95v34.43H429.44ZM427.85,123.07l13.590-11.19,33.04,57.56h-21.1L427.85,123.07Z"/><path d="M490.78,116.89c0-34.62,21.68-55.19,48.47-55.19,13.27,0,23.81,6.34,30.48,13.39l-10.03,12.1c-5.44-5.43-11.78-9.19-20.06-9.19-17.21,0-29.57,14.56-29.57,38.31s11.39,38.760,29.12,38.76c9.380,0,16.63-4.33,22.58-10.87l10.03,11.78c-8.57,9.96-19.61,15.4-33.32,15.4C511.88,171.38,490.78,151.9,490.78,116.89Z"/><path d="M594.39,63.64h18.76v42.51h42.77v-42.51h18.77v105.8h-18.77v-46.92h-42.77v46.92h-18.76V63.64Z"/><path d="M706.5,63.64h18.76v105.8h-18.76V63.64Z"/><path d="M756.97,63.64h21.23l18.7,51.7c2.33,6.73,4.46,13.85,6.79,20.77h.65c2.33-6.92,4.33-14.04,6.66-20.77l18.32-51.7h21.22v105.8h-17.21v-48.41c0-9.77,1.49-23.84,2.39-33.64h-.64l-8.55,24.58-17.4,47.53h-11.13l-17.47-47.53-8.42-24.58h-.64c.9,9.8,2.390,23.87,2.39,33.64v48.41h-16.89V63.64Z"/><path d="M903.06,63.64h22l34.49,105.8h-19.87l-16.11-56.3c-3.36-11.19-6.47-23.26-9.58-34.88h-.64c-2.91,11.71-6.020,23.69-9.39,34.88l-16.24,56.3h-19.15L903.06,63.64ZM888.95,126.05h49.83v14.72h-49.83V126.05Z"/><path d="M976.51,63.64h63.67v15.79h-44.91v27.11h38.05v15.79h-38.05v31.32h46.530v15.79h-65.29V63.64Z"/></g></svg></a>
+    <nav class="h7-nav" aria-label="Hoofdmenu"><a href="#">Projecten</a><a href="#">Werkwijze</a><a href="#">Over</a><a href="#">Contact</a></nav>
+  </header>
+<div class="h7-mark h7-wrap" aria-hidden="true"><svg viewBox="0 0 1041.8 251.19" style="height: 36px; width: auto; display: block;"><polygon points="49.95 0 0 125.59 128.03 125.59 177.98 0 49.95 0" fill="#e1dad0"/><polygon points="177.92 0 227.87 125.59 99.83 125.59 49.89 0 177.92 0" fill="#bda382"/><polygon points="128.03 125.59 177.98 251.19 49.95 251.19 0 125.59 128.03 125.59" fill="#5080b7"/><polygon points="99.83 125.59 49.89 251.19 177.92 251.19 227.87 125.59 99.83 125.59" fill="#18264f"/></svg></div>
+
+<section class="h7-hero" style="position: relative; height: 880px; overflow: hidden; background: #18264f; color: #ffffff;">
+  <div class="h7-media">
+    <video class="h7-video" src="../assets/93271409ad65f55e99bafb2e54098faa.mp4" poster="../assets/70a503bae7da5e66e4c9cfa96fdad1bd.webp" autoplay muted loop playsinline aria-label="Dronebeeld van kantoorvilla De Lind in Oisterwijk"></video>
+  </div>
+  <h1 class="h7-claim" style="position: absolute; left: 32px; right: 32px; bottom: 40px; margin: 0; font-size: 80px; line-height: 1; font-weight: 400; letter-spacing: -0.025em;">Archimae verbindt mensen,<br>ideeën en ruimtes.</h1>
+  <p class="h7-disc" style="position: absolute; right: 32px; bottom: 48px; margin: 0; font-size: 15px; letter-spacing: .28em; text-transform: uppercase; margin-right: -.28em;">Architectuur · Bouwtechniek · Uitvoering</p>
+</section>
+
+<section class="h7-wrap h7-slog" style="position: relative; color: var(--fg); padding: 240px 32px 260px; text-align: center;">
+  <svg class="h7-slog-mark" viewBox="0 0 227.87 251.19" aria-hidden="true" style="display: block; height: 44px; width: auto; margin: 0 auto 56px;"><polygon points="49.95 0 0 125.59 128.03 125.59 177.98 0 49.95 0" fill="#f6f3ee"/><polygon points="177.92 0 227.87 125.59 99.83 125.59 49.89 0 177.92 0" fill="#bda382"/><polygon points="128.03 125.59 177.98 251.19 49.95 251.19 0 125.59 128.03 125.59" fill="#5080b7"/><polygon points="99.83 125.59 49.89 251.19 177.92 251.19 227.87 125.59 99.83 125.59" fill="#18264f"/></svg>
+  <p class="h7-statement" style="margin: 0; font-size: 112px; line-height: 1; font-weight: 400; letter-spacing: -0.035em;">Wat goed is, behoud je<br>Wat ontbreekt, voeg je toe</p>
+  <div class="h7-integraal" style="max-width: 640px; margin: 72px auto 0; color: var(--muted);">
+    <p style="margin: 0; font-size: 18px; line-height: 1.45;">Eén bureau voor architectuur, bouwtechniek en uitvoering. Van nieuwbouw tot herbestemming, met oog voor duurzaamheid en circulariteit, en altijd samen met opdrachtgevers en bouwpartners.</p>
+    <a class="h7-int-more" href="#" style="display: inline-flex; align-items: center; gap: 10px; margin-top: 24px; color: var(--fg); font-size: 15px; letter-spacing: .28em; text-transform: uppercase; white-space: nowrap;">Werkwijze<svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M2 10 10 2M3.5 2H10v6.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a>
+  </div>
+</section>
+
+<section class="h7-wide h7-rv"><img src="../assets/94789bb3aa12698982be2756d8d6ac3e.webp" alt="Rabobank, Tilburg, glazen kap boven het atrium"></section>
+
+<section class="h7-wrap h7-gal" aria-labelledby="h7-gal-title" style="color: var(--fg); padding: 240px 32px 256px;">
+  <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 72px;">
+    <h2 id="h7-gal-title" style="margin: 0; font-size: 15px; font-weight: 400; letter-spacing: .28em; text-transform: uppercase;">Projecten</h2>
+    <a class="h7-g-all" href="#" style="font-size: 15px; letter-spacing: .28em; text-transform: uppercase; margin-right: -.28em;">Alle projecten</a>
+  </div>
+  <div class="h7-g-grid">
+    <a class="h7-g" href="#">
+      <span class="h7-g-img"><img src="../assets/4a793a4443308ef170df92f185ba8540.webp" alt="De Delmerweiden, Tilburg" loading="lazy"></span>
+      <span class="h7-g-cap"><span class="h7-g-name">De Delmerweiden</span><span class="h7-g-roll"><span>Nieuwbouw · Tilburg</span><span aria-hidden="true">Bekijk project<svg class="h7-arr" viewBox="0 0 12 12" width="11" height="11"><path d="M2 10 10 2M3.5 2H10v6.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span></span></span>
+    </a>
+    <a class="h7-g" href="#">
+      <span class="h7-g-img"><img src="../assets/cf2a44ba1bc44c65f03d8e241e15f0de.webp" alt="Uitbreiding distributiecentrum The Sting, Tilburg, rode luifel boven de laadkuilen" loading="lazy"></span>
+      <span class="h7-g-cap"><span class="h7-g-name">Uitbreiding DC The Sting</span><span class="h7-g-roll"><span>Uitbreiding · Tilburg</span><span aria-hidden="true">Bekijk project<svg class="h7-arr" viewBox="0 0 12 12" width="11" height="11"><path d="M2 10 10 2M3.5 2H10v6.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span></span></span>
+    </a>
+    <a class="h7-g" href="#">
+      <span class="h7-g-img"><img src="../assets/80e08127a3776145bc0d47d5e48054ba.webp" alt="Villa aan de Wilhelminalaan, Oisterwijk" loading="lazy"></span>
+      <span class="h7-g-cap"><span class="h7-g-name">Villa Wilhelminalaan</span><span class="h7-g-roll"><span>Woning · Oisterwijk</span><span aria-hidden="true">Bekijk project<svg class="h7-arr" viewBox="0 0 12 12" width="11" height="11"><path d="M2 10 10 2M3.5 2H10v6.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span></span></span>
+    </a>
+    <a class="h7-g" href="#">
+      <span class="h7-g-img"><img src="../assets/f925caef5dc72078e7635a2278d8bc00.webp" alt="Petrol Industries, Tilburg, interieur met trappen" loading="lazy"></span>
+      <span class="h7-g-cap"><span class="h7-g-name">Petrol Industries</span><span class="h7-g-roll"><span>Nieuwbouw · Tilburg</span><span aria-hidden="true">Bekijk project<svg class="h7-arr" viewBox="0 0 12 12" width="11" height="11"><path d="M2 10 10 2M3.5 2H10v6.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span></span></span>
+    </a>
+    <a class="h7-g" href="#">
+      <span class="h7-g-img"><img src="../assets/dc380d26877ffeae3b573be13dddb9b8.webp" alt="Rabobank, Tilburg, kantoorgebouw in de avond" loading="lazy"></span>
+      <span class="h7-g-cap"><span class="h7-g-name">Rabobank</span><span class="h7-g-roll"><span>Renovatie · Tilburg</span><span aria-hidden="true">Bekijk project<svg class="h7-arr" viewBox="0 0 12 12" width="11" height="11"><path d="M2 10 10 2M3.5 2H10v6.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span></span></span>
+    </a>
+    <a class="h7-g" href="#">
+      <span class="h7-g-img"><img src="../assets/576f488b1396cf21e14c006ead2ea67c.webp" alt="Hoppenbrouwers, Udenhout" loading="lazy"></span>
+      <span class="h7-g-cap"><span class="h7-g-name">Hoppenbrouwers</span><span class="h7-g-roll"><span>Nieuwbouw · Udenhout</span><span aria-hidden="true">Bekijk project<svg class="h7-arr" viewBox="0 0 12 12" width="11" height="11"><path d="M2 10 10 2M3.5 2H10v6.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span></span></span>
+    </a>
+  </div>
+</section>
+
+<section class="h7-over h7-rv h7-rv-r" aria-labelledby="h7-over-title">
+  <img class="h7-over-bg" src="../assets/40832600ae304ffab99f117e1c4e944e.webp" alt="Uitbreiding distributiecentrum The Sting, Tilburg" loading="lazy">
+  <h2 id="h7-over-title" class="h7-over-claim">Sinds 1963 architectuur,<br>bouwtechniek en uitvoering.</h2>
+  <a class="h7-over-more" href="#">Over ons<svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M2 10 10 2M3.5 2H10v6.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a>
+</section>
+
+<section class="h7-wrap h7-opdr" aria-labelledby="h7-opdr-title" style="color: var(--fg); padding: 240px 32px 256px;">
+  <h2 id="h7-opdr-title" style="margin: 0 0 72px; font-size: 15px; font-weight: 400; letter-spacing: .28em; text-transform: uppercase;">Opdrachtgevers</h2>
+  <ul class="h7-o-grid" aria-label="Opdrachtgevers">
+    <li class="h7-o-logo"><img src="../assets/47ec5f53b1c92140a905c79a27308a7c.svg" alt="Interpolis" style="--h: 36px;" loading="lazy"></li>
+    <li class="h7-o-logo"><img src="../assets/de40c9f4e42d797d970bb09d0b822bc8.svg" alt="Ballast Nedam" style="--h: 41px;" loading="lazy"></li>
+    <li class="h7-o-logo"><img src="../assets/863a2d7737b3b97aed7f514f3facd6bb.svg" alt="Gemeente Tilburg" style="--h: 55px;" loading="lazy"></li>
+    <li class="h7-o-logo"><img src="../assets/e7cc198d80805fa689348a6128d2d7ba.svg" alt="Gemeente Boxtel" style="--h: 40px;" loading="lazy"></li>
+    <li class="h7-o-logo"><img src="../assets/9ff263b2ed0b0cd1462a9283ec94e50d.svg" alt="Petrol Industries" style="--h: 60px;" loading="lazy"></li>
+    <li class="h7-o-logo"><img src="../assets/426e85a3dc889d541b27b366909e840c.svg" alt="The Sting" style="--h: 58px;" loading="lazy"></li>
+    <li class="h7-o-logo"><img src="../assets/96f255ec0d01be260e5d074356636e10.svg" alt="Tiwos" style="--h: 43px;" loading="lazy"></li>
+    <li class="h7-o-logo"><img src="../assets/4d8275dfb27853d4ab526133e25b9d77.svg" alt="Dopharma" style="--h: 39px;" loading="lazy"></li>
+    <li class="h7-o-logo"><img src="../assets/376e6a2fdd825744a5d63fe4bcda58f4.svg" alt="Heerkens van Bavel Bouw" style="--h: 32px;" loading="lazy"></li>
+    <li class="h7-o-logo"><img src="../assets/97e889716875f3d3606d2f175d6d2b91.svg" alt="Van de Ven" style="--h: 44px;" loading="lazy"></li>
+    <li class="h7-o-logo"><img src="../assets/dfed73b293ba6d85e25863fc1800e5f0.svg" alt="Heuvelpoort" style="--h: 35px;" loading="lazy"></li>
+    <li class="h7-o-logo"><img src="../assets/f004c0d3700fc81248ed36fb1efcb958.svg" alt="Hoppenbrouwers" style="--h: 35px;" loading="lazy"></li>
+  </ul>
+</section>
+
+<section class="h7-wide h7-rv"><img src="../assets/553fa6f54dcae0a5b75972dad9b10667.webp" style="object-position: 50% 30%;" alt="Petrol Industries, Tilburg, bij schemering met lichtsporen van het verkeer" loading="lazy"></section>
+
+<footer class="h7-wrap h7-foot" style="background: #18264f; color: #ffffff; padding: 240px 32px 0; position: relative; overflow: hidden;">
+  <svg class="h7-cube h7-cube-f" viewBox="0 0 227.87 251.19" aria-hidden="true" style=""><polygon points="49.95 0 0 125.59 128.03 125.59 177.98 0" fill="#1d2c58"/><polygon points="177.92 0 227.87 125.59 99.83 125.59 49.89 0" fill="#21325f"/><polygon points="128.03 125.59 177.98 251.19 49.95 251.19 0 125.59" fill="#253867"/><polygon points="99.83 125.59 49.89 251.19 177.92 251.19 227.87 125.59" fill="#16234a"/></svg>
+  <h2 class="h7-f-claim" style="margin: 0; font-size: 80px; line-height: 1; font-weight: 400; letter-spacing: -0.025em;">Een plan of een vraag?</h2>
+  <a class="h7-f-cta" href="#" style="display: inline-flex; align-items: center; gap: 10px; margin-top: 40px; font-size: 15px; letter-spacing: .28em; text-transform: uppercase; white-space: nowrap;">Neem contact op<svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M2 10 10 2M3.5 2H10v6.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a>
+  <div class="h7-f-cols" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 200px; font-size: 16px; line-height: 1.6;">
+    <div><p style="font-size: 13px; letter-spacing: .28em; text-transform: uppercase; color: #bda382; margin: 0 0 16px;">Adres</p><address style="font-style: normal;">Nieuwlandstraat 48<br>5038 SP Tilburg</address></div>
+    <div><p style="font-size: 13px; letter-spacing: .28em; text-transform: uppercase; color: #bda382; margin: 0 0 16px;">Contact</p><a href="tel:+31135368055" style="display: block;">013 536 80 55</a><a href="mailto:info@archimae.nl" style="display: block;">info@archimae.nl</a></div>
+    <nav aria-label="Footer"><p style="font-size: 13px; letter-spacing: .28em; text-transform: uppercase; color: #bda382; margin: 0 0 16px;">Menu</p><a href="#" style="display: block;">Projecten</a><a href="#" style="display: block;">Werkwijze</a><a href="#" style="display: block;">Over</a><a href="#" style="display: block;">Contact</a></nav>
+    <div><p style="font-size: 13px; letter-spacing: .28em; text-transform: uppercase; color: #bda382; margin: 0 0 16px;">Volg ons</p><a href="#" style="display: block;">Instagram</a><a href="#" style="display: block;">LinkedIn</a></div>
+  </div>
+  <div class="h7-f-base" style="display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-top: 160px; padding: 32px 0; border-top: 1px solid rgba(255,255,255,.16); font-size: 13px; color: #babeca;">
+    <a href="#" aria-label="Archimae, naar de homepage" style="display: flex;"><svg viewBox="0 0 1041.8 251.19" role="img" aria-label="Archimae" style="height: 36px; width: auto; display: block;"><polygon points="49.95 0 0 125.59 128.03 125.59 177.98 0 49.95 0" fill="#e1dad0"/><polygon points="177.92 0 227.87 125.59 99.83 125.59 49.89 0 177.92 0" fill="#bda382"/><polygon points="128.03 125.59 177.98 251.19 49.95 251.19 0 125.59 128.03 125.59" fill="#5080b7"/><polygon points="99.83 125.59 49.89 251.19 177.92 251.19 227.87 125.59 99.83 125.59" fill="#18264f"/><g fill="#ffffff"><path d="M322.27,63.64h22.01l34.49,105.8h-19.87l-16.11-56.3c-3.37-11.19-6.470-23.26-9.58-34.88h-.65c-2.91,11.710-6.01,23.69-9.38,34.88l-16.24,56.3h-19.16L322.27,63.64ZM308.17,126.05h49.82v14.72h-49.82V126.05Z"/><path d="M395.72,63.64h35.66c22,0,38.95,7.76,38.95,31.38s-16.95,33.07-38.95,33.07h-16.89v41.35h-18.77V63.64ZM429.44,113.08c14.49,0,22.39-6.02,22.39-18.06s-7.9-16.37-22.39-16.37h-14.95v34.43H429.44ZM427.85,123.07l13.590-11.19,33.04,57.56h-21.1L427.85,123.07Z"/><path d="M490.78,116.89c0-34.62,21.68-55.19,48.47-55.19,13.27,0,23.81,6.34,30.48,13.39l-10.03,12.1c-5.44-5.43-11.78-9.19-20.06-9.19-17.21,0-29.57,14.56-29.57,38.31s11.39,38.760,29.12,38.76c9.380,0,16.63-4.33,22.58-10.87l10.03,11.78c-8.57,9.96-19.61,15.4-33.32,15.4C511.88,171.38,490.78,151.9,490.78,116.89Z"/><path d="M594.39,63.64h18.76v42.51h42.77v-42.51h18.77v105.8h-18.77v-46.92h-42.77v46.92h-18.76V63.64Z"/><path d="M706.5,63.64h18.76v105.8h-18.76V63.64Z"/><path d="M756.97,63.64h21.23l18.7,51.7c2.33,6.73,4.46,13.85,6.79,20.77h.65c2.33-6.92,4.33-14.04,6.66-20.77l18.32-51.7h21.22v105.8h-17.21v-48.41c0-9.77,1.49-23.84,2.39-33.64h-.64l-8.55,24.58-17.4,47.53h-11.13l-17.47-47.53-8.42-24.58h-.64c.9,9.8,2.390,23.87,2.39,33.64v48.41h-16.89V63.64Z"/><path d="M903.06,63.64h22l34.49,105.8h-19.87l-16.11-56.3c-3.36-11.19-6.47-23.26-9.58-34.88h-.64c-2.91,11.71-6.020,23.69-9.39,34.88l-16.24,56.3h-19.15L903.06,63.64ZM888.95,126.05h49.83v14.72h-49.83V126.05Z"/><path d="M976.51,63.64h63.67v15.79h-44.91v27.11h38.05v15.79h-38.05v31.32h46.530v15.79h-65.29V63.64Z"/></g></svg></a>
+    <a class="h7-f-aph" href="#" style="display: inline-flex; align-items: center; gap: 8px;">Architectuurfotografie: APHORMAE<svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M2 10 10 2M3.5 2H10v6.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a>
+    <span>© 2026 Archimae · <a href="#">Privacyverklaring</a></span>
+  </div>
+</footer>
+
+
+
+</div>
+<script>
+/* Home-v2 */
+(function(){
+// With reduced motion the film stays on its first frame; it plays again when the setting goes off.
+const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+const sync = () => document.querySelectorAll('.h7-video').forEach((v) => { if (mq.matches) { v.pause(); v.currentTime = 0; } else { v.play().catch(() => {}); } });
+sync();
+mq.addEventListener('change', sync);
+const media = document.querySelector('.h7-media');
+let ticking = false;
+const head = document.querySelector('.h7-head');
+const wides = document.querySelectorAll('.h7-wide');
+const gimgs = document.querySelectorAll('.h7-g-img img');
+const move = () => { ticking = false; head.classList.toggle('is-blend', window.scrollY > 880 - 46);
+  // Same speed as the hero: the photo lags half the scroll distance, measured from the moment its top meets the top of the screen.
+  wides.forEach((wide) => { const box = wide.getBoundingClientRect();
+    const wy = mq.matches ? 0 : Math.max(-440, Math.min(440, Math.round(-box.top * 0.5)));
+    wide.style.setProperty('--h7-wy', wy + 'px'); });
+  // Projectfoto's: lichte parallax, de foto schuift binnen zijn kader (max 8% van de hoogte).
+  gimgs.forEach((im) => { const r = im.parentNode.getBoundingClientRect(); if (r.bottom < 0 || r.top > window.innerHeight) return; const d = (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight; im.style.setProperty('--h7-gy', mq.matches ? '0px' : Math.round(Math.max(-1, Math.min(1, d)) * -0.08 * r.height) + 'px'); });
+  media.style.setProperty('--h7-py', mq.matches ? '0px' : Math.round(Math.min(window.scrollY, 880) * 0.5) + 'px'); };
+window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(move); } }, { passive: true });
+move();
+// Beeld schuift open met een schuine rand in de hoek van de kubusvlakken (0,3977 x de hoogte).
+// Gemeten op de scroll, niet met IntersectionObserver: die telt een volledig weggeknipt element als onzichtbaar.
+if (!mq.matches) {
+  let pend = [...document.querySelectorAll('.h7-rv')].filter((el) => { el.style.setProperty('--s', Math.round(el.offsetHeight * 0.3977) + 'px'); const pre = el.getBoundingClientRect().top > window.innerHeight; el.classList.toggle('is-pre', pre); return pre; });
+  const reveal = () => { pend = pend.filter((el) => { if (el.getBoundingClientRect().top < window.innerHeight) { el.classList.remove('is-pre'); return false; } return true; }); };
+  window.addEventListener('scroll', reveal, { passive: true });
+}
+// Subtiele smooth scroll (Lenis); zonder het script of bij minder beweging blijft gewoon scrollen over.
+if (mq.matches || window.Lenis) return;
+const js = document.createElement('script');
+js.src = 'https://cdn.jsdelivr.net/npm/lenis@1.3.31/dist/lenis.min.js';
+js.onload = () => {
+  const lenis = new window.Lenis({ lerp: 0.09, wheelMultiplier: 0.9 });
+  const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
+  requestAnimationFrame(raf);
+};
+document.head.appendChild(js);
+})();
+</script>
+</body>
+</html>

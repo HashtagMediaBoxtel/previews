@@ -18,6 +18,12 @@ Alle pagina's hebben `noindex` en `robots.txt` sluit zoekmachines uit.
 
 4. Commit en push. GitHub Pages staat binnen een minuut live.
 
+## Versies naast elkaar (zoals Archimae)
+
+Elke versie krijgt een eigen map (`archimae/v1/`, `archimae/v2/`); `archimae/index.html` is een overzicht met een kaart per versie.
+Een oude versie blijft staan zoals hij is; alleen de versie in `pages.json` wordt opnieuw geëxporteerd.
+Nieuwe versie: zet `"v3/index.html": "<Canvaspagina>"` in `pages.json`, draai de export, maak een schermafbeelding `v3/voorbeeld.jpg` (1440×900) en voeg een kaart toe aan het overzicht.
+
 ## Een pagina of klant toevoegen
 
 - Nieuwe pagina: zet een regel in `<klant>/pages.json`, bijvoorbeeld `"projecten/index.html": "Projecten"`, en draai de export.
