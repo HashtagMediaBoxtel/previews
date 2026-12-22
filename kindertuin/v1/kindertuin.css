@@ -1,5 +1,5 @@
 /* Kindertuin — gedeelde stylesheet: tokens als CSS-variabelen + componenten (bundle.css uit het design system). */
-@font-face { font-family: "Kids"; src: url("215de32e3f46492d37194f83a47b5cd2.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Kids"; src: url("../assets/215de32e3f46492d37194f83a47b5cd2.ttf") format("truetype"); font-display: swap; }
 :root {
   --blauw: #0077B4;
   --blauw-donker: #00629A;
@@ -161,7 +161,7 @@ body { margin: 0; font-family: var(--font-sans); font-size: 17px; line-height: 2
 .kt-sectie--navy .kt-klein { color: var(--tekst-zacht-op-donker); }
 
 /* Gras: grassprieten op de overgang naar de volgende sectie */
-.kt-gras { position: absolute; left: 0; right: 0; bottom: -1px; height: clamp(56px, 11vw, 150px); pointer-events: none; background: url("29f6be90af5315eb70c106bd705e28a5.webp") center bottom / 100% auto no-repeat; }
+.kt-gras { position: absolute; left: 0; right: 0; bottom: -1px; height: clamp(56px, 11vw, 150px); pointer-events: none; background: url("../assets/29f6be90af5315eb70c106bd705e28a5.webp") center bottom / 100% auto no-repeat; }
 .kt-gras--spiegel { transform: scaleX(-1); }
 .kt-sectie--met-gras { padding-bottom: calc(var(--sectie-y) + clamp(40px, 8vw, 110px)); }
 

@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
-"""Bouwt kindertuin/index.html uit het Claude Design-canvas.
+"""Bouwt kindertuin/<versie>/index.html uit het Claude Design-canvas.
 
-Gebruik: python3 kindertuin/build.py <map met .dc.html> <kindertuin.css> <site.css>
-De afbeeldingen staan al in kindertuin/assets/ als <blob-id>.<ext>; een nieuwe blob moet je daar eerst bij zetten.
+Gebruik: python3 kindertuin/build.py <versie, bv. v2> <map met .dc.html> <kindertuin.css> <site.css>
+Oude versies blijven staan zoals ze zijn. Nieuwe versie: kopieer preview.css en preview.js uit de vorige versiemap,
+bouw, maak <versie>/voorbeeld.jpg (1440x900) en zet een kaart in kindertuin/index.html.
+De afbeeldingen zijn gedeeld en staan al in kindertuin/assets/ als <blob-id>.<ext>; een nieuwe blob moet je daar eerst bij zetten.
 """
 import json, os, re, subprocess, sys
 
 HIER = os.path.dirname(os.path.abspath(__file__))
-src, *css = sys.argv[1:]
+versie, src, *css = sys.argv[1:]
+uit = os.path.join(HIER, versie)
+assert re.fullmatch(r'v\d+', versie) and os.path.isdir(uit), 'map bestaat niet: ' + uit
 assets = os.path.join(HIER, 'assets')
 bestanden = {f.split('.')[0]: f for f in os.listdir(assets)}
 # cache-buster: browsers houden css/js van GitHub Pages 10 min vast
@@ -21,8 +25,8 @@ def blobs(tekst, prefix):
     return re.sub(r'/_blob/([0-9a-f]{32})', vervang, tekst)
 
 
-for pad in css:  # stylesheets naar assets/, blob-urls relatief aan assets/
-    open(os.path.join(assets, os.path.basename(pad)), 'w').write(blobs(open(pad).read(), ''))
+for pad in css:
+    open(os.path.join(uit, os.path.basename(pad)), 'w').write(blobs(open(pad).read(), '../assets/'))
 
 out = json.loads(subprocess.check_output(['node', os.path.join(HIER, '..', '_tools', 'export-dc.js'), src, 'Home']))
 links, styles = [], []
@@ -41,17 +45,17 @@ html = f'''<!doctype html>
 <meta name="robots" content="noindex, nofollow">
 <title>Kindertuin · voorbeeld</title>
 {chr(10).join(links)}
-{chr(10).join(f'<link rel="stylesheet" href="assets/{os.path.basename(p)}{v(p)}">' for p in css)}
-<link rel="stylesheet" href="preview.css{v(os.path.join(HIER, 'preview.css'))}">
+{chr(10).join(f'<link rel="stylesheet" href="{os.path.basename(p)}{v(p)}">' for p in css)}
+<link rel="stylesheet" href="preview.css{v(os.path.join(uit, 'preview.css'))}">
 <style>
 {chr(10).join(styles)}
 </style>
 </head>
 <body>
 {body}
-<script src="preview.js{v(os.path.join(HIER, 'preview.js'))}"></script>
+<script src="preview.js{v(os.path.join(uit, 'preview.js'))}"></script>
 </body>
 </html>
 '''
-open(os.path.join(HIER, 'index.html'), 'w').write(blobs(html, 'assets/'))
-print('geschreven: kindertuin/index.html')
+open(os.path.join(uit, 'index.html'), 'w').write(blobs(html, '../assets/'))
+print('geschreven: kindertuin/%s/index.html' % versie)

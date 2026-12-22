@@ -1,0 +1,23 @@
+/* Scroll-overgang (alleen met JS en zonder 'minder beweging') */
+.kt-scroll .kt-hero__beeld > img { will-change: translate, scale; }
+.kt-scroll .kt-hero__gras { z-index: 2; will-change: translate; }
+.kt-scroll .kt-opvang__lijst > li {
+  opacity: 0; translate: 0 60px; scale: .94;
+  transition: opacity .35s ease calc(var(--n) * 80ms), translate .7s cubic-bezier(.34, 1.45, .64, 1) calc(var(--n) * 80ms), scale .7s cubic-bezier(.34, 1.45, .64, 1) calc(var(--n) * 80ms);
+}
+.kt-scroll .kt-opvang__lijst > li.kt-groei { opacity: 1; translate: 0 0; scale: 1; }
+/* gras schuift omhoog: lucht eronder aanvullen zodat de foto er niet onderuit komt */
+.kt-scroll .kt-hero__gras::after { content: ""; position: absolute; left: 0; right: 0; top: calc(100% - 2px); height: calc(var(--op, 0px) + 2px); background: var(--vlak-lucht); }
+/* Waarom: bloem bloeit open, play-knop ploept erin, bullets komen een voor een */
+.kt-scroll .kt-waarom__bloem { scale: .78; rotate: -10deg; opacity: 0; transition: scale 1.1s cubic-bezier(.34, 1.4, .64, 1), rotate 1.1s cubic-bezier(.34, 1.4, .64, 1), opacity .6s ease; }
+.kt-scroll .kt-waarom__play { scale: 0; transition: scale .5s cubic-bezier(.34, 1.6, .64, 1) .15s; }
+.kt-scroll .kt-waarom__punten li { opacity: 0; translate: -14px 0; transition: opacity .45s ease calc(var(--n) * 110ms + .15s), translate .45s ease calc(var(--n) * 110ms + .15s); }
+.kt-scroll .kt-groei.kt-waarom__bloem, .kt-scroll .kt-groei.kt-waarom__play { scale: 1; rotate: 0deg; opacity: 1; }
+.kt-scroll .kt-waarom__punten li.kt-groei { opacity: 1; translate: 0 0; }
+/* Gras hoort bij de volgende sectie: alles na de hero schuift even ver mee omhoog (Wal 2026-12-11) */
+.kt-scroll main > .kt-hero ~ * { position: relative; z-index: 1; }
+/* eerste sectie na de hero schuift in de opmaak omhoog (geen translate), zodat de pagina mee korter wordt en er onder de footer geen witruimte ontstaat */
+.kt-scroll main > .kt-hero + * { margin-top: var(--sectie-op, 0px); }
+/* hero zonder eigen stapellaag: foto onder de secties, gras (z 2) erboven, zodat de sectie onder het gras door omhoog schuift */
+.kt-scroll .kt-hero { z-index: auto; }
+.kt-scroll .kt-hero__gras::after { content: none; }

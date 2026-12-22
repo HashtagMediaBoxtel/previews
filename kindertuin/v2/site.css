@@ -235,9 +235,9 @@
 .kt-mobiel__item svg{width:22px;height:22px;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
 .kt-mobiel__item[aria-expanded="true"] svg{transform:rotate(180deg)}
 .kt-mobiel__sub{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s cubic-bezier(.2,.7,.2,1)}
-.kt-mobiel__sub>ul{overflow:hidden;min-height:0}
+.kt-mobiel__inhoud{overflow:hidden;min-height:0}
 .kt-mobiel__sub--open{grid-template-rows:1fr}
-.kt-mobiel__sub--open>ul{padding-bottom:12px}
+.kt-mobiel__sub--open>.kt-mobiel__inhoud{padding-bottom:12px}
 .kt-mobiel__sub a{display:flex;align-items:center;justify-content:space-between;min-height:44px;font:600 16px/22px var(--font-sans);color:var(--tekst);text-decoration:none}
 .kt-mobiel__sub a svg{width:18px;height:18px;color:var(--navy)}
 .kt-mobiel__acties{display:flex;flex-direction:column;gap:10px}
@@ -562,3 +562,61 @@
 /* Hero: payoff midden in het vrije fotovlak tussen header en zoeker, op elk scherm; mobiel iets hoger (Wal 2026-12-14) */
 .kt-hero__inhoud>.kt-hero__payoff{margin-block:auto}
 @media (max-width:760px){.kt-hero__inhoud>.kt-hero__payoff{translate:0 -20px}}
+/* Hero v4: header recht met afgeronde zijkanten onder, geen golf (feedbackmoment 1, 2026-12-17).
+   Menu's groeien uit de header: ze liggen een ronding hoog achter de pil en de onderrand schuift via clip-path omlaag; de inhoud staat stil. */
+.kt-header--recht{--r:var(--radius-l);--dicht:inset(0 0 calc(100% - var(--r)) 0 round 0 0 var(--r) var(--r));--open:inset(0 0 0 0 round 0 0 var(--r) var(--r))}
+.kt-header--recht .kt-header__pil::after,.kt-header--recht .kt-mega::after,.kt-header--recht .kt-mobiel::after{display:none}
+.kt-header--recht .kt-header__pil{border-radius:0 0 var(--r) var(--r)}
+.kt-header--recht .kt-mega,.kt-header--recht .kt-mobiel{top:calc(100% - var(--r));transform:none;clip-path:var(--dicht);transition:clip-path .4s cubic-bezier(.2,.7,.2,1),visibility 0s .4s}
+.kt-header--recht .kt-mega{padding-top:calc(24px + var(--r))}
+.kt-header--recht .kt-mobiel{height:calc(var(--scherm,100svh) - 86px + var(--r))}
+.kt-header--recht .kt-mobiel__binnen{padding-top:calc(8px + var(--r))}
+.kt-header--recht .kt-mega--open,.kt-header--recht .kt-mobiel--open{clip-path:var(--open);transition:clip-path .4s cubic-bezier(.2,.7,.2,1)}
+.kt-header--recht .kt-mega--in-links,.kt-header--recht .kt-mega--in-rechts,.kt-header--recht .kt-mega--uit-links,.kt-header--recht .kt-mega--uit-rechts{clip-path:var(--open);transition:none}
+@media (prefers-reduced-motion:reduce){.kt-header--recht .kt-mega,.kt-header--recht .kt-mobiel{transition:none}}
+/* Inschrijven als primaire knop; op tablet en mobiel zichtbaar in de balk, naast een rustige menuknop (feedbackmoment 1) */
+.kt-header__inschrijven{display:none}
+@media (max-width:1100px){
+.kt-header__inschrijven{display:inline-flex;margin-left:auto;margin-right:8px;min-height:48px;padding-inline:20px}
+.kt-header__pil:has(.kt-header__inschrijven) .kt-header__menuknop,.kt-header__pil:has(.kt-header__inschrijven) .kt-header__menuknop:hover{background:var(--vlak-lucht);color:var(--navy)}}
+@media (max-width:480px){.kt-header__inschrijven{padding-inline:16px;font-size:15px}}
+/* Beeldmasker Waarom: cirkel (standaard) of bloem, instelbaar per component */
+.kt-waarom__beeld--cirkel .kt-waarom__bloem{-webkit-mask:none;mask:none;border-radius:50%;overflow:hidden}
+.kt-waarom__beeld--cirkel .kt-waarom__play{top:50%}
+/* Luchtverloop: loopt van Opvangsoorten t/m Waarom en eindigt daar op wit; Plaatsen is een eigen wit vlak (stap 3, feedbackmoment 1) */
+.kt-waarom{background:linear-gradient(180deg,var(--vlak-lucht) 0%,var(--vlak-lucht) 25%,var(--wit) 100%)}
+.kt-sectie.kt-plaatsen{padding-top:clamp(56px,6vw,96px)}
+@media (max-width:380px){.kt-header--vol .kt-header__pil:has(.kt-header__inschrijven){padding-inline:14px 8px}.kt-header__pil:has(.kt-header__inschrijven) .kt-logo img.kt-logo__beeld{width:128px}}
+@media (max-width:1100px){.kt-header__inschrijven,.kt-header__pil:has(.kt-header__inschrijven) .kt-header__menuknop{flex:none}}
+@media (max-width:480px){.kt-header--vol .kt-header__pil:has(.kt-header__inschrijven){padding-inline:16px 10px}.kt-header__pil:has(.kt-header__inschrijven) .kt-logo img.kt-logo__beeld{width:142px}}
+@media (max-width:380px){.kt-header__pil:has(.kt-header__inschrijven) .kt-logo img.kt-logo__beeld{width:122px}}
+/* Beeld van Waarom hangt over de volgende sectie (Dichtbij); die krijgt boven extra ruimte zodat de link rechtsboven vrij blijft */
+/* !important: het scrolleffect van de preview zet alle secties op z-index 1 */
+.kt-waarom{--over:clamp(48px,7vw,120px);position:relative;z-index:2!important;padding-bottom:0}
+.kt-waarom__beeld{margin-bottom:calc(-1*var(--over))}
+.kt-sectie.kt-plaatsen{padding-top:calc(clamp(48px,7vw,120px) + clamp(40px,4vw,64px))}
+/* Nieuwe dropdown (tweak dropdown op Header, Hero v4 en Home): groepjes met Kids-kop, kleur per leeftijdsgroep, geen lijntjes en pijltjes */
+[data-groep="kdv"]{--groep:var(--blauw-donker);--bol:var(--blauw);--vlak:var(--vlak-lucht)}
+[data-groep="pov"]{--groep:var(--oranje-donker);--bol:var(--oranje);--vlak:var(--vlak-oranje)}
+[data-groep="bso"]{--groep:var(--gras-donker);--bol:var(--gras);--vlak:var(--vlak-gras)}
+.kt-mega[data-dropdown="nieuw"]{grid-template-columns:minmax(0,6fr) minmax(0,7fr);gap:clamp(32px,4vw,64px);align-items:center}
+.kt-mega[data-dropdown="nieuw"] .kt-mega__uitgelicht{padding:0;border-radius:var(--radius-l);background:var(--vlak);overflow:hidden;align-items:stretch}
+.kt-mega[data-dropdown="nieuw"] .kt-mega__foto{border-radius:0;height:100%;min-height:220px;aspect-ratio:auto;position:relative}
+.kt-mega[data-dropdown="nieuw"] .kt-mega__foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0}
+.kt-mega[data-dropdown="nieuw"] .kt-mega__tekst{align-self:center;padding:24px 24px 24px 0}
+.kt-mega[data-dropdown="nieuw"] .kt-mega__uitgelicht .kt-badge{background:var(--wit)}
+.kt-mega[data-dropdown="nieuw"] .kt-mega__uitgelicht .kt-link{color:var(--groep)}
+.kt-mega[data-dropdown="nieuw"] .kt-mega__uitgelicht .kt-link svg{display:none}
+.kt-mega__groepen{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,3vw,48px);align-items:start}
+.kt-menugroep .kt-payoff{margin-bottom:8px;font-size:24px;line-height:30px;color:var(--groep)}
+.kt-menugroep ul{margin:0;padding:0;list-style:none}
+.kt-menugroep a,.kt-mobiel__sub .kt-menugroep a{display:flex;align-items:center;justify-content:flex-start;gap:12px;min-height:44px;font:600 17px/24px var(--font-sans);color:var(--navy);text-decoration:none;transition:color .2s}
+.kt-menugroep a::before{content:"";flex:none;width:9px;height:9px;background:var(--bol);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M37 1C52 1 66 4 76 15C86 26 96 36 99 50C100 62 96 80 88 90C80 98 68 100 56 99C40 98 28 93 18 82C9 72 5 56 2 42C0 27 6 13 17 6C23 2 30 1 37 1Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M37 1C52 1 66 4 76 15C86 26 96 36 99 50C100 62 96 80 88 90C80 98 68 100 56 99C40 98 28 93 18 82C9 72 5 56 2 42C0 27 6 13 17 6C23 2 30 1 37 1Z'/%3E%3C/svg%3E") center/contain no-repeat;transition:scale .25s cubic-bezier(.34,1.6,.64,1)}
+.kt-menugroep a:hover{color:var(--groep);text-decoration:underline;text-underline-offset:4px}
+.kt-menugroep a:hover::before{scale:1.5}
+@media (max-width:1300px){.kt-mega[data-dropdown="nieuw"] .kt-mega__uitgelicht{grid-template-columns:minmax(0,3fr) minmax(0,4fr);gap:16px}.kt-mega[data-dropdown="nieuw"]{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media (max-width:1100px){
+.kt-mobiel__groepen{display:grid;gap:12px;padding:16px 18px;border-radius:var(--radius-m);background:var(--vlak)}
+.kt-mobiel__sub .kt-mobiel__alles{justify-content:flex-start;min-height:44px;color:var(--groep);text-decoration:underline;text-underline-offset:4px}
+.kt-mobiel__groepen .kt-menugroep .kt-payoff{margin-bottom:0;font-size:22px;line-height:28px}}
+@media (prefers-reduced-motion:reduce){.kt-menugroep a::before{transition:none}}
