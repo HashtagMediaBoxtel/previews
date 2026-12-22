@@ -562,8 +562,3 @@
 /* Hero: payoff midden in het vrije fotovlak tussen header en zoeker, op elk scherm; mobiel iets hoger (Wal 2026-12-14) */
 .kt-hero__inhoud>.kt-hero__payoff{margin-block:auto}
 @media (max-width:760px){.kt-hero__inhoud>.kt-hero__payoff{translate:0 -20px}}
-/* Hero v4: header recht met afgeronde zijkanten onder, geen golf; uitklapmenu's nemen de ronding over (feedbackmoment 1, 2026-12-17) */
-.kt-header--recht .kt-header__pil::after,.kt-header--recht .kt-mega::after,.kt-header--recht .kt-mobiel::after{display:none}
-.kt-header--recht .kt-header__pil{border-radius:0 0 var(--radius-l) var(--radius-l);transition:border-radius 0s .4s}
-.kt-header--recht .kt-header__binnen:has(.kt-mega--open) .kt-header__pil,.kt-header--recht .kt-header__binnen:has(.kt-mobiel--open) .kt-header__pil{border-radius:0;transition:none}
-.kt-header--recht .kt-mega,.kt-header--recht .kt-mobiel{border-radius:0 0 var(--radius-l) var(--radius-l)}
