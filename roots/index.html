@@ -14,11 +14,11 @@
 <body>
 <header class="kop">
   <div class="kop__links">
-    <button class="kop__menu" type="button" aria-label="Menu openen"><svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 1h22M0 7h22M0 13h13"/></svg></button>
+    <button class="kop__menu" type="button" aria-label="Menu openen" aria-haspopup="dialog" data-paneel="menu"><svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 1h22M0 7h22M0 13h13"/></svg></button>
     <nav aria-label="Hoofdmenu"><a href="#">SPACES</a><a href="#">SESSIONS</a><a href="#">EXPERIENCE</a><a href="#">NEST</a></nav>
   </div>
   <a class="kop__logo" href="#"><img src="assets/logo-wit.svg" width="116" height="72" alt="ROOTS, naar de homepage"></a>
-  <a class="knop knop--glas" href="#" aria-label="Vraag een voorstel aan"><span class="kop__lang">Vraag een voorstel aan</span><span class="kop__kort">Voorstel</span></a>
+  <button class="knop" type="button" aria-label="Vraag een voorstel aan" aria-haspopup="dialog" data-paneel="aanvraag"><span class="kop__lang">Vraag een voorstel aan</span><span class="kop__kort">Voorstel</span></button>
 </header>
 <main>
   <section class="hero">
@@ -35,11 +35,68 @@
       <span class="hero__lijn"></span>
       <a class="knop" href="#">Bekijk locaties</a>
     </div>
-    <button class="hero__pauze" type="button" aria-label="Beelden stilzetten">
-      <svg class="hero__pauze-aan" width="14" height="16" viewBox="0 0 14 16" fill="currentColor" aria-hidden="true"><path d="M1 0h4v16H1zM9 0h4v16H9z"/></svg>
-      <svg class="hero__pauze-uit" width="14" height="16" viewBox="0 0 14 16" fill="currentColor" aria-hidden="true"><path d="M1 0v16l13-8z"/></svg>
-    </button>
   </section>
 </main>
+<dialog class="paneel" id="menu" aria-label="Menu">
+  <button class="paneel__sluit" type="button" aria-label="Sluiten"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M1 1l14 14M15 1L1 15"/></svg></button>
+  <nav class="paneel__hoofd" aria-label="Alle pagina's">
+    <h2>Menu</h2>
+    <ul class="paneel__groot">
+      <li><a href="#">Spaces</a></li>
+      <li><a href="#">Sessions</a></li>
+      <li><a href="#">Experience</a></li>
+      <li><a href="#">Nest</a></li>
+      <li><a href="#">Over ROOTS</a></li>
+    </ul>
+  </nav>
+  <div class="paneel__kolommen">
+    <div>
+      <h2>Spaces</h2>
+      <ul>
+        <li><a href="#">BASE</a></li>
+        <li><a href="#">PIT</a></li>
+        <li><a href="#">NEXT</a></li>
+        <li><a href="#">Prijzen &amp; boeken</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Over ROOTS</h2>
+      <ul>
+        <li><a href="#">Reviews</a></li>
+        <li><a href="#">Praktijkvoorbeelden</a></li>
+        <li><a href="#">Inspiratie</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="paneel__voet"><span><span class="paneel__sterren" aria-hidden="true">★★★★★</span> <strong>4,9</strong> / 76 Google-reviews</span><a href="tel:+31653678833">+31 (0)6 53678833</a></div>
+</dialog>
+<dialog class="paneel paneel--rechts" id="aanvraag" aria-label="Vraag een voorstel aan">
+  <button class="paneel__sluit" type="button" aria-label="Sluiten"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M1 1l14 14M15 1L1 15"/></svg></button>
+  <div class="paneel__hoofd">
+    <h2>Waar mogen we een voorstel voor maken?</h2>
+    <ul class="paneel__groot">
+      <li><a href="#">Een locatie<small>BASE, PIT of NEXT, tot 30 personen</small></a></li>
+      <li><a href="#">Een sessie<small>Met een begeleider die past bij jullie vraag</small></a></li>
+      <li><a href="#">Alles geregeld<small>Van het eerste idee tot en met de dag zelf</small></a></li>
+    </ul>
+  </div>
+  <div class="paneel__kolommen">
+    <div>
+      <h2>Liever persoonlijk</h2>
+      <ul>
+        <li><a href="tel:+31653678833">+31 (0)6 53678833</a></li>
+        <li><a href="mailto:info@roots.nl">info@roots.nl</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Locaties</h2>
+      <ul>
+        <li><a href="#">BASE en PIT, Haaren</a></li>
+        <li><a href="#">NEXT, Biezenmortel</a></li>
+      </ul>
+    </div>
+  </div>
+</dialog>
 </body>
 </html>
