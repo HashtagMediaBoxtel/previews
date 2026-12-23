@@ -4,4 +4,4 @@
 - De links en de menuknop doen nog niets. Het uitklapmenu moet nog worden ontworpen; "Over ROOTS" komt daarin.
 - Beweegt: drie foto's met een ronde van 36 s (12 s per foto, maximaal 4% zoom). Met "minder beweging" staat alleen de eerste foto er. De pauzeknop zet alles stil.
 - Tablet en mobiel zijn afgeleid van het ontwerp voor desktop en nog niet apart ontworpen.
-- Het teken boven de titel bestaat uit de twee O's uit het logo.
+- De hero is 200 px hoger dan het scherm: de lijn loopt onder de schermrand door en de knop komt na scrollen in beeld. De foto blijft daarbij staan (sticky).
