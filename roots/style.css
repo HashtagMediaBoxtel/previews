@@ -43,7 +43,7 @@ h1 { margin: 0; font-family: "Playfair Display", "Times New Roman", serif; font-
 .hero__tekst { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; padding: 0 32px 72px; text-align: center; text-shadow: 0 0 6px rgb(34 42 30 / .5), 0 0 28px rgb(34 42 30 / .75); pointer-events: none; }
 /* Twee regels van 1.04em: zo staat het midden van de kop op het midden van het scherm */
 .hero h1 { margin-top: calc(var(--scherm) / 2 - 1.04em); font-size: clamp(56px, 6.1vw, 104px); line-height: 1.04; }
-.hero__tekst p { margin: 28px 0 0; font-size: 16px; font-weight: 400; line-height: 1.4; letter-spacing: .08em; text-transform: uppercase; text-shadow: 0 0 4px rgb(34 42 30 / .7), 0 0 14px rgb(34 42 30 / .8), 0 0 28px rgb(34 42 30 / .6); }
+.hero__tekst p { margin: 28px 0 0; font-size: 16px; font-weight: 400; -webkit-font-smoothing: antialiased; line-height: 1.4; letter-spacing: .08em; text-transform: uppercase; text-shadow: 0 0 4px rgb(34 42 30 / .7), 0 0 14px rgb(34 42 30 / .8), 0 0 28px rgb(34 42 30 / .6); }
 .hero__lijn { flex: 1; width: 1px; margin-block: 40px; background: currentColor; }
 .hero__tekst .knop { text-shadow: none; pointer-events: auto; }
 .hero__pauze { position: absolute; right: var(--rand); bottom: 40px; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 999px; background: var(--surface); color: var(--ink); cursor: pointer; transition: background-color .25s, color .25s; }
