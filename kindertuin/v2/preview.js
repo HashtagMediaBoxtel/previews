@@ -48,11 +48,20 @@
   acties.vorige = () => zetDia(dia - 1);
   acties.volgende = () => zetDia(dia + 1);
   stippen.forEach((s, k) => { acties['ga' + k] = () => zetDia(k + (dia >= stippen.length ? stippen.length : 0)); });
+  // Zoeker op Home: zoekopdracht klaarzetten voor Vind een locatie. In het thema een gewoon formulier naar /locaties/
+  const zoeker = $('.kt-zoeker');
+  if (zoeker) zoeker.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const lijst = $('select', zoeker);
+    const soort = lijst.offsetWidth ? [lijst.value].filter(Boolean) : $$('input[type=checkbox]:checked', zoeker).map((i) => i.value);
+    try { sessionStorage.setItem('kt-zoek', JSON.stringify({ zoek: $('.kt-zoeker__invoer').value, soort, tijd: Date.now() })); } catch (fout) {}
+    location.href = 'vind-een-locatie/';
+  });
   ['click', 'mouseenter', 'mouseleave'].forEach((ev) => $$('[data-dc-' + ev + ']').forEach((el) => el.addEventListener(ev, () => acties[el.getAttribute('data-dc-' + ev)](el))));
   $$('a[href="#"]').forEach((a) => a.addEventListener('click', (e) => e.preventDefault()));
 
   // --- Scroll-overgang: gras-parallax + cards groeien uit het gras
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!$('.kt-hero') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   document.documentElement.classList.add('kt-scroll');
   const hero = $('.kt-hero'), foto = $('.kt-hero__beeld > img'), gras = $('.kt-hero__gras');
   let gepland = false;

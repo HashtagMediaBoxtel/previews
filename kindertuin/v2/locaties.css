@@ -1,0 +1,154 @@
+/* Kindertuin — Vind een locatie: locatievinder (zoekbalk, lijst, kaart), locatiekaartje, kaartpin en plaatslinks. Bovenop kindertuin.css en site.css. Concept 2026-12-22. */
+.kt-vinder{--locatie-hoogte:196px;background:var(--vlak-lucht);color:var(--tekst);padding-block:clamp(28px,3.4vw,48px) clamp(48px,6vw,88px)}
+/* Onder de absolute header van de pagina */
+.kt-pagina .kt-vinder{padding-bottom:clamp(32px,4vw,56px);padding-top:calc(88px + clamp(36px,4vw,56px))}
+.kt-vinder__kop{display:grid;gap:10px;margin-bottom:clamp(20px,2.2vw,32px)}
+.kt-vinder__kop .kt-h1{color:var(--navy);font-size:clamp(30px,2.6vw + 1rem,48px)}
+/* Zoekbalk */
+.kt-vinder__balk{display:flex;align-items:center;gap:12px clamp(20px,2.4vw,36px);padding:14px clamp(14px,2vw,28px) 14px 14px;border-radius:var(--radius-l);background:var(--wit);box-shadow:0 1px 2px rgba(15,27,49,.06),0 8px 24px rgba(15,27,49,.07)}
+.kt-vinder__veld{position:relative;flex:1 1 380px;max-width:520px;min-width:0}
+.kt-vinder__veld input{width:100%;min-height:60px;padding:0 72px 0 50px;border:1.5px solid transparent;border-radius:var(--radius-m);background:#EFF1F4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230F1B31' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3C/svg%3E") 18px center/20px no-repeat;font:400 17px/24px var(--font-sans);color:var(--tekst);box-sizing:border-box;transition:background-color .2s,border-color .2s}
+.kt-vinder__veld input::placeholder{color:var(--tekst-zacht);opacity:1}
+.kt-vinder__veld input:hover,.kt-vinder__veld input:focus{border-color:var(--navy)}
+.kt-vinder__veld input:focus{background-color:var(--wit)}
+.kt-vinder__veld .kt-knop--icoon{position:absolute;right:6px;top:6px;width:48px;height:48px;min-height:48px;border-radius:calc(var(--radius-m) - 6px)}
+.kt-vinder__soorten{display:flex;flex-wrap:wrap;gap:0 clamp(16px,1.8vw,28px);min-width:0;margin:0;padding:0;border:0}
+.kt-vinder__soorten legend,.kt-vinder__label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.kt-vinder .kt-vinkje input:checked{background-color:var(--navy);border-color:var(--navy)}
+.kt-vinder__fout{margin:12px 0 0 14px;font-weight:600;color:var(--fout)}
+/* Lijst en kaart naast elkaar */
+.kt-vinder__resultaat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px clamp(28px,2.4vw,36px);--kaart-hoogte:max(420px,min(3*var(--locatie-hoogte) + 32px,100svh - 48px));margin-top:clamp(20px,2.2vw,32px)}
+.kt-vinder__tel{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.kt-vinder__tel h2{margin:0;font:700 21px/28px var(--font-display);color:var(--navy)}
+.kt-vinder__uitleg{grid-column:1/-1;margin:-14px 0 0;font-size:15px;line-height:22px;color:var(--tekst-zacht)}
+.kt-vinder__lijst{display:grid;gap:16px;margin:0;padding:0;list-style:none}
+.kt-vinder__meer{grid-column:1/-1;display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;margin-top:8px}
+.kt-vinder__meer span{font-size:15px;color:var(--tekst-zacht)}
+/* Desktop: de lijst scrolt in een eigen vak, even hoog als de kaart. Marge en padding houden rand en schaduw van de kaartjes heel */
+@media (min-width:901px){
+.kt-vinder__kolom{height:var(--kaart-hoogte);margin:-6px -22px -6px -24px;padding:6px 14px 6px 24px;overflow-y:scroll;scrollbar-color:auto}
+.kt-vinder__kolom::-webkit-scrollbar{width:8px}
+.kt-vinder__kolom::-webkit-scrollbar-track{margin-block:6px;border-radius:4px;background:rgba(15,27,49,.08)}
+.kt-vinder__kolom::-webkit-scrollbar-thumb{border-radius:4px;background:var(--navy)}
+@supports not selector(::-webkit-scrollbar){.kt-vinder__kolom{scrollbar-width:thin;scrollbar-color:var(--navy) rgba(15,27,49,.08)}}
+.kt-vinder__meer{display:none}}
+/* Locatiekaartje */
+.kt-locatie{position:relative;display:grid;grid-template-columns:clamp(128px,14.5vw,212px) minmax(0,1fr);min-height:var(--locatie-hoogte);border-radius:var(--radius-l);overflow:hidden;background:var(--wit);box-shadow:0 1px 2px rgba(15,27,49,.06),0 8px 24px rgba(15,27,49,.07);transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s,background-color .3s}
+.kt-locatie:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(15,27,49,.08),0 14px 32px rgba(15,27,49,.12)}
+/* gekozen op de kaart */
+.kt-locatie--gekozen{background:var(--vlak-oranje)}
+.kt-locatie--gekozen .kt-badge:not(.kt-badge--sport){background:var(--wit)}
+.kt-locatie__foto{position:relative;overflow:hidden}
+.kt-locatie__foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.kt-locatie:hover .kt-locatie__foto img{transform:scale(1.03)}
+.kt-locatie__dichtst{position:absolute;left:10px;bottom:10px;padding:5px 11px;border-radius:var(--radius-rond);background:var(--navy);color:var(--wit);font:600 12px/16px var(--font-sans)}
+.kt-locatie__inhoud{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:20px 24px}
+.kt-locatie__kop{display:flex;align-items:baseline;justify-content:space-between;gap:12px;width:100%}
+.kt-locatie__naam{margin:0;font:700 20px/26px var(--font-display);color:var(--navy);text-wrap:balance}
+.kt-locatie__naam a{color:inherit;text-decoration:none}
+/* hele kaartje klikbaar via de naam */
+.kt-locatie__naam a::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.kt-locatie__naam a:focus-visible{outline:none}
+.kt-locatie:has(.kt-locatie__naam a:focus-visible){outline:3px solid var(--focus);outline-offset:2px}
+.kt-locatie__afstand{flex:none;font:600 14px/20px var(--font-sans);color:var(--tekst-zacht);font-variant-numeric:tabular-nums}
+.kt-locatie__adres{margin:0;font-size:15px;line-height:22px;color:var(--tekst-zacht)}
+.kt-locatie__acties{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:auto;font-size:15px}
+.kt-locatie__acties .kt-link{position:relative;z-index:1;display:inline-flex;align-items:center;min-height:32px;color:var(--navy)}
+.kt-locatie__acties a.kt-link::after{content:"";position:absolute;inset:-6px -8px}
+.kt-locatie__acties .kt-link--pijl{z-index:0;gap:6px;color:var(--oranje-donker)}
+.kt-locatie:hover .kt-link--pijl svg{transform:translateX(3px)}
+/* Kaart */
+.kt-kaartvak{position:relative;height:var(--kaart-hoogte);border-radius:var(--radius-l);overflow:clip;background:#F3F8EF;isolation:isolate;touch-action:none;cursor:grab;user-select:none}
+.kt-kaartvak--sleept{cursor:grabbing}
+.kt-kaartvak__beeld,.kt-pin,.kt-kaartvak__plaats,.kt-kaartvak__jij{position:absolute;transition:left .7s cubic-bezier(.3,.1,.2,1),top .7s cubic-bezier(.3,.1,.2,1),width .7s cubic-bezier(.3,.1,.2,1),height .7s cubic-bezier(.3,.1,.2,1)}
+.kt-kaartvak--sleept .kt-kaartvak__beeld,.kt-kaartvak--sleept .kt-pin,.kt-kaartvak--sleept .kt-kaartvak__plaats,.kt-kaartvak--sleept .kt-kaartvak__jij{transition:none}
+.kt-kaartvak__beeld{display:block;max-width:none;pointer-events:none}
+.kt-kaartvak__tegel{animation:kt-tegel .35s .55s both}
+@keyframes kt-tegel{from{opacity:0}}
+.kt-kaartvak__plaats{z-index:1;transform:translate(-50%,-50%);font:600 12px/16px var(--font-sans);color:var(--tekst-zacht);text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;white-space:nowrap;pointer-events:none}
+.kt-kaartvak__plaats--groot{font-size:14px;color:var(--navy)}
+.kt-pin{z-index:2;display:block;padding:0;border:0;background:none;color:var(--wit);cursor:pointer}
+.kt-pin svg{display:block;overflow:visible;filter:drop-shadow(0 3px 5px rgba(15,27,49,.28))}
+.kt-pin__vorm{fill:var(--oranje-fel);transition:fill .2s}
+.kt-pin:hover,.kt-pin--actief,.kt-pin:focus-visible{z-index:4}
+.kt-pin:hover .kt-pin__vorm,.kt-pin--actief .kt-pin__vorm{fill:var(--navy)}
+.kt-pin__tal{position:absolute;left:0;right:0;text-align:center;font:700 16px/20px var(--font-sans);pointer-events:none}
+.kt-pin:focus-visible{outline:3px solid var(--focus);outline-offset:4px;border-radius:12px}
+/* pin per gebouw: druppel, punt op het adres */
+.kt-pin--gebouw{width:40px;height:50px;transform:translate(-50%,-100%)}
+.kt-pin--gebouw .kt-pin__tal{top:10px}
+/* pin per plaats: cirkel met aantal en de plaatsnaam ernaast */
+.kt-pin--plaats{width:48px;height:48px;transform:translate(-50%,-50%)}
+.kt-pin--plaats .kt-pin__tal{top:13px;font-size:18px;line-height:22px}
+.kt-pin__naam{position:absolute;top:50%;left:calc(100% + 2px);transform:translateY(-50%);padding:3px 10px;border-radius:var(--radius-rond);background:var(--wit);color:var(--navy);font:700 14px/20px var(--font-sans);white-space:nowrap;box-shadow:0 2px 8px rgba(15,27,49,.14)}
+.kt-pin__naam--links{left:auto;right:calc(100% + 2px)}
+.kt-kaartvak__jij{z-index:3;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;width:20px;pointer-events:none}
+.kt-kaartvak__jij::before{content:"";flex:none;width:20px;height:20px;border:4px solid var(--wit);border-radius:50%;background:var(--blauw-fel);box-shadow:0 0 0 8px rgba(0,145,214,.2),0 2px 6px rgba(15,27,49,.3);box-sizing:border-box}
+.kt-kaartvak__jij span{padding:2px 9px;border-radius:var(--radius-rond);background:var(--wit);color:var(--navy);font:700 13px/20px var(--font-sans);white-space:nowrap;box-shadow:0 2px 8px rgba(15,27,49,.14)}
+.kt-kaartvak__zoom{position:absolute;z-index:5;right:16px;top:16px;display:grid;gap:8px}
+.kt-kaartvak__zoom button{display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:12px;background:var(--wit);color:var(--navy);box-shadow:0 2px 8px rgba(15,27,49,.16);cursor:pointer}
+.kt-kaartvak__zoom button:hover{background:#EFF1F4}
+.kt-kaartvak__zoom svg{width:20px;height:20px}
+.kt-kaartvak__bron{position:absolute;z-index:3;right:0;bottom:0;padding:2px 10px;border-radius:8px 0 0;background:rgba(255,255,255,.85);font:400 11px/16px var(--font-sans);color:var(--tekst-zacht);text-decoration:none}
+/* Kaartje bij een pin: adres met alle opvang in dat gebouw */
+.kt-pinkaart{position:absolute;z-index:6;left:16px;right:16px;bottom:32px;max-width:380px;margin-inline:auto;padding:18px 20px 12px;border-radius:20px;background:var(--wit);box-shadow:0 12px 36px rgba(15,27,49,.24);cursor:auto;box-sizing:border-box}
+.kt-pinkaart__adres{margin:0;padding-right:40px;font:700 17px/24px var(--font-display);color:var(--navy)}
+.kt-pinkaart__plaats{margin:0 0 8px;font-size:14px;line-height:20px;color:var(--tekst-zacht)}
+.kt-pinkaart ul{margin:0;padding:0;list-style:none}
+.kt-pinkaart li a{display:flex;align-items:center;gap:10px;min-height:44px;border-top:1px solid rgba(15,27,49,.08);color:var(--navy);font:600 15px/20px var(--font-sans);text-decoration:none}
+.kt-pinkaart li a:hover span:first-child{text-decoration:underline;text-underline-offset:4px}
+.kt-pinkaart li .kt-badge{margin-left:auto}
+.kt-pinkaart li svg{flex:none;width:18px;height:18px;color:var(--oranje-fel)}
+.kt-pinkaart__sluit{position:absolute;right:8px;top:8px;display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:var(--navy);cursor:pointer}
+.kt-pinkaart__sluit:hover{background:#EFF1F4}
+.kt-pinkaart__sluit svg{width:20px;height:20px}
+/* Mobiel: toggle Lijst/Kaart naast het aantal, blijft bovenaan staan bij het scrollen */
+.kt-vinder__toggle{display:none}
+/* Korte schaduw, zodat het scrollvak hem niet afkapt */
+@media (min-width:901px){.kt-vinder__kolom .kt-locatie{box-shadow:0 1px 3px rgba(15,27,49,.12)}.kt-vinder__kolom .kt-locatie:hover{box-shadow:0 2px 5px rgba(15,27,49,.2)}}
+@media (max-width:1240px){.kt-vinder__balk{flex-wrap:wrap}.kt-vinder__veld{flex-basis:100%;max-width:none}.kt-vinder__soorten{padding-left:4px}}
+@media (max-width:1100px){.kt-pagina .kt-vinder{padding-top:calc(68px + 28px)}.kt-locatie__inhoud{padding:16px 18px}}
+@media (max-width:900px){
+.kt-vinder__later{display:none}
+.kt-vinder__resultaat{grid-template-columns:minmax(0,1fr)}
+.kt-vinder--lijst .kt-vinder__kaartkolom,.kt-vinder--kaart .kt-vinder__kolom,.kt-vinder--kaart .kt-vinder__meer{display:none}
+.kt-vinder--kaart{padding-bottom:0}
+.kt-pagina .kt-vinder--kaart{padding-bottom:0}
+.kt-vinder__resultaat{margin-top:12px;row-gap:8px}
+.kt-vinder__tel{position:sticky;top:0;z-index:7;margin-inline:calc(-1*var(--goot));padding:8px var(--goot);background:var(--vlak-lucht)}
+.kt-vinder__tel h2{font-size:19px;line-height:24px}
+.kt-vinder__uitleg{margin:-6px 0 6px}
+.kt-vinder__toggle{flex:none;display:flex;padding:3px;border-radius:var(--radius-rond);background:var(--wit);box-shadow:0 1px 3px rgba(15,27,49,.16)}
+.kt-vinder__toggle button{min-width:68px;height:44px;padding:0 14px;border:0;border-radius:var(--radius-rond);background:none;color:var(--navy);font:700 15px/20px var(--font-sans);cursor:pointer}
+.kt-vinder__toggle button[aria-pressed=true]{background:var(--navy);color:var(--wit)}
+.kt-vinder__toggle button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.kt-vinder--kaart .kt-vinder__kaartkolom{margin-inline:calc(-1*var(--goot))}
+.kt-kaartvak{height:calc(min(var(--scherm,100svh),100svh) - 140px);min-height:420px;border-radius:0}
+.kt-vinder--lijst{padding-bottom:32px}}
+@media (max-width:560px){
+.kt-vinder__balk{padding:12px;gap:8px}
+.kt-vinder__soorten{display:grid;grid-template-columns:1.25fr 1fr;gap:0 12px;width:100%}
+.kt-vinder .kt-vinkje{font-size:15px}
+.kt-locatie{grid-template-columns:112px minmax(0,1fr);min-height:164px}
+.kt-locatie__inhoud{gap:8px;padding:14px 16px}
+.kt-locatie__naam{font-size:18px;line-height:23px}
+.kt-locatie__kop{flex-wrap:wrap;gap:0 10px}
+.kt-locatie__acties{gap:0 16px}
+.kt-locatie__dichtst{left:6px;bottom:8px;padding:4px 8px;font-size:11px}
+.kt-vinder__meer .kt-knop{width:100%}}
+/* Plaatslinks: alternatief voor zoeken */
+.kt-plaatslinks{padding-block:clamp(48px,6vw,88px) clamp(40px,4vw,56px)}
+.kt-plaatslinks .kt-h2{color:var(--navy)}
+.kt-plaatslinks ul{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin:clamp(20px,2.4vw,32px) 0 0;padding:0;list-style:none}
+.kt-plaatslinks li a{display:grid;gap:2px;height:100%;padding:18px 20px;border-radius:var(--radius-m);background:var(--vlak-lucht);color:var(--navy);text-decoration:none;box-sizing:border-box;transition:background-color .2s,color .2s}
+.kt-plaatslinks li a:hover{background:var(--navy);color:var(--wit)}
+.kt-plaatslinks li strong{font:700 18px/24px var(--font-display)}
+.kt-plaatslinks li span{font-size:15px;line-height:22px;color:var(--tekst-zacht)}
+.kt-plaatslinks li a:hover span{color:inherit}
+.kt-plaatslinks__hulp{margin:clamp(24px,2.6vw,36px) 0 0}
+@media (max-width:1100px){.kt-plaatslinks ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.kt-plaatslinks ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kt-plaatslinks li a{padding:14px 16px}.kt-plaatslinks li strong{font-size:17px;line-height:22px}}
+@media (prefers-reduced-motion:reduce){.kt-kaartvak__beeld,.kt-pin,.kt-kaartvak__plaats,.kt-kaartvak__jij,.kt-locatie,.kt-locatie__foto img{transition:none}.kt-kaartvak__tegel{animation:none}}
+@media (max-width:380px){.kt-vinder__soorten{gap:0 6px}.kt-vinder .kt-vinkje{gap:7px;font-size:14px}}
+/* Op Vind een locatie staat het rondleidingblok direct onder de lichtblauwe locatievinder */
+.kt-pagina .kt-sectie.kt-rondleiding{background:var(--vlak-lucht)}
