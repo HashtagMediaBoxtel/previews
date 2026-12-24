@@ -62,6 +62,13 @@
   ['click', 'mouseenter', 'mouseleave'].forEach((ev) => $$('[data-dc-' + ev + ']').forEach((el) => el.addEventListener(ev, () => acties[el.getAttribute('data-dc-' + ev)](el))));
   $$('a[href="#"]').forEach((a) => a.addEventListener('click', (e) => e.preventDefault()));
 
+  // Menu loopt mee zodra de servicebalk (32px, alleen boven 1100px breed) uit beeld is: zelfde als Header-v1
+  const header = $('.kt-header');
+  const meet = () => header.classList.toggle('kt-header--vast', scrollY > (innerWidth > 1100 ? 32 : 0));
+  addEventListener('scroll', meet, { passive: true });
+  addEventListener('resize', meet);
+  meet();
+
   // --- Scroll-overgang: gras-parallax + cards groeien uit het gras
   if (!$('.kt-hero:not(.kt-lockop)') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   document.documentElement.classList.add('kt-scroll');
