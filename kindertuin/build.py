@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Bouwt Home en Vind een locatie in kindertuin/<versie>/ uit het Claude Design-canvas.
+"""Bouwt Home, Vind een locatie en de locatiepagina in kindertuin/<versie>/ uit het Claude Design-canvas.
 
-Gebruik: python3 kindertuin/build.py <versie, bv. v2> <map met .dc.html> <kindertuin.css> <site.css> <locaties.css>
+Gebruik: python3 kindertuin/build.py <versie, bv. v2> <map met .dc.html> <kindertuin.css> <site.css> <locaties.css> <locatie.css>
 Oude versies blijven staan zoals ze zijn. Nieuwe versie: kopieer preview.css en preview.js uit de vorige versiemap,
 bouw, maak <versie>/voorbeeld.jpg (1440x900) en zet een kaart in kindertuin/index.html.
 De afbeeldingen zijn gedeeld en staan al in kindertuin/assets/ als <blob-id>.<ext>; een nieuwe blob moet je daar eerst bij zetten.
@@ -20,6 +20,7 @@ v = lambda pad: '?v=%d' % os.path.getmtime(pad)
 PAGINAS = {  # bord op het canvas: (map, titel)
     'Home': ('', 'Kindertuin · voorbeeld'),
     'Locaties': ('vind-een-locatie/', 'Vind een locatie · Kindertuin · voorbeeld'),
+    'Locatie': ('kdv-hof-van-selis/', 'KDV Hof van Selis · Kindertuin · voorbeeld'),
 }
 
 
@@ -32,19 +33,15 @@ def blobs(tekst, prefix):
     return re.sub(r'/_blob/([0-9a-f]{32})', lambda m: prefix + bestand(m.group(1)), tekst)
 
 
-def koppel(body, op):
-    """Links waarvan de pagina al bestaat laten werken; de rest blijft #."""
-    def link(m):
-        tekst = re.sub(r'<[^>]*>', '', m.group(3)).strip()
-        doel = 'vind-een-locatie/' if tekst == 'Vind een locatie' else '' if 'naar de homepage' in m.group(1) + m.group(2) else None
-        return m.group(0) if doel is None else '<a%shref="%s"%s>%s</a>' % (m.group(1), op + doel or './', m.group(2), m.group(3))
-    return re.sub(r'<a([^>]*)href="#"([^>]*)>(.*?)</a>', link, body, flags=re.S)
+def koppel(tekst, op):
+    """Links naar een bord op het canvas worden links naar de map van die pagina."""
+    return re.sub(r'(?<=href=")(\w+)\.dc\.html(?=")', lambda m: op + PAGINAS[m.group(1)][0] or './', tekst)
 
 
 def vinder():
     """Locatievinder: opmaak en logica van het canvas in één gewoon script."""
     raw = open(os.path.join(src, 'Locatievinder-v1.dc.html')).read()
-    opmaak = raw.split('</helmet>')[1].split('</x-dc>')[0].strip()
+    opmaak = koppel(raw.split('</helmet>')[1].split('</x-dc>')[0].strip(), '../')
     logica = re.search(r'<script type="text/x-dc"[^>]*>\n(.*?)</script>', raw, re.S)[1]
     js = "%s\n%s\nconst OPMAAK = %s;\nnew Component({ luister: true }).start(document.getElementById('locatievinder'), OPMAAK);\n" % (
         open(os.path.join(HIER, 'vinder-basis.js')).read(), logica, json.dumps(opmaak, ensure_ascii=False))
@@ -73,7 +70,7 @@ for bord, (map_, titel) in PAGINAS.items():
         for s in re.findall(r'<style>(.*?)</style>', h, re.S):
             if s.strip() not in styles: styles.append(s.strip())
     body = re.sub(r'(<main[^>]*?) style="--scherm: ?900px"', r'\1', out['body'])  # canvas-bord heeft vaste hoogte; echte pagina vult het scherm
-    body = re.sub(r'<a href="Locaties(?:Mobiel)?\.dc\.html"[^>]*>.*?</a>', '', body)  # hulplinks van het canvas
+    body = re.sub(r'<a href="Locaties(?:Mobiel)?\.dc\.html" ref="[^"]*"[^>]*>.*?</a>', '', body)  # hulplinks van het canvas
     body = koppel(body, op)
     assert ' ref=' not in body and '.dc.html' not in body
     scripts = ['preview.js'] + (['locatievinder.js'] if 'id="locatievinder"' in body else [])
@@ -86,7 +83,7 @@ for bord, (map_, titel) in PAGINAS.items():
 <meta name="robots" content="noindex, nofollow">
 <title>{titel}</title>
 {chr(10).join(links)}
-{chr(10).join(f'<link rel="stylesheet" href="{op}{os.path.basename(p)}{v(p)}">' for p in css)}
+{chr(10).join(f'<link rel="stylesheet" href="{op}{os.path.basename(p)}{v(p)}">' for p in css if os.path.basename(p) != 'locatie.css' or bord == 'Locatie')}
 <link rel="stylesheet" href="{op}preview.css{v(os.path.join(uit, 'preview.css'))}">
 <style>
 {chr(10).join(styles)}

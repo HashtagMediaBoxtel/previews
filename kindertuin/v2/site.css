@@ -612,7 +612,8 @@
 .kt-menugroep ul{margin:0;padding:0;list-style:none}
 .kt-menugroep a,.kt-mobiel__sub .kt-menugroep a{display:flex;align-items:center;justify-content:flex-start;gap:12px;min-height:44px;font:600 17px/24px var(--font-sans);color:var(--navy);text-decoration:none;transition:color .2s}
 .kt-menugroep a::before{content:"";flex:none;width:9px;height:9px;background:var(--bol);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M37 1C52 1 66 4 76 15C86 26 96 36 99 50C100 62 96 80 88 90C80 98 68 100 56 99C40 98 28 93 18 82C9 72 5 56 2 42C0 27 6 13 17 6C23 2 30 1 37 1Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M37 1C52 1 66 4 76 15C86 26 96 36 99 50C100 62 96 80 88 90C80 98 68 100 56 99C40 98 28 93 18 82C9 72 5 56 2 42C0 27 6 13 17 6C23 2 30 1 37 1Z'/%3E%3C/svg%3E") center/contain no-repeat;transition:scale .25s cubic-bezier(.34,1.6,.64,1)}
-.kt-menugroep a:hover{color:var(--groep);text-decoration:underline;text-underline-offset:4px}
+.kt-menugroep a:hover{color:var(--groep)}
+.kt-mega__uitgelicht:hover .kt-link span{text-decoration-color:currentColor}
 .kt-menugroep a:hover::before{scale:1.5}
 @media (max-width:1300px){.kt-mega[data-dropdown="nieuw"] .kt-mega__uitgelicht{grid-template-columns:minmax(0,3fr) minmax(0,4fr);gap:16px}.kt-mega[data-dropdown="nieuw"]{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media (max-width:1100px){
@@ -620,3 +621,7 @@
 .kt-mobiel__sub .kt-mobiel__alles{justify-content:flex-start;min-height:44px;color:var(--groep);text-decoration:underline;text-underline-offset:4px}
 .kt-mobiel__groepen .kt-menugroep .kt-payoff{margin-bottom:0;font-size:22px;line-height:28px}}
 @media (prefers-reduced-motion:reduce){.kt-menugroep a::before{transition:none}}
+/* Meelopend menu, op elke pagina hetzelfde: Header-v1 zet kt-header--vast zodra de servicebalk uit beeld is */
+.kt-header.kt-header--vast{position:fixed;top:0;z-index:30}
+.kt-hero:has(.kt-header--vast){z-index:30}
+@media (max-width:900px){.kt-pagina .kt-vinder__tel{top:68px}.kt-pagina .kt-vinder__resultaat{scroll-margin-top:68px}}
