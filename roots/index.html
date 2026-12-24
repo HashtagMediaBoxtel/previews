@@ -7,96 +7,153 @@
 <title>ROOTS · ontwerpvoorbeeld</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&amp;family=Playfair+Display:wght@400&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&amp;family=Playfair+Display:wght@400..500&amp;display=swap">
 <link rel="stylesheet" href="style.css">
-<script src="script.js" defer></script>
+<script src="script.js"></script>
+<link rel="prefetch" href="assets/loc-base.webp" as="image">
+<link rel="prefetch" href="assets/intro-groep-base.webp" as="image">
+<link rel="prefetch" href="assets/slot-tuin.webp" as="image">
+<link rel="prefetch" href="assets/insp-luisteren.webp" as="image">
 </head>
 <body>
-<header class="kop">
-  <div class="kop__links">
-    <button class="kop__menu" type="button" aria-label="Menu openen" aria-haspopup="dialog" data-paneel="menu"><svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 1h22M0 7h22M0 13h13"/></svg></button>
-    <nav aria-label="Hoofdmenu"><a href="#">SPACES</a><a href="#">SESSIONS</a><a href="#">EXPERIENCE</a><a href="#">NEST</a></nav>
-  </div>
-  <a class="kop__logo" href="#"><img src="assets/logo-wit.svg" width="116" height="72" alt="ROOTS, naar de homepage"></a>
-  <button class="knop" type="button" aria-label="Vraag een voorstel aan" aria-haspopup="dialog" data-paneel="aanvraag"><span class="kop__lang">Vraag een voorstel aan</span><span class="kop__kort">Voorstel</span></button>
-</header>
 <main>
-  <section class="hero">
-    <div class="hero__beeld">
-      <div class="hero__fotos">
-        <img src="assets/zaal.webp" width="2400" height="1597" fetchpriority="high" alt="De grote zaal van BASE met houten spanten, een lange vergadertafel en een zithoek">
-        <img src="assets/vergadertafel.webp" width="2400" height="1597" alt="Lange vergadertafel in BASE met daarachter de zithoek, onder houten balken en ronde lampen">
-        <img src="assets/doorkijk.webp" width="2400" height="1597" alt="Doorkijk in BASE langs een oude boomstam, met statafels en een borreltafel onder houten spanten">
-      </div>
-    </div>
-    <div class="hero__tekst">
-      <h1>Voor dagen<br>die ertoe doen</h1>
-      <p>Ontmoeten · Verbinden · Ontwikkelen</p>
-      <span class="hero__lijn"></span>
-      <a class="knop" href="#">Bekijk locaties</a>
-    </div>
-  </section>
+<section class="hero">
+<header class="kop"><div class="kop__links"><button class="kop__menu" type="button" aria-label="Menu openen" aria-expanded="false" data-paneel="menu"><svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 1h22M0 7h22M0 13h13"/></svg></button><nav aria-label="Hoofdmenu"><a href="spaces.html"><span class="rol"><span>SPACES</span></span></a><a href="sessions.html"><span class="rol"><span>SESSIONS</span></span></a><a href="experience.html"><span class="rol"><span>EXPERIENCE</span></span></a><a href="nest.html"><span class="rol"><span>NEST</span></span></a></nav></div><a href="index.html" aria-label="ROOTS, naar de homepage"><img class="kop__licht" src="assets/logo-roots-wit.svg" alt=""><img class="kop__donker" src="assets/logo-roots.svg" alt=""></a><div><a class="kop__score" href="https://www.google.nl/maps/place/ROOTS+BASE+%26+ROOTS+PIT/@51.5992919,5.1979828,17z/data=!4m8!3m7!1s0x47c6eaf771dbbd29:0x8d6aba7b12805a24!8m2!3d51.5992919!4d5.1979828!9m1!1b1!16s%2Fg%2F11c5zvdfnm?hl=nl" target="_blank" rel="noopener" aria-label="4,9 uit 76 Google-reviews, opent in een nieuw tabblad"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.27-4.74 3.27-8.1z"/><path fill="currentColor" d="M12 23c2.97 0 5.46-.98 7.29-2.65l-3.57-2.77c-.98.66-2.23 1.06-3.72 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23z"/><path fill="currentColor" d="M5.84 14.1a6.6 6.6 0 0 1 0-4.2V7.06H2.18a11 11 0 0 0 0 9.88l3.66-2.84z"/><path fill="currentColor" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1A11 11 0 0 0 2.18 7.06l3.66 2.84C6.71 7.31 9.14 5.38 12 5.38z"/></svg><span>4,9</span><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.500l3.200 6.900 7.500.9-5.500 5.200 1.400 7.400L12 18.200l-6.600 3.700 1.400-7.400L1.300 9.300l7.500-.9z"/></svg></a><button class="r-btn r-btn--primary kop__cta" type="button" aria-expanded="false" data-paneel="aanvraag"><span class="kop__lang">Vraag een voorstel aan</span><span class="kop__kort">Voorstel</span></button></div></header>
+<div class="hero__beeld">
+<div class="hero__film">
+<picture><source media="(max-width: 767px)" srcset="assets/hero-poster-mobiel.webp"><img src="assets/hero-poster-desktop.webp" alt="Het terrein van ROOTS tussen de bomen, van bovenaf gezien"></picture>
+<video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source media="(max-width: 767px)" src="assets/hero-video-mobiel.mp4" type="video/mp4"><source src="assets/hero-video-desktop.mp4" type="video/mp4"></video>
+</div>
+</div>
+<div class="hero__tekst">
+<h1 class="h1">Voor dagen<br>die ertoe doen</h1>
+<p>Ontmoeten · Verbinden · Ontwikkelen</p>
+<span class="hero__lijn"></span>
+<a class="r-btn r-btn--primary" href="#locaties"><span>Bekijk locaties</span></a>
+</div>
+<div class="paneel__waas"></div>
+<div class="paneel paneel--menu" role="dialog" aria-modal="true" aria-label="Menu">
+<button class="paneel__sluit" type="button" aria-label="Sluiten"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M1 1l14 14M15 1L1 15"/></svg></button>
+<nav class="paneel__hoofd" aria-label="Alle pagina's"><h2>Menu</h2><ul class="paneel__groot"><li><a href="spaces.html">Spaces</a></li><li><a href="sessions.html">Sessions</a></li><li><a href="experience.html">Experience</a></li><li><a href="nest.html">Nest</a></li><li><a href="#">Over ROOTS</a></li></ul></nav>
+<div class="paneel__kolommen"><div><h2>Spaces</h2><ul><li><a href="#">BASE</a></li><li><a href="#">PIT</a></li><li><a href="#">NEXT</a></li><li><a href="#">Prijzen &amp; boeken</a></li></ul></div><div><h2>Over ROOTS</h2><ul><li><a href="#">Reviews</a></li><li><a href="#">Praktijkvoorbeelden</a></li><li><a href="#">Inspiratie</a></li><li><a href="#">Contact</a></li></ul></div></div>
+<div class="paneel__voet"><span><span class="paneel__sterren" aria-hidden="true">★★★★★</span> <strong>4,9</strong> / 76 Google-reviews</span><a href="tel:+31653678833">+31 (0)6 53678833</a></div>
+</div>
+<div class="paneel paneel--aanvraag" role="dialog" aria-modal="true" aria-label="Vraag een voorstel aan">
+<button class="paneel__sluit" type="button" aria-label="Sluiten"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M1 1l14 14M15 1L1 15"/></svg></button>
+<div class="paneel__hoofd"><h2>Waar mogen we een voorstel voor maken?</h2><ul class="paneel__groot"><li><a href="#">Een locatie<small>BASE, PIT of NEXT, tot 30 personen</small></a></li><li><a href="#">Een sessie<small>Met een begeleider die past bij jullie vraag</small></a></li><li><a href="#">Alles geregeld<small>Van het eerste idee tot en met de dag zelf</small></a></li></ul></div>
+<div class="paneel__kolommen"><div><h2>Liever persoonlijk</h2><ul><li><a href="tel:+31653678833">+31 (0)6 53678833</a></li><li><a href="mailto:info@roots.nl">info@roots.nl</a></li></ul></div><div><h2>Locaties</h2><ul><li><a href="#">BASE en PIT, Haaren</a></li><li><a href="#">NEXT, Biezenmortel</a></li></ul></div></div>
+</div>
+</section>
+<section class="r-section intro">
+<h2 class="h2">Wij brengen mensen samen in een omgeving waarin zij elkaar echt ontmoeten, zich ontwikkelen en samen verder komen.</h2>
+<img loading="lazy" class="intro__staand" src="assets/intro-bloemen.webp" width="1080" height="1620" alt="Tulpen en anemonen in glazen vazen, met de lampen van BASE op de achtergrond">
+<img loading="lazy" class="intro__liggend" src="assets/intro-groep-base.webp" width="1920" height="1280" alt="Groep luistert naar een spreker bij de haard in BASE, met bloemen op de voorgrond">
+<div class="intro__tekst">
+<p class="lead">Een plek voor jullie team, begeleiding bij jullie vraag of een dag die van A tot Z geregeld is.</p>
+</div>
+</section>
+<div class="omg-rij">
+<div class="omg__namen" role="group" aria-label="Kies een omgeving"><button type="button" aria-pressed="true">Spaces</button><button type="button" aria-pressed="false">Sessions</button><button type="button" aria-pressed="false">Experience</button><button type="button" aria-pressed="false">Nest</button></div>
+<section class="omg omg--schuif" aria-label="Onze vier omgevingen">
+<a class="omg__deel" href="spaces.html">
+<span class="omg__foto"><img loading="lazy" src="assets/omg-breed-spaces.webp" alt="Twee fauteuils en een lange tafel onder houten balken in PIT"></span>
+<h2 class="omg__naam">Spaces</h2>
+<span class="omg__tekst"><span class="omg__uitleg">Inspirerende locaties voor teams en trainingen.</span><span class="omg__meer"><span><span class="omg__extra">Drie locaties voor jullie alleen: BASE, PIT en NEXT.</span><span class="r-btn r-btn--primary"><span>Ontdek<span class="omg__wat"> Spaces</span></span></span></span></span></span>
+</a>
+<a class="omg__deel" href="sessions.html">
+<span class="omg__foto"><img loading="lazy" src="assets/omg-breed-sessions.webp" alt="Groep in gesprek met een begeleider bij de flip-over"></span>
+<h2 class="omg__naam">Sessions</h2>
+<span class="omg__tekst"><span class="omg__uitleg">Ontwerp en begeleiding van effectieve teamsessies.</span><span class="omg__meer"><span><span class="omg__extra">Met een begeleider die past bij jullie vraag.</span><span class="r-btn r-btn--primary"><span>Ontdek<span class="omg__wat"> Sessions</span></span></span></span></span></span>
+</a>
+<a class="omg__deel" href="experience.html">
+<span class="omg__foto"><img loading="lazy" src="assets/omg-staand-experience.webp" alt="Lange gedekte tafel in de tuin, onder witte parasols"></span>
+<h2 class="omg__naam">Experience</h2>
+<span class="omg__tekst"><span class="omg__uitleg">Jullie bijeenkomst van A tot Z geregeld.</span><span class="omg__meer"><span><span class="omg__extra">Van het eerste idee tot en met de dag zelf.</span><span class="r-btn r-btn--primary"><span>Ontdek<span class="omg__wat"> Experience</span></span></span></span></span></span>
+</a>
+<a class="omg__deel omg__deel--nest" href="nest.html">
+<span class="omg__foto"><img loading="lazy" src="assets/omg-breed-nest.webp" alt="Spreker vertelt met een hand in de lucht aan gasten die in een kring zitten"></span>
+<h2 class="omg__naam">Nest</h2>
+<span class="omg__tekst"><span class="omg__uitleg">Bijzondere verhalen en inspirerende ontmoetingen.</span><span class="omg__meer"><span><span class="omg__extra">Lezingen en masterclasses, waar je alleen of samen naartoe gaat.</span><span class="r-btn r-btn--primary"><span>Ontdek<span class="omg__wat"> Nest</span></span></span></span></span></span>
+</a>
+</section>
+</div>
+<section class="r-section r-section--accent meer">
+<div class="meer__kop">
+<h2 class="h2">Meer dan een mooie locatie</h2>
+<div class="meer__tekst">
+<p class="lead">Jullie komen voor elkaar. Wij zorgen voor alles eromheen: de plek, de ontvangst, de begeleiding en een goed gedekte tafel.</p>
+<a class="r-link" href="#"><span>Over ROOTS</span></a>
+</div>
+</div>
+<div class="meer__foto"><img loading="lazy" src="assets/meer-team.webp" width="2400" height="1600" alt="Het team van ROOTS achter de lange houten bar in BASE"></div>
+</section>
+<section class="r-section loc loc--base" id="locaties">
+<div class="loc__lijst">
+<h2 class="loc__kop">Drie locaties, elk met een eigen karakter</h2>
+<div class="loc__item loc__item--base">
+<img loading="lazy" src="assets/loc-base.webp" width="1800" height="1350" alt="Zithoek met banken en een rond kleed in BASE, met de bar en hoge houten spanten">
+<h3 class="loc__naam"><button type="button" aria-pressed="true" data-loc="base">BASE</button></h3>
+<div class="loc__meer"><div><ul class="loc__feit"><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s7-6.3 7-11.8a7 7 0 0 0-14 0c0 5.5 7 11.8 7 11.8z"/><circle cx="12" cy="9.7" r="2.5"/></svg>Haaren</li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.8 2.8-6 6.5-6s6.5 2.2 6.5 6M15.5 4.8a3.5 3.5 0 0 1 0 6.4M18 14.5c2.2.8 3.5 2.7 3.5 5.5"/></svg>8 tot 30 personen</li></ul><p>Een oude Vlaamse schuur met een grote kachel in het hart van de ruimte. De stalen deuren gaan open naar het terras en de tuin, waar lange tafels op het gras staan.</p><a class="r-btn r-btn--primary" href="spaces.html"><span>Bekijk BASE</span></a></div></div>
+</div>
+<div class="loc__item loc__item--pit">
+<img loading="lazy" src="assets/loc-pit.webp" width="1800" height="1350" alt="De zitkuil van PIT met een lange bank, fauteuils en een brandende kachel">
+<h3 class="loc__naam"><button type="button" aria-pressed="false" data-loc="pit">PIT</button></h3>
+<div class="loc__meer"><div><ul class="loc__feit"><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s7-6.3 7-11.8a7 7 0 0 0-14 0c0 5.5 7 11.8 7 11.8z"/><circle cx="12" cy="9.7" r="2.5"/></svg>Haaren</li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.8 2.8-6 6.5-6s6.5 2.2 6.5 6M15.5 4.8a3.5 3.5 0 0 1 0 6.4M18 14.5c2.2.8 3.5 2.7 3.5 5.5"/></svg>tot 10 personen</li></ul><p>Eén intieme ruimte voor een klein team. Werk aan tafel met uitzicht op de tuin, praat verder in de zitkuil bij het vuur en loop zo het eigen terras op.</p><a class="r-btn r-btn--primary" href="spaces.html"><span>Bekijk PIT</span></a></div></div>
+</div>
+<div class="loc__item loc__item--next">
+<img loading="lazy" src="assets/loc-next.webp" width="1800" height="1350" alt="De lichte ruimte van NEXT met een lange tafel en een zithoek onder dakramen">
+<h3 class="loc__naam"><button type="button" aria-pressed="false" data-loc="next">NEXT</button></h3>
+<div class="loc__meer"><div><ul class="loc__feit"><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s7-6.3 7-11.8a7 7 0 0 0-14 0c0 5.5 7 11.8 7 11.8z"/><circle cx="12" cy="9.7" r="2.5"/></svg>Biezenmortel</li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.8 2.8-6 6.5-6s6.5 2.2 6.5 6M15.5 4.8a3.5 3.5 0 0 1 0 6.4M18 14.5c2.2.8 3.5 2.7 3.5 5.5"/></svg>tot 14 personen</li></ul><p>Licht en eigentijds, midden in het buitengebied. Overleg aan de lange tafel, drink koffie bij de houtkachel en lunch buiten bij de oude hooimijt.</p><a class="r-btn r-btn--primary" href="spaces.html"><span>Bekijk NEXT</span></a></div></div>
+</div>
+</div>
+</section>
+<section class="r-section r-section--sand erv erv--0 erv--loopt">
+<h2 class="erv__kop">Ervaringen van gasten</h2>
+<div class="erv__citaten">
+<figure class="erv__c0"><blockquote>“We zijn als team vertrokken en men weet elkaar nu makkelijker en sneller te vinden.”</blockquote><figcaption><strong>Mireille Major</strong>, ICTU</figcaption></figure>
+<figure class="erv__c1"><blockquote>“Alle verwachtingen zijn ruimschoots waargemaakt en zelfs overtroffen.”</blockquote><figcaption><strong>Daniëlle Robijns</strong>, raadsgriffier, Gemeente Oisterwijk</figcaption></figure>
+<figure class="erv__c2"><blockquote>“Als trainers worden we helemaal ontzorgd en kunnen we ons volledig focussen op ons werk.”</blockquote><figcaption><strong>Phyleen Manger Cats</strong>, directeur, Vis Trainingen</figcaption></figure>
+</div>
+<div class="erv__tijd"><button class="erv__t0" type="button" aria-label="Citaat van Mireille Major" aria-pressed="true"><span><i></i></span></button><button class="erv__t1" type="button" aria-label="Citaat van Daniëlle Robijns" aria-pressed="false"><span><i></i></span></button><button class="erv__t2" type="button" aria-label="Citaat van Phyleen Manger Cats" aria-pressed="false"><span><i></i></span></button></div>
+<a class="erv__score" href="https://www.google.nl/maps/place/ROOTS+BASE+%26+ROOTS+PIT/@51.5992919,5.1979828,17z/data=!4m8!3m7!1s0x47c6eaf771dbbd29:0x8d6aba7b12805a24!8m2!3d51.5992919!4d5.1979828!9m1!1b1!16s%2Fg%2F11c5zvdfnm?hl=nl" target="_blank" rel="noopener"><svg width="26" height="26" viewBox="0 0 24 24" role="img" aria-label="Google, opent in een nieuw tabblad:"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.27-4.74 3.27-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.29-2.65l-3.57-2.77c-.98.66-2.23 1.06-3.72 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.84 14.1a6.6 6.6 0 0 1 0-4.2V7.06H2.18a11 11 0 0 0 0 9.88l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1A11 11 0 0 0 2.18 7.06l3.66 2.84C6.71 7.31 9.14 5.38 12 5.38z"/></svg><span><strong>4,9</strong> uit 76 reviews</span></a>
+</section>
+<section class="r-section insp">
+<div class="insp__top"><h2 class="h2">Inspiratie</h2><div class="insp__pijlen"><button type="button" aria-label="Vorige verhalen"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M17 10H3M9 4l-6 6 6 6"/></svg></button><button type="button" aria-label="Volgende verhalen"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 10h14M11 4l6 6-6 6"/></svg></button></div></div>
+<div class="insp__verhalen">
+<article class="vh"><div class="vh__foto"><img loading="lazy" src="assets/insp-luisteren.webp" width="2000" height="1333" alt="Lachende deelnemers in een kring van stoelen in BASE"></div><p class="vh__soort">Teamsessies</p><h3><a href="#">Zo houd jij je teamleden wél aangehaakt tijdens een teamsessie</a></h3><p>Vijf tips van Maartje, van een helder doel tot een gevarieerd programma.</p></article>
+<article class="vh"><div class="vh__foto"><img loading="lazy" src="assets/insp-wortels.webp" width="1400" height="1750" alt="Oude eiken paal tegen een bakstenen muur bij ROOTS"></div><p class="vh__soort">Over ROOTS</p><h3><a href="#">De wortels van ROOTS</a></h3><p>Wat Maartje leerde van haar vader, op de boomkwekerij en bij het bouwen van de locaties.</p></article>
+<article class="vh"><div class="vh__foto"><img loading="lazy" src="assets/insp-tafel-boven.webp" width="1500" height="1000" alt="Team aan een houten tafel, van bovenaf gezien"></div><p class="vh__soort">Teamontwikkeling</p><h3><a href="#">Waarom teamontwikkeling vaak de teamagenda niet haalt</a></h3><p>Over teams die vooral de inhoud bespreken en zelden hun samenwerking.</p></article>
+<article class="vh"><div class="vh__foto"><img loading="lazy" src="assets/insp-nadenken.webp" width="1500" height="1000" alt="Vrouw met een notitieblok luistert aandachtig"></div><p class="vh__soort">Overleg</p><h3><a href="#">De vraag die elke manager zich dagelijks zou moeten stellen</a></h3><p>Over het doel van een overleg, en wanneer het geslaagd is.</p></article>
+</div>
+<div class="insp__alle"><a class="r-link" href="#"><span>Alle verhalen</span></a></div>
+</section>
+<section class="r-section r-section--nest nest">
+<div class="nest__kop"><h2 class="h2">Binnenkort bij NEST</h2>
+<p class="lead">Lezingen en masterclasses voor wie zelf inspiratie zoekt. Je hoort bijzondere verhalen en ontmoet mensen die net zo nieuwsgierig zijn als jij.</p>
+</div>
+<ul class="nest__lijst">
+<li class="nest__item"><p>[Datum]</p><h3><a href="nest.html"><span>[Titel van de bijeenkomst]</span></a></h3><p>[Lezing of masterclass, met spreker]</p></li>
+<li class="nest__item"><p>[Datum]</p><h3><a href="nest.html"><span>[Titel van de bijeenkomst]</span></a></h3><p>[Lezing of masterclass, met spreker]</p></li>
+<li class="nest__item"><p>[Datum]</p><h3><a href="nest.html"><span>[Titel van de bijeenkomst]</span></a></h3><p>[Lezing of masterclass, met spreker]</p></li>
+</ul>
+<a class="r-btn r-btn--primary nest__knop" href="nest.html"><span>Bekijk de agenda</span></a>
+</section>
+<div class="r-section eind">
+<section class="eind__cta"><img loading="lazy" src="assets/slot-tuin.webp" width="1800" height="1080" alt="Lange gedekte tafel onder witte parasols in de tuin van ROOTS">
+<div><h2 class="h2">Wat hebben jullie<br>in gedachten?</h2>
+<p class="lead">Vertel het ons, dan denken we met jullie mee.</p>
+<button class="r-btn r-btn--primary" type="button" data-paneel="aanvraag"><span>Vraag een voorstel aan</span></button></div></section>
+<footer class="voet"><img loading="lazy" class="voet__logo" src="assets/logo-roots-wit.svg" width="116" height="72" alt="ROOTS">
+<nav aria-label="Footermenu"><ul class="voet__regel"><li><a href="spaces.html">Spaces</a></li><li><a href="sessions.html">Sessions</a></li><li><a href="experience.html">Experience</a></li><li><a href="nest.html">Nest</a></li><li><a href="#">Over ROOTS</a></li></ul></nav>
+<div class="voet__kol">
+<div><h2>BASE en PIT</h2><address>Holstraat 3a<br>5076 NL Haaren</address></div>
+<div><h2>NEXT</h2><address>Hooghoutseweg 7<br>5074 NA Biezenmortel</address></div>
+<div><h2>Contact</h2><ul class="voet__contact"><li><a href="tel:+31653678833"><svg class="voet__icoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 3h4l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>+31 (0)6 53678833</a></li><li><a href="mailto:info@roots.nl"><svg class="voet__icoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.500 6.500L12 13l8.500-6.500"/></svg>info@roots.nl</a></li></ul></div>
+<div><h2>Volg ons</h2><ul class="voet__social"><li><a href="https://www.instagram.com/rootsteamlocatie/" aria-label="Instagram"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg></a></li><li><a href="https://www.facebook.com/ROOTSinspiratielocatie" aria-label="Facebook"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M14 21v-8h3l.5-3.500H14V7.500C14 6.400 14.600 6 15.600 6h2V3h-3C12 3 10.500 4.600 10.500 7v2.500h-3V13h3v8z"/></svg></a></li><li><a href="https://www.youtube.com/@rootsinspiratielocatie455" aria-label="YouTube"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2.500" y="5.500" width="19" height="13" rx="4"/><path d="M10.200 9.200v5.600l4.800-2.800z"/></svg></a></li></ul></div>
+</div>
+<div class="voet__onder"><span>© 2026 ROOTS</span><span>KvK 66883709</span><a href="#">Privacy</a><a href="#">Algemene voorwaarden</a><a class="voet__door" href="https://hashtagmedia.nl/" target="_blank" rel="noopener"><svg viewBox="0 0 452.67 538" width="15" height="18" fill="currentColor" aria-hidden="true" focusable="false"><polygon points="205.46 247.71 244.99 247.71 252.52 197.83 212.99 197.83 205.46 247.71"/><path d="M432.02,0H20.64C9.24,0,0,9.24,0,20.64v496.68c0,16.71,18.81,26.49,32.49,16.9l97.77-68.57c10.54-7.39,23.1-11.36,35.97-11.36h265.79c11.4,0,20.64-9.24,20.64-20.64V20.64c0-11.4-9.24-20.64-20.64-20.64ZM369.23,186.07c0,3.14-1.02,5.88-3.06,8.23-2.04,2.36-4.79,3.53-8.24,3.53h-38.11l-7.53,49.88h33.41c3.44,0,6.18,1.1,8.23,3.3,2.04,2.2,3.06,5.02,3.06,8.47v46.12c0,3.14-1.02,5.88-3.06,8.23-2.05,2.36-4.79,3.53-8.23,3.53h-43.77l-5.65,40.47c-.94,6.59-4.87,9.88-11.77,9.88h-45.64c-2.83,0-5.26-1.02-7.3-3.06-2.04-2.04-3.06-4.47-3.06-7.3l6.12-40h-39.53l-5.65,40.47c-.94,6.59-4.87,9.88-11.77,9.88h-45.64c-2.83,0-5.34-1.02-7.53-3.06-2.2-2.04-3.14-4.47-2.83-7.3l6.12-40h-27.77c-3.14,0-5.88-1.18-8.23-3.53-2.35-2.35-3.53-5.09-3.53-8.23v-46.12c0-3.45,1.18-6.27,3.53-8.47,2.35-2.19,5.09-3.3,8.23-3.3h38.12l7.53-49.88h-33.41c-3.14,0-5.88-1.18-8.24-3.53-2.35-2.35-3.53-5.09-3.53-8.23v-46.12c0-3.45,1.18-6.27,3.53-8.47,2.36-2.19,5.1-3.29,8.24-3.29h43.77l6.11-40.48c.62-2.51,1.88-4.78,3.76-6.82,1.88-2.04,4.39-3.06,7.53-3.06h45.65c2.82,0,5.25,1.02,7.29,3.06,2.04,2.04,3.06,4.47,3.06,7.3l-6.11,40h39.52l6.12-40.48c.62-2.51,1.88-4.78,3.76-6.82,1.88-2.04,4.39-3.06,7.53-3.06h45.65c2.82,0,5.25,1.02,7.29,3.06,2.04,2.04,3.06,4.47,3.06,7.3l-6.11,40h27.76c3.45,0,6.19,1.1,8.24,3.29,2.04,2.2,3.06,5.02,3.06,8.47v46.12Z"/></svg>Website door: HashtagMedia</a></div>
+</footer>
+</div>
 </main>
-<dialog class="paneel" id="menu" aria-label="Menu">
-  <button class="paneel__sluit" type="button" aria-label="Sluiten"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M1 1l14 14M15 1L1 15"/></svg></button>
-  <nav class="paneel__hoofd" aria-label="Alle pagina's">
-    <h2>Menu</h2>
-    <ul class="paneel__groot">
-      <li><a href="#">Spaces</a></li>
-      <li><a href="#">Sessions</a></li>
-      <li><a href="#">Experience</a></li>
-      <li><a href="#">Nest</a></li>
-      <li><a href="#">Over ROOTS</a></li>
-    </ul>
-  </nav>
-  <div class="paneel__kolommen">
-    <div>
-      <h2>Spaces</h2>
-      <ul>
-        <li><a href="#">BASE</a></li>
-        <li><a href="#">PIT</a></li>
-        <li><a href="#">NEXT</a></li>
-        <li><a href="#">Prijzen &amp; boeken</a></li>
-      </ul>
-    </div>
-    <div>
-      <h2>Over ROOTS</h2>
-      <ul>
-        <li><a href="#">Reviews</a></li>
-        <li><a href="#">Praktijkvoorbeelden</a></li>
-        <li><a href="#">Inspiratie</a></li>
-        <li><a href="#">Contact</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="paneel__voet"><span><span class="paneel__sterren" aria-hidden="true">★★★★★</span> <strong>4,9</strong> / 76 Google-reviews</span><a href="tel:+31653678833">+31 (0)6 53678833</a></div>
-</dialog>
-<dialog class="paneel paneel--rechts" id="aanvraag" aria-label="Vraag een voorstel aan">
-  <button class="paneel__sluit" type="button" aria-label="Sluiten"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M1 1l14 14M15 1L1 15"/></svg></button>
-  <div class="paneel__hoofd">
-    <h2>Waar mogen we een voorstel voor maken?</h2>
-    <ul class="paneel__groot">
-      <li><a href="#">Een locatie<small>BASE, PIT of NEXT, tot 30 personen</small></a></li>
-      <li><a href="#">Een sessie<small>Met een begeleider die past bij jullie vraag</small></a></li>
-      <li><a href="#">Alles geregeld<small>Van het eerste idee tot en met de dag zelf</small></a></li>
-    </ul>
-  </div>
-  <div class="paneel__kolommen">
-    <div>
-      <h2>Liever persoonlijk</h2>
-      <ul>
-        <li><a href="tel:+31653678833">+31 (0)6 53678833</a></li>
-        <li><a href="mailto:info@roots.nl">info@roots.nl</a></li>
-      </ul>
-    </div>
-    <div>
-      <h2>Locaties</h2>
-      <ul>
-        <li><a href="#">BASE en PIT, Haaren</a></li>
-        <li><a href="#">NEXT, Biezenmortel</a></li>
-      </ul>
-    </div>
-  </div>
-</dialog>
 </body>
 </html>

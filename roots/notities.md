@@ -1,9 +1,10 @@
 # ROOTS
 
-- Er is nu alleen de hero van de homepage. De andere secties en pagina's volgen.
-- Het menu en "Vraag een voorstel aan" openen een zijpaneel (dialog). De links in de site en de keuzes in het aanvraagpaneel gaan nog nergens heen.
-- Beweegt: drie foto's met een ronde van 36 s (12 s per foto, maximaal 4% zoom). Met "minder beweging" staat alleen de eerste foto er. Er is bewust geen pauzeknop.
-- Tablet en mobiel zijn afgeleid van het ontwerp voor desktop en nog niet apart ontworpen.
-- De hero is 120% van de schermhoogte: de tekst staat onderin, de lijn loopt onder de schermrand door en de knop komt na scrollen in beeld. De foto blijft daarbij staan (sticky), het donkere verloop schuift met de tekst mee.
-- De menubalk blijft staan tijdens het scrollen. Na de hero heeft hij nog een lichte achtergrond nodig.
+- De homepage is compleet: `index.html`. Spaces, Sessions, Experience en Nest hebben alleen een voorlopige hero, met een foto en tekst om de paginaovergang te kunnen zien. De andere links gaan nog nergens heen.
+- Tussen [haken] staat wat nog ontbreekt, zoals de agenda van NEST.
+- Inkom van de hero: het beeld komt op uit gebroken wit, daarna worden titel, regel, lijn en knop na elkaar scherp. De vervaging is een bewuste keuze.
+- Paginaovergang: cross-document view transition in `style.css`. De menubalk heeft een eigen naam en blijft staan. `script.js` staat zonder defer in de head, omdat `pagereveal` voor de eerste weergave moet luisteren.
+- Beweegt verder: video in de hero (16 s, zonder geluid, met een eigen bestand voor de telefoon), staande foto in de intro, foto van het team, uitschuivende omgevingen, lopende timer bij de citaten. Alles staat stil bij "minder beweging"; dan blijft het eerste beeld van de video staan.
+- De menubalk scrolt weg en komt als lichte balk terug bij omhoog scrollen.
+- Vier omgevingen: tot 767 px een rij om te vegen, vanaf 1100 px met een muis uitschuivend, daartussen gewone kaarten.
 - De Google-score (4,9 met 76 reviews) is van BASE en PIT, bekeken op 23 december 2026. In het thema een veld van maken.
