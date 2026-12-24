@@ -1,0 +1,128 @@
+/* Kindertuin — Locatiepagina: kop, feiten en video, over de locatie, kosten, in de buurt, vragen en kwaliteit, route en contact. Bovenop kindertuin.css, site.css en locaties.css. Concept 2026-12-23. */
+/* 1. Kop: foto over de volle breedte (kt-hero), tekst in het witte paneel */
+.kt-lockop .kt-hero__inhoud{padding-top:calc(88px + 32px);padding-bottom:clamp(110px,9vw,140px)}
+.kt-lockop .kt-hero__beeld>img{object-position:50% 42%}
+.kt-lockop .kt-hero__paneel{justify-items:start;box-sizing:border-box;width:100%;max-width:600px}
+.kt-lockop .kt-h1{color:var(--navy);font-size:clamp(32px,3.2vw,46px);line-height:1.12}
+.kt-kruimels ol{display:flex;flex-wrap:wrap;gap:4px 10px;margin:0;padding:0;list-style:none;font-size:15px;line-height:24px;color:var(--tekst-zacht)}
+.kt-kruimels li+li::before{content:"/";margin-right:10px;color:var(--lijn-veld)}
+.kt-kruimels a{color:inherit;text-underline-offset:4px;text-decoration-color:transparent}
+.kt-kruimels a:hover{color:var(--navy);text-decoration-color:currentColor}
+.kt-lockop__adres{display:flex;align-items:center;gap:10px;margin:0;font-weight:600;color:var(--navy)}
+.kt-lockop__adres svg{flex:none;width:22px;height:22px}
+.kt-lockop__acties{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+/* 2. Feiten en video: cirkel hangt over de volgende sectie, zoals Waarom op Home. !important: zie site.css */
+.kt-locatiepagina .kt-h2,.kt-locatiepagina .kt-h3{color:var(--navy)}
+.kt-sectie.kt-locfeiten{--over:clamp(64px,10vw,150px);background:linear-gradient(180deg,var(--vlak-lucht) 0%,var(--vlak-lucht) 25%,var(--wit) 100%);z-index:2!important;overflow-x:clip;padding-bottom:0}
+@media (min-width:761px){.kt-sectie.kt-locfeiten{padding-top:calc(var(--sectie-y)*1.8)}.kt-locfeiten__grid>:first-child{padding-bottom:calc(var(--sectie-y)*.8)}}
+.kt-locfeiten__grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,5vw,80px);align-items:center}
+.kt-iconlijst{margin:clamp(16px,2vw,28px) 0 0;padding:0;list-style:none}
+.kt-iconlijst li{display:flex;align-items:center;gap:18px;padding-block:14px;font-weight:600;color:var(--navy)}
+.kt-iconlijst li+li{border-top:1px solid var(--lijn)}
+.kt-iconlijst li>span:first-child{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:color-mix(in srgb,var(--blauw) 14%,var(--wit));color:var(--blauw)}
+.kt-iconlijst li:nth-child(4n+1)>span:first-child{background:var(--vlak-oranje);color:var(--oranje-fel)}
+.kt-iconlijst li:nth-child(4n+3)>span:first-child{background:color-mix(in srgb,var(--lila) 45%,var(--wit));color:var(--navy)}
+.kt-iconlijst li:nth-child(4n)>span:first-child{background:color-mix(in srgb,var(--gras) 18%,var(--wit));color:var(--gras-donker)}
+.kt-heel{white-space:nowrap}
+.kt-iconlijst svg{width:24px;height:24px}
+.kt-locvideo{position:relative;width:calc(100% + clamp(40px,6vw,88px));aspect-ratio:1;margin-bottom:calc(-1*var(--over))}
+.kt-locvideo img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.kt-locvideo .kt-waarom__play{top:50%}
+/* 3. Over deze locatie en locatiemanager */
+.kt-sectie.kt-locover{padding-bottom:clamp(8px,1.5vw,24px)}
+.kt-locover__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px)}
+.kt-locover__tekst{display:grid;gap:20px;align-content:center}
+.kt-locover__tekst .kt-waarom__punten{margin-top:4px}
+.kt-locover__beeld{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:clamp(12px,1.4vw,20px);min-height:clamp(420px,36vw,540px)}
+.kt-locover__beeld img{display:block;width:100%;height:0;min-height:100%;object-fit:cover;border-radius:var(--radius-l)}
+.kt-locmanager{display:flex;align-items:center;gap:20px;margin-top:12px;padding:20px 24px 20px 20px;border-radius:var(--radius-l);background:var(--wit)}
+.kt-locmanager__foto{flex:none;width:124px;height:124px;border-radius:50%;object-fit:cover}
+.kt-locmanager p{margin:4px 0 0}
+/* 4. Kosten: navy kaartje met oranje knop over een zacht oranje vlak */
+.kt-lockosten__grid{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));align-items:center}
+.kt-lockosten__vlak{grid-area:1/6/2/25;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,38%);min-height:460px;border-radius:var(--radius-xl);background:var(--vlak-oranje);overflow:hidden}
+.kt-lockosten__uitleg{display:grid;align-content:center;justify-items:start;gap:16px;padding:48px clamp(24px,3vw,48px) 48px clamp(180px,19vw,280px)}
+.kt-lockosten__uitleg p{margin:0}
+.kt-lockosten__uitleg .kt-waarom__punten{margin:0}
+.kt-lockosten__vlak img{display:block;width:100%;height:0;min-height:100%;object-fit:cover;object-position:50% 25%}
+.kt-lockosten__kaart{z-index:1;grid-area:1/1/2/9;display:grid;justify-items:start;gap:16px;padding:clamp(28px,3vw,44px);border-radius:var(--radius-l);background:var(--navy);color:var(--tekst-zacht-op-donker);box-shadow:var(--schaduw-m)}
+.kt-lockosten__kaart p{margin:0}
+.kt-locatiepagina .kt-lockosten__kaart .kt-h2{color:var(--wit)}
+.kt-lockosten__prijs{font:700 clamp(36px,3vw,44px)/1.1 var(--font-display);letter-spacing:-.02em;color:var(--wit)}
+.kt-lockosten__prijs span{font:600 17px/28px var(--font-sans);letter-spacing:0}
+.kt-lockosten__kaart .kt-knop{margin-top:4px;gap:10px}
+.kt-lockosten__kaart .kt-knop svg{flex:none;width:20px;height:20px}
+.kt-lockosten__kaart :focus-visible{outline-color:var(--focus-op-donker)}
+/* 4b. Dit krijg je erbij: vier punten op een rij; de videocirkel van de sectie erboven hangt hier rechtsboven in */
+.kt-locerbij .kt-iconlijst{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(28px,3vw,44px) clamp(24px,3vw,48px);margin-top:clamp(40px,5vw,72px)}
+.kt-locerbij .kt-iconlijst li{display:grid;justify-items:start;align-content:start;gap:10px;padding:0;border:0;font-weight:400}
+.kt-locerbij .kt-iconlijst li>span:first-child{background:var(--wit)}
+/* Paars: donkere tint van --lila, want lila zelf is te licht op wit */
+.kt-locerbij .kt-iconlijst li:nth-child(4n+2)>span:first-child{background:var(--wit);color:#7566B5}
+.kt-locerbij .kt-iconlijst li:nth-child(4n+3)>span:first-child{background:var(--wit);color:var(--blauw)}
+.kt-locerbij .kt-iconlijst p{margin:0}
+.kt-locerbij .kt-h4{margin-top:4px;color:var(--navy)}
+/* 5. Reviews: bestaand onderdeel. 6. In de buurt */
+.kt-sectie.kt-locbuurt{padding-bottom:clamp(24px,3vw,48px)}
+.kt-locatiepagina .kt-sectie.kt-rondleiding{background:linear-gradient(180deg,var(--wit) 50%,var(--vlak-lucht) 50%)}
+.kt-locbuurt__kop{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;margin-bottom:clamp(24px,3vw,40px)}
+.kt-locbuurt__kop .kt-link{color:var(--oranje-donker)}
+.kt-locbuurt ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin:0;padding:0;list-style:none}
+.kt-locbuurt li{display:grid}
+.kt-locbuurt .kt-locatie{--locatie-hoogte:196px}
+/* 7. Veelgestelde vragen en kwaliteit */
+.kt-locvragen__grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,96px);align-items:start}
+.kt-uitklap{margin:clamp(8px,1vw,16px) 0 24px}
+.kt-uitklap details+details{border-top:1px solid var(--lijn)}
+.kt-uitklap summary{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:64px;padding-block:8px;box-sizing:border-box;font-weight:600;color:var(--navy);cursor:pointer;list-style:none;transition:color .2s}
+.kt-uitklap summary::-webkit-details-marker{display:none}
+.kt-uitklap summary svg{flex:none;width:22px;height:22px;color:var(--oranje-fel);transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.kt-uitklap details[open] summary svg{transform:rotate(180deg)}
+.kt-uitklap summary:hover{color:var(--blauw-donker)}
+.kt-uitklap details p{margin:0;padding:0 48px 24px 0}
+.kt-kwaliteit{display:grid;justify-items:start;gap:16px;padding:clamp(28px,3.4vw,48px);border-radius:var(--radius-xl);background:var(--vlak-oranje)}
+.kt-kwaliteit p{margin:0}
+.kt-kwaliteit dl{display:grid;gap:12px;margin:4px 0}
+.kt-kwaliteit dt{color:var(--tekst-zacht);font-size:15px;line-height:22px}
+.kt-kwaliteit dd{margin:0;font-weight:600;color:var(--navy)}
+.kt-kwaliteit .kt-link{color:var(--navy)}
+/* 8. Route en contact */
+.kt-locroute__blok{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:var(--radius-xl);background:var(--wit);overflow:hidden}
+.kt-locroute__tekst{padding:clamp(28px,4.4vw,64px)}
+.kt-locroute__kolommen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px clamp(24px,3vw,48px);margin-block:clamp(20px,2.4vw,36px)}
+.kt-locroute .kt-h4{margin-bottom:8px;color:var(--blauw)}
+.kt-locroute address{font-style:normal}
+.kt-locroute__kolommen .kt-link{display:inline-flex;align-items:center;min-height:32px;color:var(--navy);overflow-wrap:anywhere}
+.kt-locroute__kaart{position:relative;min-height:480px;overflow:hidden;background:#F3F8EF url("../assets/cf264dfe56f066d0760f6f9d4f742287.webp") center/700px auto no-repeat}
+.kt-locroute__kaart .kt-pin{position:absolute;left:50%;top:50%;cursor:default}
+.kt-locroute__kaart .kt-pin__naam{top:18px}
+.kt-locroute__kaart .kt-kaartvak__bron{right:28px;bottom:12px}
+@media (max-width:1100px){
+.kt-locroute__kolommen{grid-template-columns:minmax(0,1fr)}
+.kt-lockosten__vlak{grid-template-columns:minmax(0,1fr)}.kt-lockosten__vlak img{display:none}
+.kt-lockosten__kaart{grid-area:1/1/2/11}.kt-lockosten__uitleg{padding-left:clamp(180px,27vw,300px)}
+.kt-locbuurt ul{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:900px){.kt-locfeiten__grid{align-items:end}
+.kt-locvragen__grid,.kt-locover__grid{grid-template-columns:minmax(0,1fr)}
+.kt-locover__beeld{min-height:0}
+.kt-locerbij .kt-iconlijst{grid-template-columns:repeat(2,minmax(0,1fr))}
+.kt-locover__beeld img{height:clamp(256px,60vw,460px);min-height:0}}
+@media (max-width:760px){
+.kt-locfeiten__grid,.kt-locroute__blok{grid-template-columns:minmax(0,1fr)}
+.kt-lockop .kt-hero__inhoud{min-height:760px;padding-top:290px;padding-bottom:88px}
+.kt-lockop .kt-hero__beeld>img{object-position:70% 40%}
+.kt-lockop .kt-hero__paneel{padding:24px;border-radius:var(--radius-l);box-shadow:var(--schaduw-m)}
+.kt-lockop__acties,.kt-lockop__acties .kt-knop{width:100%}
+.kt-locvideo{justify-self:center;width:min(100%,340px)}
+.kt-sectie.kt-locerbij{padding-top:calc(clamp(64px,10vw,150px) + 48px)}
+.kt-locerbij .kt-iconlijst{grid-template-columns:minmax(0,1fr)}
+.kt-locerbij .kt-iconlijst li{grid-template-columns:48px minmax(0,1fr);column-gap:18px;row-gap:4px}
+.kt-locerbij .kt-iconlijst li>span:first-child{grid-row:1/3}
+.kt-lockosten__grid{grid-template-columns:minmax(0,1fr)}
+.kt-lockosten__kaart{grid-area:1/1;margin-inline:16px}
+.kt-lockosten__vlak{grid-area:2/1;min-height:0;margin-top:-64px}
+.kt-lockosten__uitleg{padding:96px 24px 36px}
+.kt-locmanager{align-items:flex-start;padding:20px}.kt-locmanager__foto{width:80px;height:80px}
+.kt-uitklap details p{padding-right:0}
+.kt-locroute__kaart{min-height:340px}}
+@media (prefers-reduced-motion:reduce){.kt-uitklap summary svg{transition:none}}
